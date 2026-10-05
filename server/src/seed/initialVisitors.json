@@ -1,0 +1,362 @@
+[
+  {
+    "id": 1,
+    "name": "Dr. Arvind Swaminathan",
+    "role": "Principal AI Research Scientist",
+    "designation": "Principal AI Research Scientist",
+    "organization": "Google DeepMind • Quantum AI",
+    "category": "Research",
+    "date": "2026-02-18",
+    "visitDate": "2026-02-18",
+    "displayDate": "Feb 18, 2026",
+    "year": "2026",
+    "location": "AI Lab Research Auditorium, SIET",
+    "image": "data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\" width=\"100%\" height=\"100%\"><defs><linearGradient id=\"g\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0%\" stop-color=\"%2300f2fe\"/><stop offset=\"100%\" stop-color=\"%231e1b4b\"/></linearGradient></defs><rect width=\"400\" height=\"400\" fill=\"url(%23g)\"/><circle cx=\"200\" cy=\"155\" r=\"75\" fill=\"rgba(255,255,255,0.18)\"/><path d=\"M100 350 C100 260 300 260 300 350 Z\" fill=\"rgba(255,255,255,0.18)\"/><text x=\"200\" y=\"215\" font-family=\"Outfit, sans-serif\" font-size=\"70\" font-weight=\"bold\" fill=\"%23ffffff\" text-anchor=\"middle\">DA</text></svg>",
+    "images": [
+      "data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\" width=\"100%\" height=\"100%\"><defs><linearGradient id=\"g\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0%\" stop-color=\"%2300f2fe\"/><stop offset=\"100%\" stop-color=\"%231e1b4b\"/></linearGradient></defs><rect width=\"400\" height=\"400\" fill=\"url(%23g)\"/><circle cx=\"200\" cy=\"155\" r=\"75\" fill=\"rgba(255,255,255,0.18)\"/><path d=\"M100 350 C100 260 300 260 300 350 Z\" fill=\"rgba(255,255,255,0.18)\"/><text x=\"200\" y=\"215\" font-family=\"Outfit, sans-serif\" font-size=\"70\" font-weight=\"bold\" fill=\"%23ffffff\" text-anchor=\"middle\">DA</text></svg>"
+    ],
+    "topics": [
+      "Quantum Machine Learning",
+      "State Space Models",
+      "Edge LLM Acceleration"
+    ],
+    "contribution": "Delivered a landmark masterclass on state-space neural models and reviewed student-built autonomous edge perception pipelines in the AI Lab.",
+    "message": "Delivered a landmark masterclass on state-space neural models and reviewed student-built autonomous edge perception pipelines in the AI Lab.",
+    "description": "Dr. Swaminathan is a recognized pioneer in tensor network architectures and hybrid quantum-classical neural networks. He engaged with our third and fourth-year AI club researchers during a full-day seminar.",
+    "event": "Masterclass: Next-Gen Quantum Neural Frontiers",
+    "achievements": [
+      "Masterclass: Next-Gen Quantum Neural Frontiers"
+    ],
+    "featured": true
+  },
+  {
+    "id": 2,
+    "name": "Elena Rostova",
+    "role": "VP of Cloud AI Architecture",
+    "designation": "VP of Cloud AI Architecture",
+    "organization": "NVIDIA Enterprise Systems",
+    "category": "Industry",
+    "date": "2026-01-22",
+    "visitDate": "2026-01-22",
+    "displayDate": "Jan 22, 2026",
+    "year": "2026",
+    "location": "Neural Compute Center, Room 304",
+    "image": "data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\" width=\"100%\" height=\"100%\"><defs><linearGradient id=\"g\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0%\" stop-color=\"%2310b981\"/><stop offset=\"100%\" stop-color=\"%23064e3b\"/></linearGradient></defs><rect width=\"400\" height=\"400\" fill=\"url(%23g)\"/><circle cx=\"200\" cy=\"155\" r=\"75\" fill=\"rgba(255,255,255,0.18)\"/><path d=\"M100 350 C100 260 300 260 300 350 Z\" fill=\"rgba(255,255,255,0.18)\"/><text x=\"200\" y=\"215\" font-family=\"Outfit, sans-serif\" font-size=\"70\" font-weight=\"bold\" fill=\"%23ffffff\" text-anchor=\"middle\">ER</text></svg>",
+    "images": [
+      "data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\" width=\"100%\" height=\"100%\"><defs><linearGradient id=\"g\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0%\" stop-color=\"%2310b981\"/><stop offset=\"100%\" stop-color=\"%23064e3b\"/></linearGradient></defs><rect width=\"400\" height=\"400\" fill=\"url(%23g)\"/><circle cx=\"200\" cy=\"155\" r=\"75\" fill=\"rgba(255,255,255,0.18)\"/><path d=\"M100 350 C100 260 300 260 300 350 Z\" fill=\"rgba(255,255,255,0.18)\"/><text x=\"200\" y=\"215\" font-family=\"Outfit, sans-serif\" font-size=\"70\" font-weight=\"bold\" fill=\"%23ffffff\" text-anchor=\"middle\">ER</text></svg>"
+    ],
+    "topics": [
+      "TensorRT-LLM",
+      "Distributed Training",
+      "CUDA Parallelism"
+    ],
+    "contribution": "Mentored our hackathon finalist team on low-latency inference caching and distributed GPU cluster scaling.",
+    "message": "Mentored our hackathon finalist team on low-latency inference caching and distributed GPU cluster scaling.",
+    "description": "Elena has architected hyperscale GPU infrastructure across North America and Europe. She visited the campus to evaluate our AI Lab's cluster compute setup and conducted an architectural audit.",
+    "event": "GPU Infrastructure & Parallel Optimization Summit",
+    "achievements": [
+      "GPU Infrastructure & Parallel Optimization Summit"
+    ],
+    "featured": false
+  },
+  {
+    "id": 3,
+    "name": "Prof. Marcus Thorne",
+    "role": "Chair of Cognitive Robotics",
+    "designation": "Chair of Cognitive Robotics",
+    "organization": "Stanford Robotics Institute",
+    "category": "Academic",
+    "date": "2025-11-14",
+    "visitDate": "2025-11-14",
+    "displayDate": "Nov 14, 2025",
+    "year": "2025",
+    "location": "Robotics & Embedded Systems Wing",
+    "image": "data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\" width=\"100%\" height=\"100%\"><defs><linearGradient id=\"g\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0%\" stop-color=\"%233b82f6\"/><stop offset=\"100%\" stop-color=\"%231e3a8a\"/></linearGradient></defs><rect width=\"400\" height=\"400\" fill=\"url(%23g)\"/><circle cx=\"200\" cy=\"155\" r=\"75\" fill=\"rgba(255,255,255,0.18)\"/><path d=\"M100 350 C100 260 300 260 300 350 Z\" fill=\"rgba(255,255,255,0.18)\"/><text x=\"200\" y=\"215\" font-family=\"Outfit, sans-serif\" font-size=\"70\" font-weight=\"bold\" fill=\"%23ffffff\" text-anchor=\"middle\">PM</text></svg>",
+    "images": [
+      "data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\" width=\"100%\" height=\"100%\"><defs><linearGradient id=\"g\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0%\" stop-color=\"%233b82f6\"/><stop offset=\"100%\" stop-color=\"%231e3a8a\"/></linearGradient></defs><rect width=\"400\" height=\"400\" fill=\"url(%23g)\"/><circle cx=\"200\" cy=\"155\" r=\"75\" fill=\"rgba(255,255,255,0.18)\"/><path d=\"M100 350 C100 260 300 260 300 350 Z\" fill=\"rgba(255,255,255,0.18)\"/><text x=\"200\" y=\"215\" font-family=\"Outfit, sans-serif\" font-size=\"70\" font-weight=\"bold\" fill=\"%23ffffff\" text-anchor=\"middle\">PM</text></svg>"
+    ],
+    "topics": [
+      "Embodied AI",
+      "Bimanual Manipulation",
+      "Sim-to-Real Transfer"
+    ],
+    "contribution": "Guided our robotics sub-chapter in calibration algorithms for 6-DoF robotic arms using deep reinforcement learning.",
+    "message": "Guided our robotics sub-chapter in calibration algorithms for 6-DoF robotic arms using deep reinforcement learning.",
+    "description": "Visiting academic scholar with over 80 published papers in IEEE Transactions on Robotics. He provided strategic guidance on student paper submissions for IROS and ICRA.",
+    "event": "Guest Lecture: Embodied Intelligence in Autonomous Agents",
+    "achievements": [
+      "Guest Lecture: Embodied Intelligence in Autonomous Agents"
+    ],
+    "featured": false
+  },
+  {
+    "id": 4,
+    "name": "Siddharth Varma",
+    "role": "Co-Founder & Chief Executive Officer",
+    "designation": "Co-Founder & Chief Executive Officer",
+    "organization": "NeuroPulse Health AI",
+    "category": "Entrepreneur",
+    "date": "2026-03-05",
+    "visitDate": "2026-03-05",
+    "displayDate": "Mar 05, 2026",
+    "year": "2026",
+    "location": "Innovation Hub Sandbox",
+    "image": "data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\" width=\"100%\" height=\"100%\"><defs><linearGradient id=\"g\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0%\" stop-color=\"%23f59e0b\"/><stop offset=\"100%\" stop-color=\"%2378350f\"/></linearGradient></defs><rect width=\"400\" height=\"400\" fill=\"url(%23g)\"/><circle cx=\"200\" cy=\"155\" r=\"75\" fill=\"rgba(255,255,255,0.18)\"/><path d=\"M100 350 C100 260 300 260 300 350 Z\" fill=\"rgba(255,255,255,0.18)\"/><text x=\"200\" y=\"215\" font-family=\"Outfit, sans-serif\" font-size=\"70\" font-weight=\"bold\" fill=\"%23ffffff\" text-anchor=\"middle\">SV</text></svg>",
+    "images": [
+      "data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\" width=\"100%\" height=\"100%\"><defs><linearGradient id=\"g\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0%\" stop-color=\"%23f59e0b\"/><stop offset=\"100%\" stop-color=\"%2378350f\"/></linearGradient></defs><rect width=\"400\" height=\"400\" fill=\"url(%23g)\"/><circle cx=\"200\" cy=\"155\" r=\"75\" fill=\"rgba(255,255,255,0.18)\"/><path d=\"M100 350 C100 260 300 260 300 350 Z\" fill=\"rgba(255,255,255,0.18)\"/><text x=\"200\" y=\"215\" font-family=\"Outfit, sans-serif\" font-size=\"70\" font-weight=\"bold\" fill=\"%23ffffff\" text-anchor=\"middle\">SV</text></svg>"
+    ],
+    "topics": [
+      "Healthcare AI",
+      "FDA Compliance",
+      "Venture Seed Capital"
+    ],
+    "contribution": "Conducted fireside pitch reviews for 4 student startup ideas emerging from our Generative AI incubator.",
+    "message": "Conducted fireside pitch reviews for 4 student startup ideas emerging from our Generative AI incubator.",
+    "description": "Former AI club member and founder of a Series A clinical diagnostic copilot backed by major Silicon Valley venture funds. He shared direct experience going from campus prototype to production hospital trials.",
+    "event": "Fireside Chat: From Campus Hackathon to $10M Venture",
+    "achievements": [
+      "Fireside Chat: From Campus Hackathon to $10M Venture"
+    ],
+    "featured": false
+  },
+  {
+    "id": 5,
+    "name": "Dr. Ananya Sen",
+    "role": "Staff Research Scientist",
+    "designation": "Staff Research Scientist",
+    "organization": "MIT Media Lab & Open BioAI",
+    "category": "Research",
+    "date": "2025-09-10",
+    "visitDate": "2025-09-10",
+    "displayDate": "Sep 10, 2025",
+    "year": "2025",
+    "location": "AI Lab Main Floor",
+    "image": "data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\" width=\"100%\" height=\"100%\"><defs><linearGradient id=\"g\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0%\" stop-color=\"%23ec4899\"/><stop offset=\"100%\" stop-color=\"%23831843\"/></linearGradient></defs><rect width=\"400\" height=\"400\" fill=\"url(%23g)\"/><circle cx=\"200\" cy=\"155\" r=\"75\" fill=\"rgba(255,255,255,0.18)\"/><path d=\"M100 350 C100 260 300 260 300 350 Z\" fill=\"rgba(255,255,255,0.18)\"/><text x=\"200\" y=\"215\" font-family=\"Outfit, sans-serif\" font-size=\"70\" font-weight=\"bold\" fill=\"%23ffffff\" text-anchor=\"middle\">DA</text></svg>",
+    "images": [
+      "data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\" width=\"100%\" height=\"100%\"><defs><linearGradient id=\"g\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0%\" stop-color=\"%23ec4899\"/><stop offset=\"100%\" stop-color=\"%23831843\"/></linearGradient></defs><rect width=\"400\" height=\"400\" fill=\"url(%23g)\"/><circle cx=\"200\" cy=\"155\" r=\"75\" fill=\"rgba(255,255,255,0.18)\"/><path d=\"M100 350 C100 260 300 260 300 350 Z\" fill=\"rgba(255,255,255,0.18)\"/><text x=\"200\" y=\"215\" font-family=\"Outfit, sans-serif\" font-size=\"70\" font-weight=\"bold\" fill=\"%23ffffff\" text-anchor=\"middle\">DA</text></svg>"
+    ],
+    "topics": [
+      "Diffusion Models",
+      "Generative Bio-Sequencing",
+      "AI Ethics"
+    ],
+    "contribution": "Demonstrated fine-tuning diffusion priors for synthetic biomedical imaging without patient privacy leakage.",
+    "message": "Demonstrated fine-tuning diffusion priors for synthetic biomedical imaging without patient privacy leakage.",
+    "description": "Dr. Sen's research focuses on trustworthy machine learning and representation learning in bioinformatics. She conducted an interactive coding session using Hugging Face libraries.",
+    "event": "Hands-on Workshop: Diffusion Models in Healthcare",
+    "achievements": [
+      "Hands-on Workshop: Diffusion Models in Healthcare"
+    ],
+    "featured": false
+  },
+  {
+    "id": 6,
+    "name": "Karthik Sundaram",
+    "role": "Senior Edge AI Specialist (Alumnus)",
+    "designation": "Senior Edge AI Specialist (Alumnus)",
+    "organization": "Intel Edge AI Research Lab",
+    "category": "Alumni",
+    "date": "2025-08-19",
+    "visitDate": "2025-08-19",
+    "displayDate": "Aug 19, 2025",
+    "year": "2025",
+    "location": "Hardware Interop Wing",
+    "image": "data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\" width=\"100%\" height=\"100%\"><defs><linearGradient id=\"g\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0%\" stop-color=\"%230284c7\"/><stop offset=\"100%\" stop-color=\"%230c4a6e\"/></linearGradient></defs><rect width=\"400\" height=\"400\" fill=\"url(%23g)\"/><circle cx=\"200\" cy=\"155\" r=\"75\" fill=\"rgba(255,255,255,0.18)\"/><path d=\"M100 350 C100 260 300 260 300 350 Z\" fill=\"rgba(255,255,255,0.18)\"/><text x=\"200\" y=\"215\" font-family=\"Outfit, sans-serif\" font-size=\"70\" font-weight=\"bold\" fill=\"%23ffffff\" text-anchor=\"middle\">KS</text></svg>",
+    "images": [
+      "data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\" width=\"100%\" height=\"100%\"><defs><linearGradient id=\"g\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0%\" stop-color=\"%230284c7\"/><stop offset=\"100%\" stop-color=\"%230c4a6e\"/></linearGradient></defs><rect width=\"400\" height=\"400\" fill=\"url(%23g)\"/><circle cx=\"200\" cy=\"155\" r=\"75\" fill=\"rgba(255,255,255,0.18)\"/><path d=\"M100 350 C100 260 300 260 300 350 Z\" fill=\"rgba(255,255,255,0.18)\"/><text x=\"200\" y=\"215\" font-family=\"Outfit, sans-serif\" font-size=\"70\" font-weight=\"bold\" fill=\"%23ffffff\" text-anchor=\"middle\">KS</text></svg>"
+    ],
+    "topics": [
+      "OpenVINO",
+      "Microcontroller Quantization",
+      "NPU Kernels"
+    ],
+    "contribution": "Donated 5 neural compute acceleration kits to the lab and mentored students on integer quantization (INT8/INT4).",
+    "message": "Donated 5 neural compute acceleration kits to the lab and mentored students on integer quantization (INT8/INT4).",
+    "description": "SIET Alumnus (Class of 2021) now spearheading edge computer vision kernels. Regularly visits the club to conduct practical embedded deployment sprints.",
+    "event": "Alumni Knowledge Exchange: Deep Learning on Microcontrollers",
+    "achievements": [
+      "Alumni Knowledge Exchange: Deep Learning on Microcontrollers"
+    ],
+    "featured": false
+  },
+  {
+    "id": 7,
+    "name": "Dr. Meera Nambiar",
+    "role": "Associate Professor & CV Lab Head",
+    "designation": "Associate Professor & CV Lab Head",
+    "organization": "Indian Institute of Technology (IIT Madras)",
+    "category": "Faculty",
+    "date": "2025-07-02",
+    "visitDate": "2025-07-02",
+    "displayDate": "Jul 02, 2025",
+    "year": "2025",
+    "location": "Conference Hall A",
+    "image": "data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\" width=\"100%\" height=\"100%\"><defs><linearGradient id=\"g\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0%\" stop-color=\"%23a855f7\"/><stop offset=\"100%\" stop-color=\"%234c1d95\"/></linearGradient></defs><rect width=\"400\" height=\"400\" fill=\"url(%23g)\"/><circle cx=\"200\" cy=\"155\" r=\"75\" fill=\"rgba(255,255,255,0.18)\"/><path d=\"M100 350 C100 260 300 260 300 350 Z\" fill=\"rgba(255,255,255,0.18)\"/><text x=\"200\" y=\"215\" font-family=\"Outfit, sans-serif\" font-size=\"70\" font-weight=\"bold\" fill=\"%23ffffff\" text-anchor=\"middle\">DM</text></svg>",
+    "images": [
+      "data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\" width=\"100%\" height=\"100%\"><defs><linearGradient id=\"g\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0%\" stop-color=\"%23a855f7\"/><stop offset=\"100%\" stop-color=\"%234c1d95\"/></linearGradient></defs><rect width=\"400\" height=\"400\" fill=\"url(%23g)\"/><circle cx=\"200\" cy=\"155\" r=\"75\" fill=\"rgba(255,255,255,0.18)\"/><path d=\"M100 350 C100 260 300 260 300 350 Z\" fill=\"rgba(255,255,255,0.18)\"/><text x=\"200\" y=\"215\" font-family=\"Outfit, sans-serif\" font-size=\"70\" font-weight=\"bold\" fill=\"%23ffffff\" text-anchor=\"middle\">DM</text></svg>"
+    ],
+    "topics": [
+      "Vision Transformers",
+      "Attention Mechanisms",
+      "Object Tracking"
+    ],
+    "contribution": "Evaluated our YOLOv10 edge model benchmark and advised on novel attention head pruning techniques.",
+    "message": "Evaluated our YOLOv10 edge model benchmark and advised on novel attention head pruning techniques.",
+    "description": "Lead investigator in multimodal perception and aerial robotics. Visited as an external academic reviewer for student research publications.",
+    "event": "Academic Colloquium: Vision Transformers vs. Modern ConvNets",
+    "achievements": [
+      "Academic Colloquium: Vision Transformers vs. Modern ConvNets"
+    ],
+    "featured": false
+  },
+  {
+    "id": 8,
+    "name": "David Chen",
+    "role": "Lead Autonomous Systems Engineer",
+    "designation": "Lead Autonomous Systems Engineer",
+    "organization": "Tesla Autopilot & Vision Team",
+    "category": "Guest Speaker",
+    "date": "2025-04-12",
+    "visitDate": "2025-04-12",
+    "displayDate": "Apr 12, 2025",
+    "year": "2025",
+    "location": "Virtual & Lab Dual Broadcast",
+    "image": "data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\" width=\"100%\" height=\"100%\"><defs><linearGradient id=\"g\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0%\" stop-color=\"%23ef4444\"/><stop offset=\"100%\" stop-color=\"%237f1d1d\"/></linearGradient></defs><rect width=\"400\" height=\"400\" fill=\"url(%23g)\"/><circle cx=\"200\" cy=\"155\" r=\"75\" fill=\"rgba(255,255,255,0.18)\"/><path d=\"M100 350 C100 260 300 260 300 350 Z\" fill=\"rgba(255,255,255,0.18)\"/><text x=\"200\" y=\"215\" font-family=\"Outfit, sans-serif\" font-size=\"70\" font-weight=\"bold\" fill=\"%23ffffff\" text-anchor=\"middle\">DC</text></svg>",
+    "images": [
+      "data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\" width=\"100%\" height=\"100%\"><defs><linearGradient id=\"g\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0%\" stop-color=\"%23ef4444\"/><stop offset=\"100%\" stop-color=\"%237f1d1d\"/></linearGradient></defs><rect width=\"400\" height=\"400\" fill=\"url(%23g)\"/><circle cx=\"200\" cy=\"155\" r=\"75\" fill=\"rgba(255,255,255,0.18)\"/><path d=\"M100 350 C100 260 300 260 300 350 Z\" fill=\"rgba(255,255,255,0.18)\"/><text x=\"200\" y=\"215\" font-family=\"Outfit, sans-serif\" font-size=\"70\" font-weight=\"bold\" fill=\"%23ffffff\" text-anchor=\"middle\">DC</text></svg>"
+    ],
+    "topics": [
+      "Occupancy Networks",
+      "Camera-Only Depth",
+      "Fleet Neural Replay"
+    ],
+    "contribution": "Shared real-world failure cases in autonomous perception and how synthetic simulation bridges the long tail of edge scenarios.",
+    "message": "Shared real-world failure cases in autonomous perception and how synthetic simulation bridges the long tail of edge scenarios.",
+    "description": "A prominent speaker in computer vision conferences. Delivered a virtual keynote coupled with live hardware telemetry inspection for our lab members.",
+    "event": "Keynote Address: Scaling Perception to Millions of Autonomous Vehicles",
+    "achievements": [
+      "Keynote Address: Scaling Perception to Millions of Autonomous Vehicles"
+    ],
+    "featured": false
+  },
+  {
+    "id": 9,
+    "name": "Dr. Rajiv Menon",
+    "role": "Director of AI Safety & Governance",
+    "designation": "Director of AI Safety & Governance",
+    "organization": "Alan Turing Institute",
+    "category": "Special Guest",
+    "date": "2025-02-28",
+    "visitDate": "2025-02-28",
+    "displayDate": "Feb 28, 2025",
+    "year": "2025",
+    "location": "Executive Seminar Hall",
+    "image": "data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\" width=\"100%\" height=\"100%\"><defs><linearGradient id=\"g\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0%\" stop-color=\"%236366f1\"/><stop offset=\"100%\" stop-color=\"%23312e81\"/></linearGradient></defs><rect width=\"400\" height=\"400\" fill=\"url(%23g)\"/><circle cx=\"200\" cy=\"155\" r=\"75\" fill=\"rgba(255,255,255,0.18)\"/><path d=\"M100 350 C100 260 300 260 300 350 Z\" fill=\"rgba(255,255,255,0.18)\"/><text x=\"200\" y=\"215\" font-family=\"Outfit, sans-serif\" font-size=\"70\" font-weight=\"bold\" fill=\"%23ffffff\" text-anchor=\"middle\">DR</text></svg>",
+    "images": [
+      "data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\" width=\"100%\" height=\"100%\"><defs><linearGradient id=\"g\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0%\" stop-color=\"%236366f1\"/><stop offset=\"100%\" stop-color=\"%23312e81\"/></linearGradient></defs><rect width=\"400\" height=\"400\" fill=\"url(%23g)\"/><circle cx=\"200\" cy=\"155\" r=\"75\" fill=\"rgba(255,255,255,0.18)\"/><path d=\"M100 350 C100 260 300 260 300 350 Z\" fill=\"rgba(255,255,255,0.18)\"/><text x=\"200\" y=\"215\" font-family=\"Outfit, sans-serif\" font-size=\"70\" font-weight=\"bold\" fill=\"%23ffffff\" text-anchor=\"middle\">DR</text></svg>"
+    ],
+    "topics": [
+      "Algorithmic Bias",
+      "AI Alignment",
+      "Red Teaming LLMs"
+    ],
+    "contribution": "Authored an interactive red-teaming checklist adopted by our student chapter for all public-facing chatbots.",
+    "message": "Authored an interactive red-teaming checklist adopted by our student chapter for all public-facing chatbots.",
+    "description": "International thought leader on safety standards for foundation models. Visited during the National AI Safety symposium hosted at our institution.",
+    "event": "Distinguished Lecture: Engineering Ethical & Trustworthy AI",
+    "achievements": [
+      "Distinguished Lecture: Engineering Ethical & Trustworthy AI"
+    ],
+    "featured": false
+  },
+  {
+    "id": 10,
+    "name": "Sofia Al-Mansoor",
+    "role": "Principal Robotics Control Architect",
+    "designation": "Principal Robotics Control Architect",
+    "organization": "Boston Dynamics Research",
+    "category": "Collaborator",
+    "date": "2024-11-20",
+    "visitDate": "2024-11-20",
+    "displayDate": "Nov 20, 2024",
+    "year": "2024",
+    "location": "Robotics Testing Course",
+    "image": "data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\" width=\"100%\" height=\"100%\"><defs><linearGradient id=\"g\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0%\" stop-color=\"%2314b8a6\"/><stop offset=\"100%\" stop-color=\"%23134e4a\"/></linearGradient></defs><rect width=\"400\" height=\"400\" fill=\"url(%23g)\"/><circle cx=\"200\" cy=\"155\" r=\"75\" fill=\"rgba(255,255,255,0.18)\"/><path d=\"M100 350 C100 260 300 260 300 350 Z\" fill=\"rgba(255,255,255,0.18)\"/><text x=\"200\" y=\"215\" font-family=\"Outfit, sans-serif\" font-size=\"70\" font-weight=\"bold\" fill=\"%23ffffff\" text-anchor=\"middle\">SA</text></svg>",
+    "images": [
+      "data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\" width=\"100%\" height=\"100%\"><defs><linearGradient id=\"g\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0%\" stop-color=\"%2314b8a6\"/><stop offset=\"100%\" stop-color=\"%23134e4a\"/></linearGradient></defs><rect width=\"400\" height=\"400\" fill=\"url(%23g)\"/><circle cx=\"200\" cy=\"155\" r=\"75\" fill=\"rgba(255,255,255,0.18)\"/><path d=\"M100 350 C100 260 300 260 300 350 Z\" fill=\"rgba(255,255,255,0.18)\"/><text x=\"200\" y=\"215\" font-family=\"Outfit, sans-serif\" font-size=\"70\" font-weight=\"bold\" fill=\"%23ffffff\" text-anchor=\"middle\">SA</text></svg>"
+    ],
+    "topics": [
+      "Quadruped Locomotion",
+      "Model Predictive Control",
+      "ROS 2"
+    ],
+    "contribution": "Assisted student engineers in tuning trajectory planning algorithms for rough terrain traversal on our quadruped prototype.",
+    "message": "Assisted student engineers in tuning trajectory planning algorithms for rough terrain traversal on our quadruped prototype.",
+    "description": "Collaborative research partner working on open-source dynamic balance controllers for legged robotic systems.",
+    "event": "Joint Lab Session: Dynamic Balance in Quadruped Robotics",
+    "achievements": [
+      "Joint Lab Session: Dynamic Balance in Quadruped Robotics"
+    ],
+    "featured": false
+  },
+  {
+    "id": 11,
+    "name": "Vikramaditya Bose",
+    "role": "Chief Data Scientist",
+    "designation": "Chief Data Scientist",
+    "organization": "Snowflake AI Core",
+    "category": "Industry",
+    "date": "2024-09-15",
+    "visitDate": "2024-09-15",
+    "displayDate": "Sep 15, 2024",
+    "year": "2024",
+    "location": "Innovation Amphitheater",
+    "image": "data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\" width=\"100%\" height=\"100%\"><defs><linearGradient id=\"g\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0%\" stop-color=\"%230ea5e9\"/><stop offset=\"100%\" stop-color=\"%230369a1\"/></linearGradient></defs><rect width=\"400\" height=\"400\" fill=\"url(%23g)\"/><circle cx=\"200\" cy=\"155\" r=\"75\" fill=\"rgba(255,255,255,0.18)\"/><path d=\"M100 350 C100 260 300 260 300 350 Z\" fill=\"rgba(255,255,255,0.18)\"/><text x=\"200\" y=\"215\" font-family=\"Outfit, sans-serif\" font-size=\"70\" font-weight=\"bold\" fill=\"%23ffffff\" text-anchor=\"middle\">VB</text></svg>",
+    "images": [
+      "data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\" width=\"100%\" height=\"100%\"><defs><linearGradient id=\"g\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0%\" stop-color=\"%230ea5e9\"/><stop offset=\"100%\" stop-color=\"%230369a1\"/></linearGradient></defs><rect width=\"400\" height=\"400\" fill=\"url(%23g)\"/><circle cx=\"200\" cy=\"155\" r=\"75\" fill=\"rgba(255,255,255,0.18)\"/><path d=\"M100 350 C100 260 300 260 300 350 Z\" fill=\"rgba(255,255,255,0.18)\"/><text x=\"200\" y=\"215\" font-family=\"Outfit, sans-serif\" font-size=\"70\" font-weight=\"bold\" fill=\"%23ffffff\" text-anchor=\"middle\">VB</text></svg>"
+    ],
+    "topics": [
+      "Enterprise RAG",
+      "Vector Databases",
+      "MLOps Pipelines"
+    ],
+    "contribution": "Presented live benchmarks on hybrid sparse-dense vector retrieval and sponsored cloud credits for our student lab projects.",
+    "message": "Presented live benchmarks on hybrid sparse-dense vector retrieval and sponsored cloud credits for our student lab projects.",
+    "description": "Veteran data science leader with over 18 years building production machine learning systems for Fortune 500 enterprises.",
+    "event": "Technical Session: Modern Enterprise Retrieval-Augmented Generation",
+    "achievements": [
+      "Technical Session: Modern Enterprise Retrieval-Augmented Generation"
+    ],
+    "featured": false
+  },
+  {
+    "id": 12,
+    "name": "Dr. Clara Dupont",
+    "role": "Senior NLP Research Scientist",
+    "designation": "Senior NLP Research Scientist",
+    "organization": "Hugging Face Open Science",
+    "category": "Research",
+    "date": "2024-04-18",
+    "visitDate": "2024-04-18",
+    "displayDate": "Apr 18, 2024",
+    "year": "2024",
+    "location": "Neural Compute Lab 304",
+    "image": "data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\" width=\"100%\" height=\"100%\"><defs><linearGradient id=\"g\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0%\" stop-color=\"%23f97316\"/><stop offset=\"100%\" stop-color=\"%237c2d12\"/></linearGradient></defs><rect width=\"400\" height=\"400\" fill=\"url(%23g)\"/><circle cx=\"200\" cy=\"155\" r=\"75\" fill=\"rgba(255,255,255,0.18)\"/><path d=\"M100 350 C100 260 300 260 300 350 Z\" fill=\"rgba(255,255,255,0.18)\"/><text x=\"200\" y=\"215\" font-family=\"Outfit, sans-serif\" font-size=\"70\" font-weight=\"bold\" fill=\"%23ffffff\" text-anchor=\"middle\">DC</text></svg>",
+    "images": [
+      "data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\" width=\"100%\" height=\"100%\"><defs><linearGradient id=\"g\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0%\" stop-color=\"%23f97316\"/><stop offset=\"100%\" stop-color=\"%237c2d12\"/></linearGradient></defs><rect width=\"400\" height=\"400\" fill=\"url(%23g)\"/><circle cx=\"200\" cy=\"155\" r=\"75\" fill=\"rgba(255,255,255,0.18)\"/><path d=\"M100 350 C100 260 300 260 300 350 Z\" fill=\"rgba(255,255,255,0.18)\"/><text x=\"200\" y=\"215\" font-family=\"Outfit, sans-serif\" font-size=\"70\" font-weight=\"bold\" fill=\"%23ffffff\" text-anchor=\"middle\">DC</text></svg>"
+    ],
+    "topics": [
+      "Small Language Models",
+      "LoRA / QLoRA",
+      "Open Datasets"
+    ],
+    "contribution": "Helped student researchers fine-tune 3B parameter open models for Indic language clinical query understanding.",
+    "message": "Helped student researchers fine-tune 3B parameter open models for Indic language clinical query understanding.",
+    "description": "Open-source champion contributor to transformers and PEFT libraries. Regularly supports collegiate research collectives with dataset curation.",
+    "event": "Open Science Sprint: Efficient Fine-Tuning with LoRA & PEFT",
+    "achievements": [
+      "Open Science Sprint: Efficient Fine-Tuning with LoRA & PEFT"
+    ],
+    "featured": false
+  }
+]

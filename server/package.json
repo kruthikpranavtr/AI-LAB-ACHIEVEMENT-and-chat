@@ -6,7 +6,12 @@
   "scripts": {
     "start": "node src/server.js",
     "dev": "nodemon src/server.js",
-    "seed": "node src/seed/seedProjects.js"
+    "seed": "node src/seed/seedDatabase.js",
+    "seed:projects": "node src/seed/seedProjects.js",
+    "seed:achievements": "node src/seed/seedAchievements.js",
+    "seed:visitors": "node src/seed/seedVisitors.js",
+    "test:achievements": "node test-achievements-api.js",
+    "test:visitors": "node test-visitors-api.js"
   },
   "keywords": [
     "ai-club",

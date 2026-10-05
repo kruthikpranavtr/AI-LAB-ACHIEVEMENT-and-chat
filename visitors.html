@@ -3454,300 +3454,91 @@
       }
 
       /* ==========================================================================
-         VISITOR DATASET (12 RICH SAMPLE RECORDS READY TO BE EXPANDED)
+         API CONFIGURATION & DYNAMIC MONGODB DATA INTEGRATION
          ========================================================================== */
-      const visitors = [
-        {
-          id: 1,
-          name: "Dr. Arvind Swaminathan",
-          role: "Principal AI Research Scientist",
-          organization: "Google DeepMind • Quantum AI",
-          category: "Research",
-          date: "2026-02-18",
-          displayDate: "Feb 18, 2026",
-          year: "2026",
-          location: "AI Lab Research Auditorium, SIET",
-          image: createAvatarSvg("Dr. Arvind Swaminathan", "#00f2fe", "#1e1b4b"),
-          topics: ["Quantum Machine Learning", "State Space Models", "Edge LLM Acceleration"],
-          contribution: "Delivered a landmark masterclass on state-space neural models and reviewed student-built autonomous edge perception pipelines in the AI Lab.",
-          description: "Dr. Swaminathan is a recognized pioneer in tensor network architectures and hybrid quantum-classical neural networks. He engaged with our third and fourth-year AI club researchers during a full-day seminar.",
-          event: "Masterclass: Next-Gen Quantum Neural Frontiers",
-          featured: true
-        },
-        {
-          id: 2,
-          name: "Elena Rostova",
-          role: "VP of Cloud AI Architecture",
-          organization: "NVIDIA Enterprise Systems",
-          category: "Industry",
-          date: "2026-01-22",
-          displayDate: "Jan 22, 2026",
-          year: "2026",
-          location: "Neural Compute Center, Room 304",
-          image: createAvatarSvg("Elena Rostova", "#10b981", "#064e3b"),
-          topics: ["TensorRT-LLM", "Distributed Training", "CUDA Parallelism"],
-          contribution: "Mentored our hackathon finalist team on low-latency inference caching and distributed GPU cluster scaling.",
-          description: "Elena has architected hyperscale GPU infrastructure across North America and Europe. She visited the campus to evaluate our AI Lab's cluster compute setup and conducted an architectural audit.",
-          event: "GPU Infrastructure & Parallel Optimization Summit",
-          featured: false
-        },
-        {
-          id: 3,
-          name: "Prof. Marcus Thorne",
-          role: "Chair of Cognitive Robotics",
-          organization: "Stanford Robotics Institute",
-          category: "Academic",
-          date: "2025-11-14",
-          displayDate: "Nov 14, 2025",
-          year: "2025",
-          location: "Robotics & Embedded Systems Wing",
-          image: createAvatarSvg("Prof. Marcus Thorne", "#3b82f6", "#1e3a8a"),
-          topics: ["Embodied AI", "Bimanual Manipulation", "Sim-to-Real Transfer"],
-          contribution: "Guided our robotics sub-chapter in calibration algorithms for 6-DoF robotic arms using deep reinforcement learning.",
-          description: "Visiting academic scholar with over 80 published papers in IEEE Transactions on Robotics. He provided strategic guidance on student paper submissions for IROS and ICRA.",
-          event: "Guest Lecture: Embodied Intelligence in Autonomous Agents",
-          featured: false
-        },
-        {
-          id: 4,
-          name: "Siddharth Varma",
-          role: "Co-Founder & Chief Executive Officer",
-          organization: "NeuroPulse Health AI",
-          category: "Entrepreneur",
-          date: "2026-03-05",
-          displayDate: "Mar 05, 2026",
-          year: "2026",
-          location: "Innovation Hub Sandbox",
-          image: createAvatarSvg("Siddharth Varma", "#f59e0b", "#78350f"),
-          topics: ["Healthcare AI", "FDA Compliance", "Venture Seed Capital"],
-          contribution: "Conducted fireside pitch reviews for 4 student startup ideas emerging from our Generative AI incubator.",
-          description: "Former AI club member and founder of a Series A clinical diagnostic copilot backed by major Silicon Valley venture funds. He shared direct experience going from campus prototype to production hospital trials.",
-          event: "Fireside Chat: From Campus Hackathon to $10M Venture",
-          featured: false
-        },
-        {
-          id: 5,
-          name: "Dr. Ananya Sen",
-          role: "Staff Research Scientist",
-          organization: "MIT Media Lab & Open BioAI",
-          category: "Research",
-          date: "2025-09-10",
-          displayDate: "Sep 10, 2025",
-          year: "2025",
-          location: "AI Lab Main Floor",
-          image: createAvatarSvg("Dr. Ananya Sen", "#ec4899", "#831843"),
-          topics: ["Diffusion Models", "Generative Bio-Sequencing", "AI Ethics"],
-          contribution: "Demonstrated fine-tuning diffusion priors for synthetic biomedical imaging without patient privacy leakage.",
-          description: "Dr. Sen's research focuses on trustworthy machine learning and representation learning in bioinformatics. She conducted an interactive coding session using Hugging Face libraries.",
-          event: "Hands-on Workshop: Diffusion Models in Healthcare",
-          featured: false
-        },
-        {
-          id: 6,
-          name: "Karthik Sundaram",
-          role: "Senior Edge AI Specialist (Alumnus)",
-          organization: "Intel Edge AI Research Lab",
-          category: "Alumni",
-          date: "2025-08-19",
-          displayDate: "Aug 19, 2025",
-          year: "2025",
-          location: "Hardware Interop Wing",
-          image: createAvatarSvg("Karthik Sundaram", "#0284c7", "#0c4a6e"),
-          topics: ["OpenVINO", "Microcontroller Quantization", "NPU Kernels"],
-          contribution: "Donated 5 neural compute acceleration kits to the lab and mentored students on integer quantization (INT8/INT4).",
-          description: "SIET Alumnus (Class of 2021) now spearheading edge computer vision kernels. Regularly visits the club to conduct practical embedded deployment sprints.",
-          event: "Alumni Knowledge Exchange: Deep Learning on Microcontrollers",
-          featured: false
-        },
-        {
-          id: 7,
-          name: "Dr. Meera Nambiar",
-          role: "Associate Professor & CV Lab Head",
-          organization: "Indian Institute of Technology (IIT Madras)",
-          category: "Faculty",
-          date: "2025-07-02",
-          displayDate: "Jul 02, 2025",
-          year: "2025",
-          location: "Conference Hall A",
-          image: createAvatarSvg("Dr. Meera Nambiar", "#a855f7", "#4c1d95"),
-          topics: ["Vision Transformers", "Attention Mechanisms", "Object Tracking"],
-          contribution: "Evaluated our YOLOv10 edge model benchmark and advised on novel attention head pruning techniques.",
-          description: "Lead investigator in multimodal perception and aerial robotics. Visited as an external academic reviewer for student research publications.",
-          event: "Academic Colloquium: Vision Transformers vs. Modern ConvNets",
-          featured: false
-        },
-        {
-          id: 8,
-          name: "David Chen",
-          role: "Lead Autonomous Systems Engineer",
-          organization: "Tesla Autopilot & Vision Team",
-          category: "Guest Speaker",
-          date: "2025-04-12",
-          displayDate: "Apr 12, 2025",
-          year: "2025",
-          location: "Virtual & Lab Dual Broadcast",
-          image: createAvatarSvg("David Chen", "#ef4444", "#7f1d1d"),
-          topics: ["Occupancy Networks", "Camera-Only Depth", "Fleet Neural Replay"],
-          contribution: "Shared real-world failure cases in autonomous perception and how synthetic simulation bridges the long tail of edge scenarios.",
-          description: "A prominent speaker in computer vision conferences. Delivered a virtual keynote coupled with live hardware telemetry inspection for our lab members.",
-          event: "Keynote Address: Scaling Perception to Millions of Autonomous Vehicles",
-          featured: false
-        },
-        {
-          id: 9,
-          name: "Dr. Rajiv Menon",
-          role: "Director of AI Safety & Governance",
-          organization: "Alan Turing Institute",
-          category: "Special Guest",
-          date: "2025-02-28",
-          displayDate: "Feb 28, 2025",
-          year: "2025",
-          location: "Executive Seminar Hall",
-          image: createAvatarSvg("Dr. Rajiv Menon", "#6366f1", "#312e81"),
-          topics: ["Algorithmic Bias", "AI Alignment", "Red Teaming LLMs"],
-          contribution: "Authored an interactive red-teaming checklist adopted by our student chapter for all public-facing chatbots.",
-          description: "International thought leader on safety standards for foundation models. Visited during the National AI Safety symposium hosted at our institution.",
-          event: "Distinguished Lecture: Engineering Ethical & Trustworthy AI",
-          featured: false
-        },
-        {
-          id: 10,
-          name: "Sofia Al-Mansoor",
-          role: "Principal Robotics Control Architect",
-          organization: "Boston Dynamics Research",
-          category: "Collaborator",
-          date: "2024-11-20",
-          displayDate: "Nov 20, 2024",
-          year: "2024",
-          location: "Robotics Testing Course",
-          image: createAvatarSvg("Sofia Al-Mansoor", "#14b8a6", "#134e4a"),
-          topics: ["Quadruped Locomotion", "Model Predictive Control", "ROS 2"],
-          contribution: "Assisted student engineers in tuning trajectory planning algorithms for rough terrain traversal on our quadruped prototype.",
-          description: "Collaborative research partner working on open-source dynamic balance controllers for legged robotic systems.",
-          event: "Joint Lab Session: Dynamic Balance in Quadruped Robotics",
-          featured: false
-        },
-        {
-          id: 11,
-          name: "Vikramaditya Bose",
-          role: "Chief Data Scientist",
-          organization: "Snowflake AI Core",
-          category: "Industry",
-          date: "2024-09-15",
-          displayDate: "Sep 15, 2024",
-          year: "2024",
-          location: "Innovation Amphitheater",
-          image: createAvatarSvg("Vikramaditya Bose", "#0ea5e9", "#0369a1"),
-          topics: ["Enterprise RAG", "Vector Databases", "MLOps Pipelines"],
-          contribution: "Presented live benchmarks on hybrid sparse-dense vector retrieval and sponsored cloud credits for our student lab projects.",
-          description: "Veteran data science leader with over 18 years building production machine learning systems for Fortune 500 enterprises.",
-          event: "Technical Session: Modern Enterprise Retrieval-Augmented Generation",
-          featured: false
-        },
-        {
-          id: 12,
-          name: "Dr. Clara Dupont",
-          role: "Senior NLP Research Scientist",
-          organization: "Hugging Face Open Science",
-          category: "Research",
-          date: "2024-04-18",
-          displayDate: "Apr 18, 2024",
-          year: "2024",
-          location: "Neural Compute Lab 304",
-          image: createAvatarSvg("Dr. Clara Dupont", "#f97316", "#7c2d12"),
-          topics: ["Small Language Models", "LoRA / QLoRA", "Open Datasets"],
-          contribution: "Helped student researchers fine-tune 3B parameter open models for Indic language clinical query understanding.",
-          description: "Open-source champion contributor to transformers and PEFT libraries. Regularly supports collegiate research collectives with dataset curation.",
-          event: "Open Science Sprint: Efficient Fine-Tuning with LoRA & PEFT",
-          featured: false
+      const API_CONFIG = {
+        baseUrl: window.location.origin.includes('localhost') || window.location.origin.includes('127.0.0.1')
+          ? 'http://localhost:5000/api/v1/visitors'
+          : '/api/v1/visitors'
+      };
+
+      function escapeHtml(str) {
+        if (!str) return '';
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      async function fetchVisitorsApi(params = {}) {
+        const query = new URLSearchParams();
+        if (params.search) query.set('search', params.search);
+        if (params.category && params.category !== 'All') query.set('category', params.category);
+        if (params.year && params.year !== 'All') query.set('year', params.year);
+        if (params.featured !== undefined) query.set('featured', params.featured);
+        if (params.sort) query.set('sort', params.sort);
+        if (params.page) query.set('page', params.page);
+        if (params.limit) query.set('limit', params.limit);
+
+        const url = `${API_CONFIG.baseUrl}${query.toString() ? '?' + query.toString() : ''}`;
+        const response = await fetch(url);
+        if (!response.ok) {
+          throw new Error(`API error: ${response.status}`);
         }
-      ];
+        const json = await response.json();
+        if (!json.success || !json.data) {
+          throw new Error(json.message || 'Failed to fetch visitors from MongoDB');
+        }
+        return json.data;
+      }
+
+      async function fetchFeaturedVisitorApi() {
+        try {
+          const data = await fetchVisitorsApi({ featured: true, limit: 1 });
+          if (data.visitors && data.visitors.length > 0) {
+            return data.visitors[0];
+          }
+        } catch (err) {
+          console.warn('[Visitors App] Could not load featured visitor via API:', err);
+        }
+        return null;
+      }
+
+      async function fetchVisitorDetailsApi(id) {
+        try {
+          const res = await fetch(`${API_CONFIG.baseUrl}/${encodeURIComponent(id)}`);
+          if (res.ok) {
+            const json = await res.json();
+            if (json.success && json.data && json.data.visitor) {
+              return json.data.visitor;
+            }
+          }
+        } catch (err) {
+          console.warn('[Visitors App] Could not fetch single visitor details by ID:', err);
+        }
+        return null;
+      }
 
       /* ==========================================================================
-         MOMENTS / GALLERY DATASET
-         ========================================================================== */
-      const galleryMoments = [
-        {
-          id: 1,
-          title: "Neural Robotics Hands-on Lab Session",
-          category: "Workshop",
-          date: "February 2026",
-          image: createGallerySvg("Neural Robotics Workshop", "#060913", "#00f2fe")
-        },
-        {
-          id: 2,
-          title: "Quantum AI & Foundation Models Masterclass",
-          category: "Guest Session",
-          date: "January 2026",
-          image: createGallerySvg("Quantum AI Masterclass", "#1e1b4b", "#6366f1")
-        },
-        {
-          id: 3,
-          title: "Edge Vision & Model Quantization Sprint",
-          category: "Tech Talk",
-          date: "November 2025",
-          image: createGallerySvg("Edge Vision Sprint", "#022c22", "#10b981")
-        },
-        {
-          id: 4,
-          title: "Autonomous Navigation Hardware Testing",
-          category: "Lab Demo",
-          date: "September 2025",
-          image: createGallerySvg("Autonomous Nav Demo", "#450a0a", "#ef4444")
-        },
-        {
-          id: 5,
-          title: "Industry Mentorship & Pitch Review Night",
-          category: "Summit",
-          date: "May 2025",
-          image: createGallerySvg("Mentorship Pitch Night", "#3b0764", "#a855f7")
-        },
-        {
-          id: 6,
-          title: "Open-Source Generative AI Hackathon Showcase",
-          category: "Hackathon",
-          date: "March 2024",
-          image: createGallerySvg("GenAI Hackathon Showcase", "#1e293b", "#0284c7")
-        }
-      ];
-
-      /* ==========================================================================
-         TIMELINE DATASET (CHRONOLOGICAL MILESTONES)
-         ========================================================================== */
-      const timelineMilestones = [
-        {
-          year: "2026",
-          title: "Quantum & Edge AI Leadership",
-          desc: "Hosted Google DeepMind & NVIDIA architects; expanded real-time sensor fusion & state-space neural models."
-        },
-        {
-          year: "2025",
-          title: "Autonomous Robotics & Safety",
-          desc: "Keynotes from Tesla, Stanford Robotics & Alan Turing Institute; introduced formal algorithmic safety audits."
-        },
-        {
-          year: "2024",
-          title: "Open-Source & LoRA Sprints",
-          desc: "Partnered with Hugging Face and Snowflake engineers for lightweight on-device language models."
-        },
-        {
-          year: "2023",
-          title: "AI Lab Inception & Student Chapter",
-          desc: "Inauguration of the dedicated AI compute infrastructure and initial industry guest lecture series."
-        }
-      ];
-
-      /* ==========================================================================
-         INTERNAL APPLICATION STATE
+         INTERNAL APPLICATION STATE (POWERED BY REAL MONGODB BACKEND)
          ========================================================================== */
       const state = {
-        visitors: visitors,
-        filteredVisitors: [...visitors],
+        visitors: [],           // Currently rendered cards on screen
+        allVisitors: [],        // Full list from API for timeline, gallery moments, and category stats
+        featuredVisitor: null,  // Featured visitor loaded from DB
+        galleryMoments: [],     // Moments array derived from real DB visitors
         search: "",
         category: "All",
         year: "All",
         sort: "newest",
-        visibleCount: 6,
+        page: 1,
+        limit: 6,
+        total: 0,
+        pages: 1,
+        hasNextPage: false,
+        isLoading: false,
         currentLightboxIndex: 0
       };
 
@@ -3808,22 +3599,27 @@
       }
 
       /* ==========================================================================
-         RENDER METHODS
+         RENDER METHODS (DYNAMIC MONGODB BACKED)
          ========================================================================== */
       function renderYearsDropdown() {
-        const years = Array.from(new Set(state.visitors.map(v => v.year))).sort((a, b) => b - a);
+        const source = state.allVisitors.length > 0 ? state.allVisitors : state.visitors;
+        const years = Array.from(new Set(source.map(v => String(v.year)).filter(Boolean))).sort((a, b) => b - a);
         dom.yearSelect.innerHTML = `<option value="All">All Years</option>` +
-          years.map(y => `<option value="${y}">Year ${y}</option>`).join('');
+          years.map(y => `<option value="${y}" ${state.year === String(y) ? 'selected' : ''}>Year ${y}</option>`).join('');
       }
 
       function updateCategoryCounts() {
+        const source = state.allVisitors.length > 0 ? state.allVisitors : state.visitors;
         const categories = {
-          industry: state.visitors.filter(v => v.category === "Industry").length,
-          academic: state.visitors.filter(v => v.category === "Academic").length,
-          research: state.visitors.filter(v => v.category === "Research").length,
-          entrepreneur: state.visitors.filter(v => v.category === "Entrepreneur").length,
-          alumni: state.visitors.filter(v => v.category === "Alumni").length,
-          community: state.visitors.filter(v => v.category === "Community" || v.category === "Special Guest" || v.category === "Collaborator" || v.category === "Guest Speaker").length
+          industry: source.filter(v => (v.category || '').toLowerCase() === "industry").length,
+          academic: source.filter(v => (v.category || '').toLowerCase() === "academic").length,
+          research: source.filter(v => (v.category || '').toLowerCase() === "research").length,
+          entrepreneur: source.filter(v => (v.category || '').toLowerCase() === "entrepreneur").length,
+          alumni: source.filter(v => (v.category || '').toLowerCase() === "alumni").length,
+          community: source.filter(v => {
+            const cat = (v.category || '').toLowerCase();
+            return cat === "community" || cat === "special guest" || cat === "collaborator" || cat === "guest speaker";
+          }).length
         };
 
         const setIfExists = (id, val) => {
@@ -3840,75 +3636,97 @@
       }
 
       function renderFeaturedVisitor() {
-        const featured = state.visitors.find(v => v.featured) || state.visitors[0];
-        if (!featured) return;
+        const featured = state.featuredVisitor || (state.allVisitors.find(v => v.featured)) || state.allVisitors[0];
+        const section = document.querySelector('.ai-vis-featured-section');
+        if (!featured) {
+          if (section) section.style.display = 'none';
+          return;
+        }
+        if (section) section.style.display = 'block';
 
-        document.getElementById('ai-vis-featured-img').src = featured.image;
-        document.getElementById('ai-vis-featured-cat').textContent = featured.category;
-        document.getElementById('ai-vis-featured-date').textContent = featured.displayDate;
-        document.getElementById('ai-vis-featured-name').textContent = featured.name;
-        document.getElementById('ai-vis-featured-role').textContent = featured.role;
-        document.getElementById('ai-vis-featured-org').textContent = featured.organization;
-        document.getElementById('ai-vis-featured-desc').textContent = featured.description;
-        document.getElementById('ai-vis-featured-contrib').textContent = `"${featured.contribution}"`;
+        const imgEl = document.getElementById('ai-vis-featured-img');
+        if (imgEl) imgEl.src = featured.image || (featured.images && featured.images[0]) || '';
+        const catEl = document.getElementById('ai-vis-featured-cat');
+        if (catEl) catEl.textContent = featured.category || '';
+        const dateEl = document.getElementById('ai-vis-featured-date');
+        if (dateEl) dateEl.textContent = featured.displayDate || featured.visitDate || featured.date || '';
+        const nameEl = document.getElementById('ai-vis-featured-name');
+        if (nameEl) nameEl.textContent = featured.name || '';
+        const roleEl = document.getElementById('ai-vis-featured-role');
+        if (roleEl) roleEl.textContent = featured.role || featured.designation || '';
+        const orgEl = document.getElementById('ai-vis-featured-org');
+        if (orgEl) orgEl.textContent = featured.organization || '';
+        const descEl = document.getElementById('ai-vis-featured-desc');
+        if (descEl) descEl.textContent = featured.description || '';
+        const contribEl = document.getElementById('ai-vis-featured-contrib');
+        if (contribEl) contribEl.textContent = featured.contribution || featured.message ? `"${featured.contribution || featured.message}"` : '';
 
         const topicsContainer = document.getElementById('ai-vis-featured-topics');
-        topicsContainer.innerHTML = featured.topics.map(t => `<span class="ai-vis-topic-tag">#${t}</span>`).join('');
+        if (topicsContainer) {
+          const topics = Array.isArray(featured.topics) ? featured.topics : [];
+          topicsContainer.innerHTML = topics.map(t => `<span class="ai-vis-topic-tag">#${escapeHtml(t)}</span>`).join('');
+        }
 
-        document.getElementById('ai-vis-featured-btn').onclick = () => openModal(featured);
+        const btn = document.getElementById('ai-vis-featured-btn');
+        if (btn) {
+          btn.onclick = () => openModal(featured);
+        }
       }
 
-      function filterAndSortVisitors() {
-        let list = [...state.visitors];
+      function createCardHtml(v, idx) {
+        const vId = v.id !== undefined ? v.id : v._id;
+        const vImage = v.image || (v.images && v.images[0]) || '';
+        const vDate = v.displayDate || v.visitDate || v.date || '';
+        const vRole = v.role || v.designation || 'Guest Speaker';
+        const vOrg = v.organization || '';
+        const vDesc = v.description || '';
+        const vTopics = Array.isArray(v.topics) ? v.topics : [];
 
-        // 1. Category Filter
-        if (state.category !== "All") {
-          list = list.filter(v => v.category.toLowerCase() === state.category.toLowerCase());
-        }
-
-        // 2. Year Filter
-        if (state.year !== "All") {
-          list = list.filter(v => v.year === state.year);
-        }
-
-        // 3. Search Query Filter
-        if (state.search) {
-          const q = state.search;
-          list = list.filter(v =>
-            v.name.toLowerCase().includes(q) ||
-            v.role.toLowerCase().includes(q) ||
-            v.organization.toLowerCase().includes(q) ||
-            v.category.toLowerCase().includes(q) ||
-            v.description.toLowerCase().includes(q) ||
-            v.contribution.toLowerCase().includes(q) ||
-            v.event.toLowerCase().includes(q) ||
-            v.topics.some(t => t.toLowerCase().includes(q))
-          );
-        }
-
-        // 4. Sorting
-        if (state.sort === "newest") {
-          list.sort((a, b) => new Date(b.date) - new Date(a.date));
-        } else if (state.sort === "oldest") {
-          list.sort((a, b) => new Date(a.date) - new Date(b.date));
-        } else if (state.sort === "az") {
-          list.sort((a, b) => a.name.localeCompare(b.name));
-        } else if (state.sort === "za") {
-          list.sort((a, b) => b.name.localeCompare(a.name));
-        }
-
-        state.filteredVisitors = list;
-        renderCards();
+        return `
+          <article class="ai-vis-card" data-id="${vId}" style="animation: aiVisFadeUp 0.4s ease forwards ${(idx % 6) * 0.05}s;">
+            <div class="ai-vis-card-img-container">
+              <span class="ai-vis-card-badge">${escapeHtml(v.category || '')}</span>
+              <img src="${vImage}" alt="${escapeHtml(v.name || 'Visitor')}" class="ai-vis-card-img" loading="lazy" />
+              <div class="ai-vis-card-date-badge">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                  <line x1="16" y1="2" x2="16" y2="6"></line>
+                  <line x1="8" y1="2" x2="8" y2="6"></line>
+                </svg>
+                <span>${escapeHtml(vDate)}</span>
+              </div>
+            </div>
+            <div class="ai-vis-card-content">
+              <div>
+                <h3 class="ai-vis-card-name">${escapeHtml(v.name || '')}</h3>
+                <div class="ai-vis-card-role">${escapeHtml(vRole)}</div>
+                <div class="ai-vis-card-org">${escapeHtml(vOrg)}</div>
+              </div>
+              <p class="ai-vis-card-desc">${escapeHtml(vDesc)}</p>
+              <div class="ai-vis-card-footer">
+                <span style="font-size:0.75rem; color:var(--ai-vis-text-dim); font-family:var(--ai-vis-font-mono);">
+                  ${vTopics.length} Key Topics
+                </span>
+                <button type="button" class="ai-vis-card-btn" onclick="AIClubVisitorsApp.openVisitorModalById('${vId}')">
+                  <span>View Details</span>
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
       }
 
       function renderCards() {
-        const total = state.filteredVisitors.length;
-        const visible = state.filteredVisitors.slice(0, state.visibleCount);
+        const visible = state.visitors;
+        const total = state.total;
 
         dom.visibleCountSpan.textContent = visible.length;
         dom.totalCountSpan.textContent = total;
 
-        if (total === 0) {
+        if (total === 0 || visible.length === 0) {
           dom.cardsGrid.innerHTML = '';
           dom.cardsGrid.style.display = 'none';
           dom.emptyState.style.display = 'block';
@@ -3918,74 +3736,211 @@
 
         dom.emptyState.style.display = 'none';
         dom.cardsGrid.style.display = 'grid';
+        dom.cardsGrid.innerHTML = visible.map((v, idx) => createCardHtml(v, idx)).join('');
 
-        dom.cardsGrid.innerHTML = visible.map((v, idx) => `
-          <article class="ai-vis-card" data-id="${v.id}" style="animation: aiVisFadeUp 0.4s ease forwards ${idx * 0.05}s;">
-            <div class="ai-vis-card-img-container">
-              <span class="ai-vis-card-badge">${v.category}</span>
-              <img src="${v.image}" alt="${v.name}" class="ai-vis-card-img" loading="lazy" />
-              <div class="ai-vis-card-date-badge">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                  <line x1="16" y1="2" x2="16" y2="6"></line>
-                  <line x1="8" y1="2" x2="8" y2="6"></line>
-                </svg>
-                <span>${v.displayDate}</span>
-              </div>
-            </div>
-            <div class="ai-vis-card-content">
-              <div>
-                <h3 class="ai-vis-card-name">${v.name}</h3>
-                <div class="ai-vis-card-role">${v.role}</div>
-                <div class="ai-vis-card-org">${v.organization}</div>
-              </div>
-              <p class="ai-vis-card-desc">${v.description}</p>
-              <div class="ai-vis-card-footer">
-                <span style="font-size:0.75rem; color:var(--ai-vis-text-dim); font-family:var(--ai-vis-font-mono);">
-                  ${v.topics.length} Key Topics
-                </span>
-                <button type="button" class="ai-vis-card-btn" onclick="AIClubVisitorsApp.openVisitorModalById(${v.id})">
-                  <span>View Details</span>
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                    <polyline points="9 18 15 12 9 6"></polyline>
-                  </svg>
-                </button>
-              </div>
-            </div>
-          </article>
-        `).join('');
-
-        // Handle Load More Button Visibility
-        if (visible.length >= total) {
-          dom.loadMoreBox.style.display = 'none';
-        } else {
+        if (state.hasNextPage) {
           dom.loadMoreBox.style.display = 'block';
+        } else {
+          dom.loadMoreBox.style.display = 'none';
+        }
+      }
+
+      function appendCards(newItems) {
+        if (!newItems || !newItems.length) return;
+        const startIndex = state.visitors.length - newItems.length;
+        const html = newItems.map((v, idx) => createCardHtml(v, startIndex + idx)).join('');
+        dom.cardsGrid.insertAdjacentHTML('beforeend', html);
+
+        dom.visibleCountSpan.textContent = state.visitors.length;
+        dom.totalCountSpan.textContent = state.total;
+
+        if (state.hasNextPage) {
+          dom.loadMoreBox.style.display = 'block';
+        } else {
+          dom.loadMoreBox.style.display = 'none';
+        }
+      }
+
+      function showApiErrorState(message = 'Unable to load visitor information right now. Please try again.') {
+        if (!dom.cardsGrid) return;
+        dom.cardsGrid.style.display = 'block';
+        if (dom.emptyState) dom.emptyState.style.display = 'none';
+        if (dom.loadMoreBox) dom.loadMoreBox.style.display = 'none';
+        if (dom.visibleCountSpan) dom.visibleCountSpan.textContent = '0';
+        if (dom.totalCountSpan) dom.totalCountSpan.textContent = '0';
+
+        dom.cardsGrid.innerHTML = `
+          <div class="ai-vis-error-state" style="grid-column: 1 / -1; text-align: center; padding: 56px 24px; background: var(--ai-vis-bg-card); border: 1px solid var(--ai-vis-border-subtle); border-radius: 20px; margin: 20px 0; backdrop-filter: blur(16px);">
+            <div style="width: 54px; height: 54px; border-radius: 50%; background: rgba(239, 68, 68, 0.12); display: flex; align-items: center; justify-content: center; margin: 0 auto 16px;">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="8" x2="12" y2="12"></line>
+                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+              </svg>
+            </div>
+            <h3 style="font-family: var(--ai-vis-font-display); font-size: 1.3rem; font-weight: 700; color: #f87171; margin-bottom: 8px;">
+              ${escapeHtml(message)}
+            </h3>
+            <p style="color: var(--ai-vis-text-muted); font-size: 0.95rem; max-width: 480px; margin: 0 auto 24px; line-height: 1.6;">
+              Ensure the backend server is running (<code style="color:var(--ai-vis-cyan); font-family:var(--ai-vis-font-mono);">npm run dev</code> on port 5000) and MongoDB is active.
+            </p>
+            <button type="button" class="ai-vis-btn-primary" onclick="AIClubVisitorsApp.loadInitialData()" style="display: inline-flex; align-items: center; gap: 8px; margin: 0 auto;">
+              <span>Retry Connection</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="23 4 23 10 17 10"></polyline>
+                <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+              </svg>
+            </button>
+          </div>
+        `;
+      }
+
+      let searchDebounceTimer = null;
+
+      function filterAndSortVisitors(immediate = false) {
+        if (!immediate && state.search) {
+          clearTimeout(searchDebounceTimer);
+          searchDebounceTimer = setTimeout(() => {
+            executeFilterQuery();
+          }, 280);
+        } else {
+          clearTimeout(searchDebounceTimer);
+          executeFilterQuery();
+        }
+      }
+
+      async function executeFilterQuery() {
+        state.page = 1;
+        state.isLoading = true;
+
+        try {
+          const data = await fetchVisitorsApi({
+            search: state.search,
+            category: state.category,
+            year: state.year,
+            sort: state.sort,
+            page: state.page,
+            limit: state.limit
+          });
+
+          state.visitors = data.visitors || [];
+          state.page = data.pagination.page;
+          state.total = data.pagination.total;
+          state.pages = data.pagination.pages;
+          state.hasNextPage = data.pagination.hasNextPage;
+
+          renderCards();
+        } catch (err) {
+          console.error('[Visitors App] Filter Query Error:', err);
+          showApiErrorState('Unable to load visitor information right now. Please try again.');
+        } finally {
+          state.isLoading = false;
+        }
+      }
+
+      async function handleLoadMore() {
+        if (state.isLoading || !state.hasNextPage) return;
+        state.isLoading = true;
+        dom.loadMoreBtn.disabled = true;
+        const originalText = dom.loadMoreBtn.innerHTML;
+        dom.loadMoreBtn.innerHTML = `<span>Loading more...</span>`;
+
+        try {
+          const nextPage = state.page + 1;
+          const data = await fetchVisitorsApi({
+            search: state.search,
+            category: state.category,
+            year: state.year,
+            sort: state.sort,
+            page: nextPage,
+            limit: state.limit
+          });
+
+          state.page = data.pagination.page;
+          state.hasNextPage = data.pagination.hasNextPage;
+          state.total = data.pagination.total;
+
+          // Append without duplicates
+          const existingIds = new Set(state.visitors.map(v => String(v.id !== undefined ? v.id : v._id)));
+          const newItems = (data.visitors || []).filter(v => !existingIds.has(String(v.id !== undefined ? v.id : v._id)));
+          state.visitors = state.visitors.concat(newItems);
+
+          appendCards(newItems);
+        } catch (err) {
+          console.error('[Visitors App] Load more error:', err);
+        } finally {
+          state.isLoading = false;
+          dom.loadMoreBtn.disabled = false;
+          dom.loadMoreBtn.innerHTML = originalText;
+          dom.loadMoreBox.style.display = state.hasNextPage ? 'block' : 'none';
         }
       }
 
       function renderTimeline() {
         const track = document.getElementById('ai-vis-timeline-track');
-        track.innerHTML = timelineMilestones.map(m => `
+        if (!track) return;
+
+        const source = state.allVisitors.length > 0 ? state.allVisitors : state.visitors;
+        if (!source || !source.length) {
+          track.innerHTML = `<div style="color:var(--ai-vis-text-dim); padding:20px; font-size:0.9rem;">Visitor timeline records updating...</div>`;
+          return;
+        }
+
+        // Group by year and sort descending
+        const years = Array.from(new Set(source.map(v => String(v.year)).filter(Boolean))).sort((a, b) => b - a);
+
+        const milestones = years.map(yr => {
+          const visitorsInYear = source.filter(v => String(v.year) === String(yr));
+          const featuredInYear = visitorsInYear.find(v => v.featured) || visitorsInYear[0];
+          const orgs = Array.from(new Set(visitorsInYear.map(v => v.organization))).slice(0, 3).join(', ');
+          const title = featuredInYear.event || `${featuredInYear.name} (${featuredInYear.organization})`;
+          const desc = featuredInYear.description || `Engaged with industry leaders and research scholars from ${orgs}.`;
+
+          return {
+            year: yr,
+            title,
+            desc
+          };
+        });
+
+        track.innerHTML = milestones.map(m => `
           <div class="ai-vis-timeline-card">
             <div class="ai-vis-timeline-node-pin"></div>
-            <div class="ai-vis-timeline-year">${m.year}</div>
-            <h4 class="ai-vis-timeline-title">${m.title}</h4>
-            <p class="ai-vis-timeline-desc">${m.desc}</p>
+            <div class="ai-vis-timeline-year">${escapeHtml(m.year)}</div>
+            <h4 class="ai-vis-timeline-title">${escapeHtml(m.title)}</h4>
+            <p class="ai-vis-timeline-desc">${escapeHtml(m.desc)}</p>
           </div>
         `).join('');
       }
 
       function renderGallery() {
         const grid = document.getElementById('ai-vis-gallery-grid');
-        grid.innerHTML = galleryMoments.map((g, idx) => `
+        if (!grid) return;
+
+        const source = state.allVisitors.length > 0 ? state.allVisitors : state.visitors;
+        if (!source || !source.length) {
+          grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; color:var(--ai-vis-text-dim); padding:30px;">Photo moments archive updating...</div>`;
+          return;
+        }
+
+        // Derive moments from real DB visitors
+        state.galleryMoments = source.map((v, idx) => ({
+          id: v.id || v._id,
+          title: v.event || `${v.name} • ${v.organization}`,
+          category: v.category || 'Guest Session',
+          date: v.displayDate || v.visitDate || (v.year ? `Year ${v.year}` : 'Archive'),
+          image: v.image || (v.images && v.images[0]) || ''
+        })).filter(item => Boolean(item.image));
+
+        grid.innerHTML = state.galleryMoments.slice(0, 8).map((g, idx) => `
           <div class="ai-vis-gallery-item" onclick="AIClubVisitorsApp.openLightbox(${idx})">
-            <img src="${g.image}" alt="${g.title}" class="ai-vis-gallery-img" loading="lazy" />
+            <img src="${g.image}" alt="${escapeHtml(g.title)}" class="ai-vis-gallery-img" loading="lazy" />
             <div class="ai-vis-gallery-overlay">
               <div class="ai-vis-gallery-meta">
-                <span>${g.category}</span>
-                <span>${g.date}</span>
+                <span>${escapeHtml(g.category)}</span>
+                <span>${escapeHtml(g.date)}</span>
               </div>
-              <h4 class="ai-vis-gallery-title">${g.title}</h4>
+              <h4 class="ai-vis-gallery-title">${escapeHtml(g.title)}</h4>
             </div>
           </div>
         `).join('');
@@ -3996,18 +3951,19 @@
          ========================================================================== */
       function openModal(v) {
         if (!v) return;
-        dom.modalImg.src = v.image;
-        dom.modalName.textContent = v.name;
-        dom.modalRole.textContent = v.role;
-        dom.modalOrg.textContent = v.organization;
-        dom.modalCat.textContent = v.category;
-        dom.modalDate.textContent = v.displayDate;
-        dom.modalLoc.textContent = v.location;
-        dom.modalEvent.textContent = v.event;
-        dom.modalContrib.textContent = `"${v.contribution}"`;
-        dom.modalDesc.textContent = v.description;
+        dom.modalImg.src = v.image || (v.images && v.images[0]) || '';
+        dom.modalName.textContent = v.name || '';
+        dom.modalRole.textContent = v.role || v.designation || '';
+        dom.modalOrg.textContent = v.organization || '';
+        dom.modalCat.textContent = v.category || '';
+        dom.modalDate.textContent = v.displayDate || v.visitDate || v.date || '';
+        dom.modalLoc.textContent = v.location || 'AI Lab, SIET Campus';
+        dom.modalEvent.textContent = v.event || 'Distinguished Guest Session';
+        dom.modalContrib.textContent = v.contribution || v.message ? `"${v.contribution || v.message}"` : '';
+        dom.modalDesc.textContent = v.description || '';
 
-        dom.modalTopics.innerHTML = v.topics.map(t => `<span class="ai-vis-topic-tag">#${t}</span>`).join('');
+        const topics = Array.isArray(v.topics) ? v.topics : [];
+        dom.modalTopics.innerHTML = topics.map(t => `<span class="ai-vis-topic-tag">#${escapeHtml(t)}</span>`).join('');
 
         dom.modalBackdrop.classList.add('active');
         document.body.style.overflow = 'hidden';
@@ -4019,6 +3975,7 @@
       }
 
       function openLightbox(index) {
+        if (!state.galleryMoments.length) return;
         state.currentLightboxIndex = index;
         updateLightboxContent();
         dom.lightboxBackdrop.classList.add('active');
@@ -4031,7 +3988,7 @@
       }
 
       function updateLightboxContent() {
-        const item = galleryMoments[state.currentLightboxIndex];
+        const item = state.galleryMoments[state.currentLightboxIndex];
         if (!item) return;
         dom.lightboxImg.src = item.image;
         dom.lightboxTitle.textContent = item.title;
@@ -4040,12 +3997,14 @@
       }
 
       function nextLightbox() {
-        state.currentLightboxIndex = (state.currentLightboxIndex + 1) % galleryMoments.length;
+        if (!state.galleryMoments.length) return;
+        state.currentLightboxIndex = (state.currentLightboxIndex + 1) % state.galleryMoments.length;
         updateLightboxContent();
       }
 
       function prevLightbox() {
-        state.currentLightboxIndex = (state.currentLightboxIndex - 1 + galleryMoments.length) % galleryMoments.length;
+        if (!state.galleryMoments.length) return;
+        state.currentLightboxIndex = (state.currentLightboxIndex - 1 + state.galleryMoments.length) % state.galleryMoments.length;
         updateLightboxContent();
       }
 
@@ -4202,23 +4161,21 @@
       }
 
       /* ==========================================================================
-         EVENT LISTENERS & BINDINGS
+         EVENT LISTENERS & BINDINGS (CONNECTED TO MONGODB API)
          ========================================================================== */
       function bindEvents() {
-        // Live Instant Search
+        // Live Instant Search with Debouncing
         dom.searchInput.addEventListener('input', (e) => {
-          state.search = e.target.value.trim().toLowerCase();
+          state.search = e.target.value.trim();
           dom.searchClear.style.display = state.search ? 'flex' : 'none';
-          state.visibleCount = 6;
-          filterAndSortVisitors();
+          filterAndSortVisitors(false);
         });
 
         dom.searchClear.addEventListener('click', () => {
           dom.searchInput.value = '';
           state.search = '';
           dom.searchClear.style.display = 'none';
-          state.visibleCount = 6;
-          filterAndSortVisitors();
+          filterAndSortVisitors(true);
           dom.searchInput.focus();
         });
 
@@ -4233,8 +4190,7 @@
           btn.classList.add('active');
           btn.setAttribute('aria-selected', 'true');
           state.category = btn.getAttribute('data-category');
-          state.visibleCount = 6;
-          filterAndSortVisitors();
+          filterAndSortVisitors(true);
         });
 
         // Category Cards in "People We Connect With" section
@@ -4243,38 +4199,34 @@
             const cat = card.getAttribute('data-category');
             if (!cat) return;
             state.category = cat;
-            state.visibleCount = 6;
 
-            // Update pills
+            // Update filter pills
             dom.categoryFilters.querySelectorAll('.ai-vis-filter-btn').forEach(b => {
               const matches = b.getAttribute('data-category') === cat;
               b.classList.toggle('active', matches);
               b.setAttribute('aria-selected', matches ? 'true' : 'false');
             });
 
-            filterAndSortVisitors();
-            document.getElementById('explore-visitors').scrollIntoView({ behavior: 'smooth' });
+            filterAndSortVisitors(true);
+            const exploreSection = document.getElementById('explore-visitors');
+            if (exploreSection) exploreSection.scrollIntoView({ behavior: 'smooth' });
           });
         });
 
         // Year Select
         dom.yearSelect.addEventListener('change', (e) => {
           state.year = e.target.value;
-          state.visibleCount = 6;
-          filterAndSortVisitors();
+          filterAndSortVisitors(true);
         });
 
         // Sort Select
         dom.sortSelect.addEventListener('change', (e) => {
           state.sort = e.target.value;
-          filterAndSortVisitors();
+          filterAndSortVisitors(true);
         });
 
-        // Load More Button
-        dom.loadMoreBtn.addEventListener('click', () => {
-          state.visibleCount += 6;
-          renderCards();
-        });
+        // Load More Button (API next page)
+        dom.loadMoreBtn.addEventListener('click', handleLoadMore);
 
         // Reset Filters Button
         dom.clearFiltersBtn.addEventListener('click', resetFilters);
@@ -4348,7 +4300,7 @@
         state.category = 'All';
         state.year = 'All';
         state.sort = 'newest';
-        state.visibleCount = 6;
+        state.page = 1;
 
         dom.searchInput.value = '';
         dom.searchClear.style.display = 'none';
@@ -4361,7 +4313,7 @@
           b.setAttribute('aria-selected', isAll ? 'true' : 'false');
         });
 
-        filterAndSortVisitors();
+        filterAndSortVisitors(true);
       }
 
       function toggleMobileDrawer() {
@@ -4379,26 +4331,52 @@
       }
 
       /* ==========================================================================
-         PUBLIC INIT
+         PUBLIC INITIALIZATION & DATA LOADING
          ========================================================================== */
-      function init() {
+      async function loadInitialData() {
+        try {
+          // 1. Fetch featured visitor from MongoDB
+          state.featuredVisitor = await fetchFeaturedVisitorApi();
+
+          // 2. Fetch full visitor pool for dropdowns, stats, timeline & moments
+          const fullData = await fetchVisitorsApi({ limit: 100 });
+          state.allVisitors = fullData.visitors || [];
+
+          renderYearsDropdown();
+          updateCategoryCounts();
+          renderFeaturedVisitor();
+          renderTimeline();
+          renderGallery();
+
+          // 3. Fetch first page of filtered cards
+          await executeFilterQuery();
+        } catch (err) {
+          console.error('[Visitors App] Initialization error:', err);
+          showApiErrorState('Unable to load visitor information right now. Please try again.');
+        }
+      }
+
+      async function init() {
         cacheDom();
         initTheme();
-        renderYearsDropdown();
-        updateCategoryCounts();
-        renderFeaturedVisitor();
-        filterAndSortVisitors();
-        renderTimeline();
-        renderGallery();
         initCanvasAnimation();
         initObservers();
         bindEvents();
+
+        await loadInitialData();
       }
 
       return {
         init,
-        openVisitorModalById: (id) => {
-          const v = state.visitors.find(item => item.id === id);
+        loadInitialData,
+        openVisitorModalById: async (id) => {
+          let v = state.visitors.find(item => String(item.id) === String(id) || String(item._id) === String(id));
+          if (!v && state.allVisitors) {
+            v = state.allVisitors.find(item => String(item.id) === String(id) || String(item._id) === String(id));
+          }
+          if (!v) {
+            v = await fetchVisitorDetailsApi(id);
+          }
           if (v) openModal(v);
         },
         openLightbox

@@ -3595,8 +3595,10 @@
     const AIClubAchievementsApp = (() => {
 
       const API_CONFIG = {
-        baseUrl: '/api/v1/achievements',
-        useMock: true,
+        baseUrl: (window.location.hostname === 'localhost' && window.location.port === '5000')
+          ? '/api/v1/achievements'
+          : 'http://localhost:5000/api/v1/achievements',
+        useMock: false,
         enableAmbassador: true
       };
 
@@ -3953,41 +3955,71 @@
       };
 
       async function getAchievements(params = {}) {
-        return new Promise((resolve) => {
-          setTimeout(() => {
-            let results = [...MOCK_ACHIEVEMENTS];
+        if (API_CONFIG.useMock) {
+          return new Promise((resolve) => {
+            setTimeout(() => {
+              let results = [...MOCK_ACHIEVEMENTS];
 
-            if (!API_CONFIG.enableAmbassador) {
-              results = results.filter(item => item.category !== 'ambassador');
-            }
+              if (!API_CONFIG.enableAmbassador) {
+                results = results.filter(item => item.category !== 'ambassador');
+              }
 
-            if (params.category && params.category !== 'all') {
-              results = results.filter(item => item.category === params.category);
-            }
+              if (params.category && params.category !== 'all') {
+                results = results.filter(item => item.category.toLowerCase() === params.category.toLowerCase());
+              }
 
-            if (params.year && params.year !== 'all') {
-              results = results.filter(item => item.year.toString() === params.year.toString());
-            }
+              if (params.year && params.year !== 'all') {
+                results = results.filter(item => item.year.toString() === params.year.toString());
+              }
 
-            if (params.search && params.search.trim()) {
-              const q = params.search.toLowerCase().trim();
-              results = results.filter(item =>
-                item.title.toLowerCase().includes(q) ||
-                item.summary.toLowerCase().includes(q) ||
-                item.recipient.toLowerCase().includes(q) ||
-                item.category.toLowerCase().includes(q) ||
-                (item.description && item.description.toLowerCase().includes(q)) ||
-                (item.metric && item.metric.toLowerCase().includes(q))
-              );
-            }
+              if (params.search && params.search.trim()) {
+                const q = params.search.toLowerCase().trim();
+                results = results.filter(item =>
+                  item.title.toLowerCase().includes(q) ||
+                  item.summary.toLowerCase().includes(q) ||
+                  item.recipient.toLowerCase().includes(q) ||
+                  item.category.toLowerCase().includes(q) ||
+                  (item.description && item.description.toLowerCase().includes(q)) ||
+                  (item.metric && item.metric.toLowerCase().includes(q))
+                );
+              }
 
-            if (params.featured === true) {
-              results = results.filter(item => item.featured === true);
-            }
+              if (params.featured === true) {
+                results = results.filter(item => item.featured === true);
+              }
 
-            resolve(results);
-          }, 40);
-        });
+              resolve(results);
+            }, 40);
+          });
+        }
+
+        // Real Production API Query
+        const queryParams = new URLSearchParams();
+        if (params.category && params.category !== 'all') queryParams.append('category', params.category);
+        if (params.year && params.year !== 'all') queryParams.append('year', params.year);
+        if (params.search && params.search.trim()) queryParams.append('search', params.search.trim());
+        if (params.featured !== undefined && params.featured !== null) queryParams.append('featured', params.featured);
+        if (params.sort) queryParams.append('sort', params.sort);
+        queryParams.append('limit', '100');
+
+        const queryString = queryParams.toString();
+        const url = `${API_CONFIG.baseUrl}${queryString ? '?' + queryString : ''}`;
+
+        const response = await fetch(url);
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}: Failed to fetch achievements from server`);
+        }
+
+        const result = await response.json();
+        if (!result.success || !result.data || !Array.isArray(result.data.achievements)) {
+          throw new Error(result.message || 'Invalid API data payload');
+        }
+
+        let achievements = result.data.achievements;
+        if (!API_CONFIG.enableAmbassador) {
+          achievements = achievements.filter(item => item.category !== 'ambassador');
+        }
+        return achievements;
       }
 
       function renderAchievements(list) {
@@ -4236,8 +4268,24 @@
         }
       }
 
-      function openAchievementModal(id) {
-        const item = state.achievements.find(a => a.id === id);
+      async function openAchievementModal(id) {
+        let item = (state.achievements && state.achievements.find(a => a.id === id || a._id === id)) ||
+                   (state.filteredAchievements && state.filteredAchievements.find(a => a.id === id || a._id === id)) ||
+                   (state.featuredAchievements && state.featuredAchievements.find(a => a.id === id || a._id === id));
+
+        if (!item && !API_CONFIG.useMock) {
+          try {
+            const res = await fetch(`${API_CONFIG.baseUrl}/${id}`);
+            if (res.ok) {
+              const json = await res.json();
+              if (json.success && json.data?.achievement) {
+                item = json.data.achievement;
+              }
+            }
+          } catch (e) {
+            console.error("Failed to fetch achievement details:", e);
+          }
+        }
         if (!item) return;
 
         state.activeModalId = id;
@@ -4957,17 +5005,31 @@
         initCounterAnimations();
 
         try {
+          // Request featured achievements specifically from the API backend
+          state.featuredAchievements = await getAchievements({ featured: true });
+          renderFeaturedCarousel(state.featuredAchievements);
+          startCarouselAutoplay();
+
+          // Request all achievements from backend for timeline and interactive gallery
           state.achievements = await getAchievements();
           state.filteredAchievements = [...state.achievements];
-          state.featuredAchievements = state.achievements.filter(a => a.featured);
 
-          renderFeaturedCarousel(state.featuredAchievements);
           renderTimeline(state.achievements);
           renderAchievements(state.filteredAchievements);
-
-          startCarouselAutoplay();
         } catch (err) {
           console.error("Initialization error:", err);
+          const grid = document.getElementById('achieve-cards-grid');
+          if (grid) {
+            grid.innerHTML = `
+              <div class="achieve-error-state" style="grid-column: 1 / -1; text-align: center; padding: 48px 20px;">
+                <h3 style="color:#ef4444; margin-bottom:8px; font-size:1.3rem;">Unable to load achievements right now.</h3>
+                <p style="color:var(--achieve-text-muted); margin-bottom:20px; font-size:0.95rem;">Please check that the AI Club backend server is running on port 5000 and try again.</p>
+                <button class="achieve-btn-primary" onclick="AIClubAchievementsApp.init()">
+                  <span>Try Again</span>
+                </button>
+              </div>
+            `;
+          }
         }
       }
 

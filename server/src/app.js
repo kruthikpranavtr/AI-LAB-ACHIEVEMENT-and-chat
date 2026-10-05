@@ -4,6 +4,8 @@ const helmet = require('helmet');
 const authRoutes = require('./routes/authRoutes');
 const contactRoutes = require('./routes/contactRoutes');
 const projectRoutes = require('./routes/projectRoutes');
+const achievementRoutes = require('./routes/achievementRoutes');
+const visitorRoutes = require('./routes/visitorRoutes');
 
 const app = express();
 
@@ -54,6 +56,12 @@ app.use('/api/v1/contact', contactRoutes);
 
 // 7. Projects API Routes
 app.use('/api/v1/projects', projectRoutes);
+
+// 8. Achievements API Routes
+app.use('/api/v1/achievements', achievementRoutes);
+
+// 9. Visitors API Routes
+app.use('/api/v1/visitors', visitorRoutes);
 
 // 7. 404 Not Found Handler
 app.use((req, res) => {

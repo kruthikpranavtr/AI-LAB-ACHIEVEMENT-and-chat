@@ -31,6 +31,18 @@ const startServer = async () => {
       console.log(`   - POST /api/v1/projects (Admin)`);
       console.log(`   - PUT  /api/v1/projects/:id (Admin)`);
       console.log(`   - DELETE /api/v1/projects/:id (Admin)`);
+      console.log(`🏆 Achievements Endpoints: http://localhost:${PORT}/api/v1/achievements`);
+      console.log(`   - GET  /api/v1/achievements`);
+      console.log(`   - GET  /api/v1/achievements/:id`);
+      console.log(`   - POST /api/v1/achievements (Admin)`);
+      console.log(`   - PUT  /api/v1/achievements/:id (Admin)`);
+      console.log(`   - DELETE /api/v1/achievements/:id (Admin)`);
+      console.log(`👥 Visitors Endpoints: http://localhost:${PORT}/api/v1/visitors`);
+      console.log(`   - GET  /api/v1/visitors`);
+      console.log(`   - GET  /api/v1/visitors/:id`);
+      console.log(`   - POST /api/v1/visitors (Admin)`);
+      console.log(`   - PUT  /api/v1/visitors/:id (Admin)`);
+      console.log(`   - DELETE /api/v1/visitors/:id (Admin)`);
       console.log(`🌍 Mode: ${process.env.NODE_ENV || 'development'}`);
       console.log('===========================================================');
     });
