@@ -330,10 +330,10 @@ async function runAchievementsTestSuite() {
     assert(allMatch && multiFilter.body.data.achievements.length > 0, 'Multi-filter properly combines category, year, and featured');
 
     // Test 9: Search Filter
-    const searchRes = await makeRequest('/api/v1/achievements?search=cern&limit=50');
-    assert(searchRes.status === 200, 'Search query ?search=cern returns 200');
+    const searchRes = await makeRequest('/api/v1/achievements?search=HackerRank&limit=50');
+    assert(searchRes.status === 200, 'Search query ?search=HackerRank returns 200');
     assert(
-      searchRes.body.data.achievements.some((a) => a.title.toLowerCase().includes('cern') || a.summary.toLowerCase().includes('cern')),
+      searchRes.body.data.achievements.some((a) => a.title.toLowerCase().includes('hackerrank') || a.summary.toLowerCase().includes('hackerrank')),
       'Search finds relevant items by title/summary/recipient'
     );
 
