@@ -2902,16 +2902,16 @@
 
             <div class="achieve-hero-quick-stats">
               <div class="achieve-quick-stat-item">
-                <span class="achieve-quick-stat-num">25+</span>
-                <span class="achieve-quick-stat-label">Major Laurels</span>
+                <span class="achieve-quick-stat-num">#1</span>
+                <span class="achieve-quick-stat-label">HackerRank SQL Rank</span>
               </div>
               <div class="achieve-quick-stat-item">
                 <span class="achieve-quick-stat-num">100%</span>
                 <span class="achieve-quick-stat-label">Student Driven</span>
               </div>
               <div class="achieve-quick-stat-item">
-                <span class="achieve-quick-stat-num">Tier-1</span>
-                <span class="achieve-quick-stat-label">National Rank</span>
+                <span class="achieve-quick-stat-num">Top 100</span>
+                <span class="achieve-quick-stat-label">India Innovates 2026</span>
               </div>
             </div>
           </div>
@@ -3447,12 +3447,10 @@
         <div>
           <h4 class="achieve-footer-title">Hall of Fame Info</h4>
           <p style="font-size:0.88rem; color:var(--achieve-text-muted); line-height:1.6; margin-bottom:12px;">
-            Recognized by college administration and global competition consortiums. All claims verified by faculty
-            advisors.
+            Achievements reported by AI Lab members of Sri Shakthi Institute of Engineering and Technology.
           </p>
           <div style="font-family:var(--achieve-font-mono); font-size:0.75rem; color:var(--achieve-text-dim);">
-            API Version: v1.0.4-prod<br>
-            Updated: 2026 Academic Cycle
+                        Updated: 2026 Academic Cycle
           </div>
         </div>
 
@@ -4851,6 +4849,11 @@
 
           const contests = state.achievements.filter(item => ['hackathon', 'competition'].includes(item.category)).length;
           const counts = { all: state.achievements.length, contests, other: state.achievements.length - contests };
+          // Leave out filters that have nothing to show
+          document.querySelectorAll('.achieve-category-btn').forEach(btn => {
+            const category = btn.dataset.category;
+            btn.style.display = category === 'all' || state.achievements.some(item => item.category === category) ? '' : 'none';
+          });
           document.querySelectorAll('.achieve-count-val').forEach(el => { el.textContent = counts[el.dataset.count]; });
 
           renderTimeline(state.achievements);
