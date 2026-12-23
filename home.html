@@ -4908,7 +4908,8 @@ agent.<span class="ai-term-func">compile_neural_engine</span>(precision=<span cl
 
           } else {
             // Backend validation error or rate limit message
-            const errorMsg = (data && data.message) ? data.message : 'Unable to transmit message. Please verify your information and try again.';
+            // No JSON reply means there is no backend behind this copy of the site
+            const errorMsg = (data && data.message) ? data.message : 'Online messages are not available yet. Your message was not sent.';
             if (btn) {
               btn.disabled = false;
               btn.innerHTML = `
@@ -4940,7 +4941,7 @@ agent.<span class="ai-term-func">compile_neural_engine</span>(precision=<span cl
           if (feedback) {
             feedback.style.display = 'block';
             feedback.style.color = '#ef4444';
-            feedback.textContent = '⚠️ Communication offline. Please verify the AI Club backend service is running and try again.';
+            feedback.textContent = '⚠️ Online messages are not available right now. Your message was not sent.';
           }
         }
       }

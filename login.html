@@ -2292,14 +2292,24 @@
           state.isLoading = false;
           dom.loginSubmitBtn.classList.remove('loading');
 
-          setFieldError(dom.loginEmail, dom.loginEmailError, true, 'Backend server unreachable');
-          showToast(`✗ Connection Error: Server not reachable at localhost:5000`);
-
-          openModal({
-            title: 'Backend Connection Notice',
-            body: 'Could not connect to http://localhost:5000. Please start the backend server:\n\n1. Open terminal in the "server" directory\n2. Run: npm start (or npm run dev)\n3. Ensure MongoDB is running or MONGODB_URI is set in server/.env',
-            buttonText: 'UNDERSTOOD'
-          });
+          // Setup steps are only useful to someone running the site on their own computer
+          const isLocal = ['localhost', '127.0.0.1', ''].includes(window.location.hostname);
+          if (isLocal) {
+            setFieldError(dom.loginEmail, dom.loginEmailError, true, 'Backend server unreachable');
+            showToast('✗ Could not connect. Please try again later.');
+  
+            openModal({
+              title: 'Backend Connection Notice',
+              body: 'Could not connect to http://localhost:5000. Please start the backend server:\n\n1. Open terminal in the "server" directory\n2. Run: npm start (or npm run dev)\n3. Ensure MongoDB is running or MONGODB_URI is set in server/.env',
+              buttonText: 'UNDERSTOOD'
+            });
+          } else {
+            openModal({
+              title: 'Member Login Unavailable',
+              body: 'Member login is not available on this site yet. Please try again later.',
+              buttonText: 'UNDERSTOOD'
+            });
+          }
         }
       }
 
@@ -2420,13 +2430,21 @@
           state.isLoading = false;
           dom.regSubmitBtn.classList.remove('loading');
 
-          showToast(`✗ Connection Error: Server not reachable at localhost:5000`);
+          showToast('✗ Could not connect. Please try again later.');
 
-          openModal({
-            title: 'Backend Connection Notice',
-            body: 'Could not connect to http://localhost:5000. Please start the backend server:\n\n1. Open terminal in the "server" directory\n2. Run: npm start (or npm run dev)\n3. Ensure MongoDB is running or MONGODB_URI is set in server/.env',
-            buttonText: 'UNDERSTOOD'
-          });
+          if (['localhost', '127.0.0.1', ''].includes(window.location.hostname)) {
+            openModal({
+              title: 'Backend Connection Notice',
+              body: 'Could not connect to http://localhost:5000. Please start the backend server:\n\n1. Open terminal in the "server" directory\n2. Run: npm start (or npm run dev)\n3. Ensure MongoDB is running or MONGODB_URI is set in server/.env',
+              buttonText: 'UNDERSTOOD'
+            });
+          } else {
+            openModal({
+              title: 'Registration Unavailable',
+              body: 'Member registration is not available on this site yet. Please try again later.',
+              buttonText: 'UNDERSTOOD'
+            });
+          }
         }
       }
 
