@@ -19,9 +19,9 @@ const seedAchievements = async () => {
     let updatedCount = 0;
 
     for (const item of achievementsData) {
-      // Find by string id or title
+      // Find by id: two achievements can have the same title
       const existing = await Achievement.findOne({
-        $or: [{ id: item.id }, { title: item.title }],
+        id: item.id,
       });
 
       if (existing) {

@@ -22,7 +22,7 @@ const seedDatabase = async () => {
     for (const item of projectsData) {
       // Find by numeric id or title
       const existing = await Project.findOne({
-        $or: [{ id: item.id }, { title: item.title }],
+        id: item.id,
       });
 
       if (existing) {

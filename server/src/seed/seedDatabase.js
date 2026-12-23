@@ -23,7 +23,7 @@ const seedAll = async () => {
     let pUpdated = 0;
     for (const item of projectsData) {
       const existing = await Project.findOne({
-        $or: [{ id: item.id }, { title: item.title }],
+        id: item.id,
       });
       if (existing) {
         await Project.updateOne({ _id: existing._id }, { $set: item });
@@ -41,7 +41,7 @@ const seedAll = async () => {
     let aUpdated = 0;
     for (const item of achievementsData) {
       const existing = await Achievement.findOne({
-        $or: [{ id: item.id }, { title: item.title }],
+        id: item.id,
       });
       if (existing) {
         await Achievement.updateOne({ _id: existing._id }, { $set: item });
