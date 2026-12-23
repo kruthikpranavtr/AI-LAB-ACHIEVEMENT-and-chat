@@ -7,7 +7,8 @@ const jwt = require('jsonwebtoken');
 const mongoose = require('mongoose');
 
 const PORT = 5002;
-const JWT_SECRET = process.env.JWT_SECRET || 'ai_club_siet_super_secret_jwt_key_2026_dev';
+process.env.JWT_SECRET = process.env.JWT_SECRET || 'test-only-secret';
+const JWT_SECRET = process.env.JWT_SECRET;
 
 function makeRequest(path, method = 'GET', body = null, token = null) {
   return new Promise((resolve, reject) => {

@@ -1,4 +1,5 @@
 const jwt = require('jsonwebtoken');
+const jwtSecret = require('../config/jwtSecret');
 
 /**
  * Generate a signed JWT token containing userId and role
@@ -11,7 +12,7 @@ const generateToken = (user) => {
     role: user.role || 'member',
   };
 
-  const secret = process.env.JWT_SECRET || 'ai_club_siet_super_secret_jwt_key_2026_dev';
+  const secret = jwtSecret();
   const expiresIn = process.env.JWT_EXPIRES_IN || '7d';
 
   return jwt.sign(payload, secret, { expiresIn });

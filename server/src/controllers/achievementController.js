@@ -1,3 +1,4 @@
+const escapeRegex = require('../utils/escapeRegex');
 const mongoose = require('mongoose');
 const Achievement = require('../models/Achievement');
 
@@ -41,7 +42,7 @@ const getAchievements = async (req, res) => {
 
     // 1. Category Filter (case-insensitive, ignore "all")
     if (category && category.toLowerCase() !== 'all') {
-      query.category = { $regex: new RegExp(`^${category.trim()}$`, 'i') };
+      query.category = { $regex: new RegExp(`^${escapeRegex(category).trim()}$`, 'i') };
     }
 
     // 2. Year Filter (ignore "all")
@@ -60,7 +61,7 @@ const getAchievements = async (req, res) => {
     // 4. Search Filter (searches: title, category, summary, description, recipient, metric)
     if (search && search.trim()) {
       const s = search.trim();
-      const searchRegex = new RegExp(s, 'i');
+      const searchRegex = new RegExp(escapeRegex(s), 'i');
       query.$or = [
         { title: searchRegex },
         { category: searchRegex },

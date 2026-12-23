@@ -1,5 +1,6 @@
 const jwt = require('jsonwebtoken');
 const User = require('../models/User');
+const jwtSecret = require('../config/jwtSecret');
 
 /**
  * Middleware to authenticate requests via Bearer JWT
@@ -24,7 +25,7 @@ const protect = async (req, res, next) => {
     }
 
     // 3. Verify JWT
-    const secret = process.env.JWT_SECRET || 'ai_club_siet_super_secret_jwt_key_2026_dev';
+    const secret = jwtSecret();
     let decoded;
 
     try {

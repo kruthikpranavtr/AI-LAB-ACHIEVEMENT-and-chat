@@ -96,7 +96,7 @@ const login = async (req, res) => {
     const { email, password } = req.body;
 
     // Validate inputs
-    if (!email || !password) {
+    if (!email || !password || typeof password !== 'string') {
       return res.status(400).json({
         success: false,
         message: 'Email and password are required.',

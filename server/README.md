@@ -123,7 +123,7 @@ You can use either a **Local MongoDB** installation or a **Free Cloud MongoDB At
    PORT=5000
    NODE_ENV=development
    MONGODB_URI=mongodb://127.0.0.1:27017/ai_club_db
-   JWT_SECRET=ai_club_siet_super_secret_jwt_key_2026_dev
+   JWT_SECRET=replace_with_a_long_random_string
    JWT_EXPIRES_IN=7d
    CLIENT_URL=http://localhost:5500
    ```

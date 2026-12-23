@@ -1,3 +1,4 @@
+const escapeRegex = require('../utils/escapeRegex');
 const mongoose = require('mongoose');
 const Project = require('../models/Project');
 
@@ -42,12 +43,12 @@ const getProjects = async (req, res) => {
 
     // 1. Category Filter (skip if "All")
     if (category && category !== 'All') {
-      query.category = { $regex: new RegExp(`^${category.trim()}$`, 'i') };
+      query.category = { $regex: new RegExp(`^${escapeRegex(category).trim()}$`, 'i') };
     }
 
     // 2. Status Filter (skip if "All")
     if (status && status !== 'All') {
-      query.status = { $regex: new RegExp(`^${status.trim()}$`, 'i') };
+      query.status = { $regex: new RegExp(`^${escapeRegex(status).trim()}$`, 'i') };
     }
 
     // 3. Year Filter (skip if "All")
@@ -65,13 +66,13 @@ const getProjects = async (req, res) => {
 
     // 5. Technology Filter (skip if "All")
     if (technology && technology !== 'All') {
-      query.technologies = { $elemMatch: { $regex: new RegExp(`^${technology.trim()}$`, 'i') } };
+      query.technologies = { $elemMatch: { $regex: new RegExp(`^${escapeRegex(technology).trim()}$`, 'i') } };
     }
 
     // 6. Search across title, descriptions, category, technologies, team
     if (search && search.trim()) {
       const s = search.trim();
-      const searchRegex = new RegExp(s, 'i');
+      const searchRegex = new RegExp(escapeRegex(s), 'i');
       query.$or = [
         { title: searchRegex },
         { shortDescription: searchRegex },

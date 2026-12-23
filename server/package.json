@@ -5,6 +5,7 @@
   "main": "src/server.js",
   "scripts": {
     "start": "node src/server.js",
+    "test": "node --test security.test.js",
     "dev": "nodemon src/server.js",
     "seed": "node src/seed/seedDatabase.js",
     "seed:projects": "node src/seed/seedProjects.js",

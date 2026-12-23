@@ -43,16 +43,18 @@ const seedDatabase = async () => {
     const adminEmail = process.env.ADMIN_EMAIL || 'admin@ai-lab.siet.ac.in';
     const existingAdmin = await User.findOne({ email: adminEmail });
 
-    if (!existingAdmin) {
-      const defaultPassword = process.env.ADMIN_DEFAULT_PASSWORD || 'Admin@AILab2026';
+    const adminPassword = process.env.ADMIN_DEFAULT_PASSWORD;
+    if (!existingAdmin && (!adminPassword || adminPassword.length < 8)) {
+      console.log('! Admin not created: set ADMIN_DEFAULT_PASSWORD (8+ characters) in server/.env and run again.');
+    } else if (!existingAdmin) {
       await User.create({
         name: 'AI Lab Lead Administrator',
         email: adminEmail,
-        password: defaultPassword,
+        passwordHash: await User.hashPassword(adminPassword),
         role: 'admin',
         isActive: true,
       });
-      console.log(`✓ Default Admin Created: ${adminEmail} (password: ${defaultPassword})`);
+      console.log(`✓ Default Admin Created: ${adminEmail}`);
     } else {
       // Ensure admin has role 'admin'
       if (existingAdmin.role !== 'admin') {

@@ -23,8 +23,7 @@ app.use(
         !origin ||
         origin === 'null' ||
         origin === clientUrl ||
-        origin.startsWith('http://localhost') ||
-        origin.startsWith('http://127.0.0.1')
+        /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)
       ) {
         return callback(null, true);
       }
