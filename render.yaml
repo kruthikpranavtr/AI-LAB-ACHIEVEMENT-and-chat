@@ -1,0 +1,26 @@
+# Hosting on Render: dashboard.render.com > New > Blueprint > choose this repository.
+# Render asks for the values marked "sync: false".
+services:
+  - type: web
+    name: ai-lab
+    runtime: node
+    plan: free
+    rootDir: server
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 22
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: MONGODB_URI # free cluster from MongoDB Atlas
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_DEFAULT_PASSWORD # 8 or more characters
+        sync: false

@@ -54,3 +54,8 @@ An interactive, futuristic web portal for the college AI Lab and Student Chapter
 ## 🚀 Getting Started
 
 Simply open `index.html` (or `home.html`), `achievement.html`, or `chat.html` in any modern web browser. No complex build tools or backend servers required!
+
+## Put it online
+
+[Deploy to Render](https://render.com/deploy?repo=https://github.com/kruthikpranavtr/ai-lab-achievement-and-chat) reads `render.yaml` and starts the site with its server. Render asks for `MONGODB_URI` (MongoDB Atlas), `ADMIN_EMAIL` and `ADMIN_DEFAULT_PASSWORD`.
+The free plan sleeps after 15 minutes without visitors, so the first page can take about a minute.

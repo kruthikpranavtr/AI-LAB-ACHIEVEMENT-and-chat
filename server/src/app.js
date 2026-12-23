@@ -1,6 +1,7 @@
 const express = require('express');
 const cors = require('cors');
 const helmet = require('helmet');
+const path = require('path');
 const authRoutes = require('./routes/authRoutes');
 const contactRoutes = require('./routes/contactRoutes');
 const projectRoutes = require('./routes/projectRoutes');
@@ -9,11 +10,21 @@ const visitorRoutes = require('./routes/visitorRoutes');
 
 const app = express();
 
+// Behind the proxy of a hosting service the visitor's address is in a header (needed for the login limits)
+if (process.env.NODE_ENV === 'production') app.set('trust proxy', 1);
+
+// The website itself: only the pages and the assets folder, never server files
+const SITE_DIR = path.join(__dirname, '..', '..');
+app.use('/assets', express.static(path.join(SITE_DIR, 'assets')));
+app.get(/^\/([a-z]+\.html)?$/, (req, res, next) => {
+  res.sendFile(req.params[0] || 'index.html', { root: SITE_DIR }, err => err && next());
+});
+
 // 1. Security Headers via Helmet
 app.use(helmet());
 
 // 2. CORS configuration: allows requests from client frontend
-const clientUrl = process.env.CLIENT_URL || 'http://localhost:5500';
+const clientUrl = process.env.CLIENT_URL || process.env.RENDER_EXTERNAL_URL || 'http://localhost:5500';
 
 app.use(
   cors({

@@ -11,6 +11,7 @@ const startServer = async () => {
   try {
     // Connect to MongoDB
     await connectDB();
+    if (process.env.NODE_ENV === 'production') await require('./seed/firstStart')();
 
     // Listen on configured port
     app.listen(PORT, () => {
