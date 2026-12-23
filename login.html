@@ -2200,7 +2200,9 @@
       /* ==========================================================================
          API CONFIGURATION
          ========================================================================== */
-      const API_BASE_URL = 'http://localhost:5000/api/v1/auth';
+      const API_BASE_URL = ['localhost', '127.0.0.1', ''].includes(window.location.hostname) && window.location.port !== '5000'
+        ? 'http://localhost:5000/api/v1/auth'
+        : '/api/v1/auth';
 
       /* ==========================================================================
          LOGIN SUBMISSION HANDLER (REAL BACKEND INTEGRATION)

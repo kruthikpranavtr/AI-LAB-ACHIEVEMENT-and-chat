@@ -1,0 +1,114 @@
+[
+ {
+  "title": "International Faraway Hackathon – Global Selection",
+  "category": "hackathon",
+  "date": "2026-08-22",
+  "summary": "Selected among the Top 100 teams globally out of 11,000+ international participants at Chandigarh University, representing SIET.",
+  "recipient": "Aswin – II CSE, Nitish R. G – II CSE, Padmanabhan Suresh Babu – II CSE, Nakshatra S. V – II CSE, Meenakshi C – II CSE, Viswanath N – II CSE, Shreekumar – II AI&DS, Prithic P – II AIML",
+  "metric": "Top 100 Teams Globally / 11,000+ Participants Worldwide"
+ },
+ {
+  "title": "HackerRank Orchestrate – 24-Hour AI-Agent Hackathon",
+  "category": "hackathon",
+  "date": "2026-08-16",
+  "summary": "Among 1,983 participants, AI Lab students secured top world leaderboard rankings in the 24-hour autonomous agent hackathon.",
+  "recipient": "Nitish R.G., Shreekumar B., Suchit, Santheesh, Arun Prasath, Nakshatra S.V.",
+  "metric": "World Ranks #162, #209, #558, #1215, #1227, #1360 (1,983 Participants)"
+ },
+ {
+  "title": "Next.js UI/UX Hackathon",
+  "category": "competition",
+  "date": "2026-07-20",
+  "summary": "Secured First Place in the Next.js UI/UX Hackathon organized by Crowdera Foundation, advancing to an executive frontend developer interview.",
+  "recipient": "Shreekumar – II AIDS",
+  "metric": "First Place Winner & Frontend Developer Internship Interview"
+ },
+ {
+  "title": "Java Package Development for AI Applications",
+  "category": "other",
+  "date": "2026-07-12",
+  "summary": "Developed SIDD-AI, a lightweight, unified Java SDK for OpenAI, Google Gemini, Anthropic Claude, and Ollama with 450+ downloads in 2 weeks across 33 companies.",
+  "recipient": "Prabhu Siddarth A V, III Year, IT",
+  "metric": "450+ Downloads & 33 Companies in 2 Weeks (Open-Source SDK)"
+ },
+ {
+  "title": "International Internship",
+  "category": "other",
+  "date": "2026-07-04",
+  "summary": "Selected as an AI Intern at Movvr Pvt. Ltd. and ranked among the Top 50 participants out of 700+ in the Sarvam AI Epoch Buildathon.",
+  "recipient": "Nitish R. G, II Year, CSE",
+  "metric": "AI Intern (Movvr Pvt. Ltd.) & Top 50 / 700+ (Sarvam AI Epoch Buildathon)"
+ },
+ {
+  "title": "Python Package for Model Context Protocol (MCP)",
+  "category": "other",
+  "date": "2026-06-25",
+  "summary": "Published an MCP Python package enabling agentic tool communication, recording 4,000+ total downloads and over 1,000 within the first 3 days.",
+  "recipient": "Mahibala H, III Year, CSE",
+  "metric": "4,000+ Downloads (1,000+ Downloads in First 3 Days)"
+ },
+ {
+  "title": "HackerRank Orchestrate – Autonomous AI Agents",
+  "category": "competition",
+  "date": "2026-06-18",
+  "summary": "Developed a production-grade autonomous AI agent system under competitive conditions and secured World Rank #73.",
+  "recipient": "Nitish R. G, II Year CSE",
+  "metric": "World Rank #73"
+ },
+ {
+  "title": "HackerRank SQL International Challenge",
+  "category": "competition",
+  "date": "2026-06-14",
+  "summary": "Secured World Rank #1 and earned the Gold Badge (5★ SQL) in the HackerRank SQL International Challenge.",
+  "recipient": "Nitish R. G, II Year CSE",
+  "metric": "World Rank #1 & Gold Badge (5★ SQL)"
+ },
+ {
+  "title": "Frontier Hackathon",
+  "category": "hackathon",
+  "date": "2026-06-08",
+  "summary": "Selected for the international hackathon and accepted into the $250K Pre-Seed Funding Track, receiving startup mentorship and ecosystem support.",
+  "recipient": "Nitish R. G – II CSE, Padmanabhan Suresh Babu – II CSE, Prithic P – II AIML, Mithunesh K – II CSE, Viswanath N – II CSE",
+  "metric": "Accepted into $250K Pre-Seed Funding Track & Startup Mentorship"
+ },
+ {
+  "title": "Meta × PyTorch × Hugging Face OpenEnv Hackathon",
+  "category": "hackathon",
+  "date": "2026-06-02",
+  "summary": "Secured a position among the Top 800 teams globally out of 72,000+ participants.",
+  "recipient": "Nitish R. G – II CSE, Padmanabhan Suresh Babu – II CSE, Prithic P – II AIML",
+  "metric": "Top 800 Teams Globally / 72,000+ Participants"
+ },
+ {
+  "title": "HackerRank Orchestrate – Autonomous AI Agents",
+  "category": "competition",
+  "date": "2026-05-22",
+  "summary": "Secured World Rank #384 in the May edition of the HackerRank Orchestrate Autonomous AI Agents competition.",
+  "recipient": "Nitish R. G, II CSE",
+  "metric": "World Rank #384"
+ },
+ {
+  "title": "Claude Code Builders Conference",
+  "category": "other",
+  "date": "2026-05-12",
+  "summary": "Selected as one of only five speakers from more than 3,300 global applicants for the Anthropic Claude Code Builders Conference.",
+  "recipient": "Nitish R. G, II CSE",
+  "metric": "1 of Only 5 Global Speakers Selected (3,300+ Applicants)"
+ },
+ {
+  "title": "Hack-Nation Global AI Hackathon",
+  "category": "hackathon",
+  "date": "2026-04-18",
+  "summary": "Selected to participate in the international AI hackathon, supported by MIT and partnered with Stanford University and leading global research institutions.",
+  "recipient": "Nitish R. G, II CSE",
+  "metric": "International Selection (Supported by MIT & Stanford University)"
+ },
+ {
+  "title": "India Innovates 2026 – National Innovation Challenge",
+  "category": "competition",
+  "date": "2026-04-06",
+  "summary": "Secured a place among the Top 100 finalists from 25,862+ participants across India and presented their innovative solution at the Grand Finale held at Bharat Mandapam, New Delhi.",
+  "recipient": "Nitish R. G – II CSE, Padmanabhan Suresh Babu – II CSE, Prithic P – II AIML, Nishanth K. R – II CSE, Mithunesh K – II CSE",
+  "metric": "Top 100 Finalists / 25,862+ Participants (Bharat Mandapam Finale)"
+ }
+]

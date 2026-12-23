@@ -30,7 +30,7 @@ An interactive, futuristic web portal for the college AI Lab and Student Chapter
 
 ### 3. AI Lab Assistant (`chat.html`)
 - **Dedicated Chat Application**: Standalone conversational AI interface built with zero backend dependencies.
-- **AI Knowledge Base**: Accurate knowledge covering all club achievements, hackathons, CERN research partnerships, AWS & TensorFlow certifications, and team faculty leads.
+- **Club assistant**: answers only from `assets/achievements.json`, the same list as the achievements page. Update `server/src/seed/initialAchievements.json` and copy the entries to both when there is something new.
 - **Streaming Response Simulation**: Typewriter streaming with stop generation capability.
 - **Conversation Management**: Multi-chat support with conversation creation, history sidebar, search, and local persistence.
 

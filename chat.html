@@ -1665,6 +1665,8 @@
 
     /* Responsive Breakpoints */
     @media (max-width: 992px) {
+      .achieve-nav-links, .achieve-nav-actions .achieve-login-btn { display: none; }
+      .achieve-hamburger { display: flex; }
       .ai-chat-toggle-sidebar-btn {
         display: flex;
       }
@@ -1965,7 +1967,7 @@
             Ask Our AI Lab <span class="ai-chat-gradient-text">Assistant</span>
           </h1>
           <p class="ai-chat-section-desc">
-            Explore our hackathon victories, research breakthroughs, certifications, and student achievements through an interactive, neural assistant.
+            Ask about our hackathons, competitions, internships and student projects.
           </p>
         </div>
 
@@ -2062,17 +2064,17 @@
               <button class="ai-chat-suggestion-chip" data-prompt="Tell me about our top achievements">
                 <span>🏆</span> Top Achievements
               </button>
-              <button class="ai-chat-suggestion-chip" data-prompt="Which hackathons did the club win?">
-                <span>⚡</span> Hackathon Victories
+              <button class="ai-chat-suggestion-chip" data-prompt="Which hackathons and competitions did the club do well in?">
+                <span>⚡</span> Hackathons
               </button>
-              <button class="ai-chat-suggestion-chip" data-prompt="Tell me about CERN & IEEE research collaborations">
-                <span>🔬</span> CERN & Research
+              <button class="ai-chat-suggestion-chip" data-prompt="Which internships and projects are there?">
+                <span>💼</span> Internships & Projects
               </button>
-              <button class="ai-chat-suggestion-chip" data-prompt="What AWS and TensorFlow certifications were achieved?">
-                <span>📜</span> Certifications
+              <button class="ai-chat-suggestion-chip" data-prompt="Tell me about HackerRank results">
+                <span>📈</span> HackerRank
               </button>
-              <button class="ai-chat-suggestion-chip" data-prompt="What student projects have been created?">
-                <span>🚀</span> Projects & AssistiveAI
+              <button class="ai-chat-suggestion-chip" data-prompt="What did Nitish achieve?">
+                <span>🧑‍🎓</span> Ask by name
               </button>
               <button class="ai-chat-suggestion-chip" data-prompt="What is the AI Club and how can I participate?">
                 <span>💡</span> About the Club
@@ -2583,73 +2585,62 @@
         lastUserQuery: ''
       };
 
-      // Mock Knowledge Base directly extracted from the 12 verified achievements on this page
-      const KNOWLEDGE_BASE = {
-        greetings: [
-          "Hello! 👋 I'm the **AI Lab Assistant**. How can I help you explore our college AI Club's achievements, hackathons, research collaborations, certifications, or projects today?",
-          "Welcome! I am the **AI Lab Assistant**. Feel free to ask me anything about our international hackathon championships, IEEE publications, CERN OpenLab partnerships, or student accomplishments!"
-        ],
-        overview: "The **AI Lab (Student Chapter)** at **Sri Shakthi Institute of Engineering and Technology** empowers student engineers and researchers in Machine Learning, Edge AI, Generative Models, and Autonomous Systems. Our members participate in international hackathons, open research, and high-impact industry certifications.",
-        achievements_summary: "🏆 **AI Lab Key Laurels & Milestones:**\n\n1. **Global AI Hackathon 2026 Grand Championship** in Singapore ($15,000 + Cloud Grants) by *Team NeuralForge* for *NeuroPulse* edge-AI clinical triage.\n2. **National Kaggle LLM Reasoning Challenge (Gold Medal Tier - Rank #2/1,200+)** by *Karthik Raja & Aditi Sharma*.\n3. **CERN OpenLab Research Partnership** co-developing geometric graph neural networks for particle trajectory reconstruction.\n4. **IEEE IAS Best Research Paper Award** for *Adaptive LoRA Distillation for Edge Autonomous Robotics* by *Siddharth Nair & Dr. V. Raman*.\n5. **Smart India Hackathon (SIH) 2024 National Champions** (Rs. 1,00,000) by *Team VisionAgro* for edge-AI crop pathology drone.\n6. **AWS & TensorFlow Certifications**: 24 AWS ML Specialty certified members and 35 Google TensorFlow certified developers.",
-        hackathons: "⚡ **Hackathon Victories & Competitive Laurels:**\n\n• **Global AI Hackathon 2026 (Singapore Hybrid)**: *Team NeuralForge* (Aarav, Priya, Rohan & Sneha) clinched **1st Grand Championship** among 450+ international university teams, winning $15,000 + Cloud Grants for *NeuroPulse* (an edge-AI clinical triage copilot with 97.4% diagnostic concordance).\n• **Smart India Hackathon (SIH) 2024**: *Team VisionAgro* secured **1st Position in Hardware/AI** (Rs. 1,00,000 Cash Prize) for their multispectral crop blight detection drone selected from 65,000 applicant teams.\n• **State Inter-College AI Project Expo 2024**: *Team AssistiveAI* won the **Overall State Innovation Gold Trophy** for an offline edge Indian Sign Language translator running on Raspberry Pi 5.",
-        competitions: "🎯 **Competitions & Challenges:**\n\n• **National Kaggle LLM Reasoning Challenge**: *Karthik Raja & Aditi Sharma* ranked **#2 nationwide** among 1,200+ teams (Gold Medal Tier) with a hybrid RAG pipeline with speculative decoding.\n• **State Project Expo**: Innovation Gold Trophy for *AssistiveAI* real-time sign-to-speech translation with 98% accuracy and sub-80ms latency.",
-        collaborations: "🔬 **Research Partnerships & Collaborations:**\n\n• **CERN OpenLab**: Bilateral academic research initiative co-developing geometric graph neural networks for high-energy collision particle trajectory reconstruction, reducing latency by 42%.\n• **DeepLearning.AI**: Premier regional study group partner recognition by Andrew Ng's foundation for weekly coding circles and 600+ student certificate completions.",
-        certifications: "📜 **Certifications & Professional Credentials:**\n\n• **AWS Certified Machine Learning - Specialty**: 24/24 core club members passed on their first attempt (100% pass rate) after an 8-week SageMaker & distributed training bootcamp.\n• **Google TensorFlow Developer Certificate**: 35 sophomore students earned official Google credentials in a single semester.\n• **NVIDIA DLI Ambassador**: Member *Meera Krishnan* selected as 1 of 15 student ambassadors nationwide, training 320+ engineers in GPU computing and TensorRT.",
-        projects: "🚀 **Featured Student AI Projects:**\n\n1. **NeuroPulse**: Lightweight quantized vision-language copilot for low-bandwidth rural clinical triage.\n2. **VisionAgro Drone**: Thermal & multispectral edge-AI drone detecting crop blight 7 days before visual onset.\n3. **AssistiveAI**: Indian Sign Language (ISL) to multilingual speech translation running on Raspberry Pi 5 with zero cloud dependency.\n4. **Foundations of Modern GenAI**: 6-module interactive open curriculum with 5,200+ active learners.",
-        events: "🎉 **Flagship Summits & Community Initiatives:**\n\n• **Synapse 2025**: Annual AI Club Alumni & Industry Summit uniting 250+ student engineers, 40 AI industry alumni, and 12 startup founders, yielding 14 direct summer internship offers.\n• **Foundations of Modern GenAI**: Zero-paywall interactive curriculum encompassing Attention, diffusion models, and LangChain agents.",
-        membership: "🤝 **How to Join & Contact AI Lab:**\n\nOur club is 100% student-driven at **Sri Shakthi Institute of Engineering and Technology**. Students from all engineering batches can join our hands-on study circles, competition squads, or open-source research wings by speaking with club leads or visiting our lab room.",
-        fallback: "I don't have that specific information in the current AI Club dataset. You can ask me about our **hackathon championships (Global AI Hackathon, SIH)**, **CERN & IEEE research collaborations**, **AWS & TensorFlow certifications**, **student projects (NeuroPulse, VisionAgro, AssistiveAI)**, or the **Synapse 2025 summit**!"
-      };
+      // Answers come only from the club's own achievement list (assets/achievements.json, the same list as the achievements page)
+      let achievements = [];
+      const achievementsReady = fetch('assets/achievements.json')
+        .then(res => (res.ok ? res.json() : []))
+        .then(list => { achievements = list.sort((x, y) => y.date.localeCompare(x.date)); })
+        .catch(() => {});
 
-      // Mock AI response generator (Frontend only, easily replaceable with fetch('/api/chat') in the future)
+      const ABOUT = "The **AI Lab Student Chapter** is a student community at **Sri Shakthi Institute of Engineering and Technology**, Coimbatore. Members learn machine learning by building projects and take part in hackathons.";
+      const JOIN = "**Join or contact us:** talk to a chapter member in the AI and ML department (see the Contact page). Students of every year and branch can join, no experience needed.";
+      const EXAMPLES = "You can ask:\n• *Which hackathons did the club do well in?*\n• *What did Nitish achieve?*\n• *Which internships and projects are there?*\n• *How can I join?*";
+      const NOT_KNOWN = `I can't answer that. I only know the AI Lab's achievement list, not general or current facts.\n\n${EXAMPLES}`;
+      const COMMON_WORDS = new Set("the and for our are was were did does have has with what which who whom when where why how tell about show list give please any all club lab team student students member members achieve achieved achievement achievements win won get got their there that this from you your can could latest recent top best most know more year years iii into india now today current is it in on of to at by do my me we or an ai id so be i".split(" "));
+
+      const words = text => String(text || '').toLowerCase().split(/[^a-z0-9.+#]+/).filter(Boolean);
+      const when = date => new Date(date + 'T00:00:00').toLocaleDateString('en-IN', { month: 'long', year: 'numeric' });
+      const line = item => `• **${item.title}** (${when(item.date)}): ${item.metric}. ${item.recipient}`;
+      const isContest = item => ['hackathon', 'competition'].includes(item.category);
+
+      function listAnswer(title, items, limit = 6) {
+        const more = items.length > limit ? `\n\n${items.length - limit} more are on the Achievements page.` : '';
+        return `**${title}**\n\n${items.slice(0, limit).map(line).join('\n')}${more}`;
+      }
+
+      function detailAnswer(item) {
+        return `**${item.title}** (${when(item.date)})\n\n${item.summary}\n\n• Result: ${item.metric}\n• Who: ${item.recipient}`;
+      }
+
       function aiChatGenerateResponse(userQuery) {
-        const q = (userQuery || '').toLowerCase().trim();
+        const asked = words(userQuery);
+        const has = (...options) => asked.some(w => options.some(o => w === o || (o.length > 4 && w.startsWith(o))));
+        if (!asked.length) return "Please type a question about the AI Lab.";
+        if (has('hello', 'hi', 'hey', 'vanakkam', 'help') || /who are you|what can you do/i.test(userQuery)) {
+          return `Hello! I answer questions about the AI Lab from the club's achievement list.\n\n${EXAMPLES}`;
+        }
+        // The club list says nothing about offices, prices or the news. Do not match such a question to an event name.
+        if (/\b(prime|chief) minister\b|\bpresident\b|\b(cm|pm)\b|\bcapital of\b|\bweather\b|\bprice\b|\bnews\b|\bcricket\b/i.test(userQuery)) return NOT_KNOWN;
+        if (has('join', 'contact', 'membership', 'participate', 'register')) return /what is|about/i.test(userQuery) ? `${ABOUT}\n\n${JOIN}` : JOIN;
+        if (!achievements.length) return `${ABOUT}\n\nThe achievement list could not be loaded. Please open the Achievements page or try again.`;
 
-        if (!q) {
-          return "Please type a question about our AI Club, achievements, hackathons, or projects!";
+        // A name of a person, an event or a tool: words that appear in the list, rare ones count more
+        const keywords = asked.filter(w => w.length > 1 && !COMMON_WORDS.has(w) && !/^(hackathon|competition|contest|internship|project)s?$/.test(w));
+        const scored = achievements.map(item => {
+          const names = new Set([...words(item.title), ...words(item.recipient)]);
+          const rest = new Set([...words(item.summary), ...words(item.metric)]);
+          return { item, score: keywords.reduce((sum, w) => sum + (names.has(w) ? 3 : rest.has(w) ? 1 : 0), 0) };
+        }).filter(s => s.score > 0).sort((x, y) => y.score - x.score);
+        if (scored.length) {
+          const best = scored.filter(s => s.score === scored[0].score).map(s => s.item);
+          return best.length === 1 ? detailAnswer(best[0]) : listAnswer(`${best.length} entries match`, best);
         }
 
-        if (q.includes('hello') || q.includes('hi') || q.includes('hey') || q.includes('who are you') || q.includes('what can you do') || q.includes('help')) {
-          return KNOWLEDGE_BASE.greetings[Math.floor(Math.random() * KNOWLEDGE_BASE.greetings.length)] + "\n\nTry asking:\n• *What are our biggest achievements?*\n• *Tell me about the Global AI Hackathon*\n• *What research did we do with CERN or IEEE?*\n• *Tell me about our AWS certifications*";
-        }
-
-        if (q.includes('hackathon') || q.includes('sih') || q.includes('neuropulse') || q.includes('neuralforge') || q.includes('visionagro')) {
-          return KNOWLEDGE_BASE.hackathons;
-        }
-
-        if (q.includes('kaggle') || q.includes('competition') || q.includes('contest') || q.includes('reasoning') || q.includes('rag')) {
-          return KNOWLEDGE_BASE.competitions;
-        }
-
-        if (q.includes('cern') || q.includes('collaborat') || q.includes('partner') || q.includes('deeplearning.ai') || q.includes('andrew ng')) {
-          return KNOWLEDGE_BASE.collaborations;
-        }
-
-        if (q.includes('certificat') || q.includes('aws') || q.includes('tensorflow') || q.includes('nvidia') || q.includes('dli') || q.includes('credential')) {
-          return KNOWLEDGE_BASE.certifications;
-        }
-
-        if (q.includes('project') || q.includes('assistive') || q.includes('drone') || q.includes('model') || q.includes('build')) {
-          return KNOWLEDGE_BASE.projects;
-        }
-
-        if (q.includes('event') || q.includes('synapse') || q.includes('summit') || q.includes('workshop') || q.includes('course')) {
-          return KNOWLEDGE_BASE.events;
-        }
-
-        if (q.includes('member') || q.includes('join') || q.includes('team') || q.includes('contact') || q.includes('college') || q.includes('shakthi') || q.includes('siet')) {
-          return KNOWLEDGE_BASE.membership;
-        }
-
-        if (q.includes('achievement') || q.includes('laurel') || q.includes('award') || q.includes('trophy') || q.includes('hall of fame') || q.includes('win')) {
-          return KNOWLEDGE_BASE.achievements_summary;
-        }
-
-        if (q.includes('about') || q.includes('club') || q.includes('lab')) {
-          return KNOWLEDGE_BASE.overview + "\n\n" + KNOWLEDGE_BASE.achievements_summary;
-        }
-
-        return KNOWLEDGE_BASE.fallback;
+        if (has('hackathon', 'competition', 'contest')) return listAnswer('Hackathons and competitions', achievements.filter(isContest));
+        if (has('internship', 'project', 'package', 'software', 'developed', 'build', 'built')) return listAnswer('Internships and projects', achievements.filter(i => !isContest(i)));
+        if (keywords.length === 0 && has('achieve', 'award', 'win', 'won', 'latest', 'recent', 'top', 'best')) return listAnswer('Latest achievements', achievements);
+        if (has('about', 'club', 'lab', 'chapter', 'college', 'siet', 'shakthi') && keywords.every(w => /club|lab|chapter|college|siet|shakthi|participate/.test(w))) return `${ABOUT}\n\n${JOIN}`;
+        return NOT_KNOWN;
       }
 
       // Storage Management
@@ -2843,24 +2834,24 @@
               </div>
               <h3 class="ai-chat-welcome-title">AI Lab Assistant</h3>
               <p class="ai-chat-welcome-desc">
-                Hello! I am your interactive AI Club guide. Ask me anything about our international hackathon championships, IEEE publications, CERN OpenLab partnerships, or student accomplishments.
+                Hello! I am your interactive AI Club guide. I answer from the club's achievement list: hackathons, competitions, internships and student projects.
               </p>
               <div class="ai-chat-welcome-prompts">
                 <div class="ai-chat-prompt-card" data-prompt="Tell me about our top achievements">
                   <span class="ai-chat-prompt-card-icon">🏆</span>
                   <span>Top Achievements</span>
                 </div>
-                <div class="ai-chat-prompt-card" data-prompt="Which hackathons did the club win?">
+                <div class="ai-chat-prompt-card" data-prompt="Which hackathons and competitions did the club do well in?">
                   <span class="ai-chat-prompt-card-icon">⚡</span>
-                  <span>Hackathon Victories</span>
+                  <span>Hackathons</span>
                 </div>
-                <div class="ai-chat-prompt-card" data-prompt="Tell me about CERN & IEEE research collaborations">
-                  <span class="ai-chat-prompt-card-icon">🔬</span>
-                  <span>CERN & IEEE Research</span>
+                <div class="ai-chat-prompt-card" data-prompt="Which internships and projects are there?">
+                  <span class="ai-chat-prompt-card-icon">💼</span>
+                  <span>Internships & Projects</span>
                 </div>
-                <div class="ai-chat-prompt-card" data-prompt="What AWS and TensorFlow certifications were achieved?">
-                  <span class="ai-chat-prompt-card-icon">📜</span>
-                  <span>Certifications & Cohorts</span>
+                <div class="ai-chat-prompt-card" data-prompt="Tell me about HackerRank results">
+                  <span class="ai-chat-prompt-card-icon">📈</span>
+                  <span>HackerRank Results</span>
                 </div>
               </div>
             </div>
@@ -3082,16 +3073,17 @@
           scrollToBottom();
         }
 
-        // Simulate thinking delay 750ms - 1100ms
+        // Short pause so that the typing dots can be seen
         const delay = 750 + Math.random() * 350;
-        state.typingTimeout = setTimeout(() => {
+        state.typingTimeout = setTimeout(async () => {
           if (typingEl && typingEl.parentNode) {
             typingEl.parentNode.removeChild(typingEl);
           }
 
-          // Generate response from mock knowledge base
+          // Look up the answer
           let responseText = '';
           try {
+            await achievementsReady;
             responseText = aiChatGenerateResponse(text);
           } catch (e) {
             responseText = "Sorry, I couldn't process that request right now. Please try asking again!";

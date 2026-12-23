@@ -3115,9 +3115,10 @@
       /* ==========================================================================
          BACKEND API CONFIGURATION & STATE
          ========================================================================== */
-      const API_BASE_URL = (window.location.hostname === 'localhost' && window.location.port === '5000')
-        ? '/api/v1'
-        : 'http://localhost:5000/api/v1';
+      // Only a copy on your own computer talks to the local server
+      const API_BASE_URL = (['localhost', '127.0.0.1', ''].includes(window.location.hostname) && window.location.port !== '5000')
+        ? 'http://localhost:5000/api/v1'
+        : '/api/v1';
 
       // App State
       const state = {
@@ -3217,15 +3218,55 @@
           updateResultsCounter(state.filteredProjects.length);
           renderCards();
         } catch (err) {
-          console.error("AI Club Projects API Connection Error:", err);
-          state.apiError = true;
-          showApiErrorState("Unable to load projects right now.");
+          await showProjectIdeas();
         } finally {
           setLoadingState(false);
         }
       }
 
+      // Without the server the club's own list is not available. The page then shows project ideas, and says so.
+      async function showProjectIdeas() {
+        try {
+          const res = await fetch('assets/project-ideas.json');
+          if (!res.ok) throw new Error(res.status);
+          state.allProjects = await res.json();
+          state.projects = state.allProjects;
+          state.filteredProjects = [...state.allProjects];
+          state.ideasOnly = true;
+          document.getElementById('ai-projects-stats').style.display = 'none';
+          document.querySelector('#ai-projects-catalog .ai-proj-section-title').textContent = 'Project Ideas';
+          document.querySelector('#ai-projects-catalog .ai-proj-section-desc').textContent = 'Ideas that members can build. The list of finished club projects is not online yet.';
+          document.querySelector('#ai-projects-featured .ai-proj-section-title').textContent = 'Ideas to Start With';
+          document.querySelector('#ai-projects-featured .ai-proj-section-desc').textContent = 'Pick one, form a team and talk to the club.';
+          renderCategoryFilters();
+          renderTechSelectOptions();
+          renderFeaturedProjects();
+          updateResultsCounter(state.filteredProjects.length);
+          renderCards();
+        } catch (err) {
+          state.apiError = true;
+          showApiErrorState("Unable to load projects right now.");
+        }
+      }
+
+      function filterIdeas() {
+        const q = state.search.trim().toLowerCase();
+        const list = state.allProjects.filter(p =>
+          (state.category === 'All' || p.category === state.category) &&
+          (state.technology === 'All' || p.technologies.includes(state.technology)) &&
+          (!q || [p.title, p.category, p.shortDescription, ...p.technologies].join(' ').toLowerCase().includes(q)));
+        const order = {
+          'tech-count': (a, b) => b.technologies.length - a.technologies.length,
+          'alpha-asc': (a, b) => a.title.localeCompare(b.title),
+          'alpha-desc': (a, b) => b.title.localeCompare(a.title)
+        }[state.sort] || ((a, b) => Number(b.featured) - Number(a.featured) || a.id - b.id);
+        state.filteredProjects = list.sort(order);
+        updateResultsCounter(list.length);
+        renderCards();
+      }
+
       async function fetchFilteredProjectsFromApi() {
+        if (state.ideasOnly) return filterIdeas();
         setLoadingState(true);
         try {
           const params = new URLSearchParams();
@@ -3580,7 +3621,7 @@
                 ${techList.length > 4 ? `<span class="ai-proj-tech-tag">+${techList.length - 4}</span>` : ''}
               </div>
 
-              <div class="ai-proj-card-team-info">
+              <div class="ai-proj-card-team-info" ${state.ideasOnly ? 'style="display:none"' : ''}>
                 <span class="ai-proj-card-team-lead">
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
@@ -3606,7 +3647,7 @@
                   <span>Compare</span>
                 </label>
 
-                ${p.github ? `
+                ${state.ideasOnly ? '' : p.github ? `
                   <a href="${p.github}" target="_blank" rel="noopener" class="ai-proj-icon-link" title="GitHub Repository">
                     <svg viewBox="0 0 24 24" fill="currentColor">
                       <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
@@ -3620,7 +3661,7 @@
                   </button>
                 `}
 
-                ${p.demo ? `
+                ${state.ideasOnly ? '' : p.demo ? `
                   <a href="${p.demo}" target="_blank" rel="noopener" class="ai-proj-icon-link" title="Live Demo">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                       <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
@@ -3811,6 +3852,12 @@
           demoBtn.href = 'javascript:void(0);';
           demoBtn.onclick = () => showToast('Live demo deployment is in sandbox preparation.');
         }
+
+        // An idea has no team, result or links yet: leave out the empty parts
+        [['ai-proj-modal-features', featList.length], ['ai-proj-modal-team', memberList.length], ['ai-proj-modal-outcome', p.outcome]].forEach(([id, value]) => {
+          document.getElementById(id).parentElement.style.display = value ? '' : 'none';
+        });
+        if (state.ideasOnly) ghBtn.style.display = demoBtn.style.display = 'none';
 
         // Open
         dom.detailsModal.classList.add('active');

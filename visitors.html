@@ -2714,26 +2714,6 @@
                     </div>
                   </div>
 
-                  <!-- Floating micro visitor preview badges in orbit -->
-                  <div class="ai-vis-float-card ai-vis-float-card-1" title="Google Research Guest">
-                    <div class="ai-vis-orbit-counter ai-vis-float-card-inner">
-                      <div class="ai-vis-float-avatar">AS</div>
-                      <div>
-                        <div class="ai-vis-float-title">Dr. Arvind S.</div>
-                        <div class="ai-vis-float-sub">Quantum AI • Google</div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div class="ai-vis-float-card ai-vis-float-card-2" title="NVIDIA Cloud Architecture Guest">
-                    <div class="ai-vis-orbit-counter ai-vis-float-card-inner">
-                      <div class="ai-vis-float-avatar" style="background: linear-gradient(135deg, #a855f7, #ec4899);">ER</div>
-                      <div>
-                        <div class="ai-vis-float-title">Elena Rostova</div>
-                        <div class="ai-vis-float-sub">Cloud Architecture • NVIDIA</div>
-                      </div>
-                    </div>
-                  </div>
 
                 </div>
 
@@ -2747,37 +2727,6 @@
       <!-- ==========================================================================
            3. ANIMATED VISITOR STATISTICS
            ========================================================================== -->
-      <section class="ai-vis-stats-section">
-        <div class="ai-vis-container">
-          <div class="ai-vis-stats-grid" id="ai-vis-stats-grid">
-
-            <div class="ai-vis-stat-card">
-              <div class="ai-vis-stat-number" data-target="24">0+</div>
-              <div class="ai-vis-stat-label">Distinguished Visitors</div>
-              <div class="ai-vis-stat-desc">Tech leaders & researchers hosted</div>
-            </div>
-
-            <div class="ai-vis-stat-card">
-              <div class="ai-vis-stat-number" data-target="16">0+</div>
-              <div class="ai-vis-stat-label">Guest Sessions</div>
-              <div class="ai-vis-stat-desc">Masterclasses, keynotes & talks</div>
-            </div>
-
-            <div class="ai-vis-stat-card">
-              <div class="ai-vis-stat-number" data-target="12">0+</div>
-              <div class="ai-vis-stat-label">Industry Experts</div>
-              <div class="ai-vis-stat-desc">Global technology organizations</div>
-            </div>
-
-            <div class="ai-vis-stat-card">
-              <div class="ai-vis-stat-number" data-target="8">0+</div>
-              <div class="ai-vis-stat-label">Academic Collaborations</div>
-              <div class="ai-vis-stat-desc">Universities & research centers</div>
-            </div>
-
-          </div>
-        </div>
-      </section>
 
       <!-- ==========================================================================
            4. FEATURED VISITOR SPOTLIGHT
@@ -3769,6 +3718,9 @@
         if (dom.visibleCountSpan) dom.visibleCountSpan.textContent = '0';
         if (dom.totalCountSpan) dom.totalCountSpan.textContent = '0';
 
+        // Setup steps only help someone who runs the site on their own computer
+        const isLocal = ['localhost', '127.0.0.1', ''].includes(window.location.hostname);
+        if (!isLocal) message = 'The visitor list is not online yet.';
         dom.cardsGrid.innerHTML = `
           <div class="ai-vis-error-state" style="grid-column: 1 / -1; text-align: center; padding: 56px 24px; background: var(--ai-vis-bg-card); border: 1px solid var(--ai-vis-border-subtle); border-radius: 20px; margin: 20px 0; backdrop-filter: blur(16px);">
             <div style="width: 54px; height: 54px; border-radius: 50%; background: rgba(239, 68, 68, 0.12); display: flex; align-items: center; justify-content: center; margin: 0 auto 16px;">
@@ -3782,7 +3734,7 @@
               ${escapeHtml(message)}
             </h3>
             <p style="color: var(--ai-vis-text-muted); font-size: 0.95rem; max-width: 480px; margin: 0 auto 24px; line-height: 1.6;">
-              Ensure the backend server is running (<code style="color:var(--ai-vis-cyan); font-family:var(--ai-vis-font-mono);">npm run dev</code> on port 5000) and MongoDB is active.
+${isLocal ? 'Start the server in the "server" folder with npm run dev, and check that MongoDB is running.' : 'Please check back later.'}
             </p>
             <button type="button" class="ai-vis-btn-primary" onclick="AIClubVisitorsApp.loadInitialData()" style="display: inline-flex; align-items: center; gap: 8px; margin: 0 auto;">
               <span>Retry Connection</span>

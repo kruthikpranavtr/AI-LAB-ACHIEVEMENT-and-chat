@@ -7,6 +7,7 @@ const http = require('http');
 const jwt = require('jsonwebtoken');
 const mongoose = require('mongoose');
 
+const SEEDED = require('./src/seed/achievements').length;
 const TEST_PORT = 5003;
 process.env.JWT_SECRET = process.env.JWT_SECRET || 'test-only-secret';
 const JWT_SECRET = process.env.JWT_SECRET;
@@ -289,8 +290,8 @@ async function runAchievementsTestSuite() {
     assert(all.status === 200, 'GET /api/v1/achievements returns 200');
     assert(all.body.success === true, 'Response contains success: true');
     assert(Array.isArray(all.body.data.achievements), 'Response data contains achievements array');
-    assert(all.body.data.achievements.length === 24, `Initial seed contains 24 achievements (got ${all.body.data.achievements.length})`);
-    assert(all.body.data.pagination.total === 24, 'Pagination total reports 24 achievements');
+    assert(all.body.data.achievements.length === SEEDED, `Initial seed contains ${SEEDED} achievements (got ${all.body.data.achievements.length})`);
+    assert(all.body.data.pagination.total === SEEDED, `Pagination total reports ${SEEDED} achievements`);
 
     // Test 3: GET single achievement by ID
     const single = await makeRequest('/api/v1/achievements/ach-2026-01');
@@ -309,10 +310,10 @@ async function runAchievementsTestSuite() {
     assert(allHackathons && hackathons.body.data.achievements.length > 0, `All returned items are hackathons (${hackathons.body.data.achievements.length} found)`);
 
     // Test 6: Year Filter
-    const year2025 = await makeRequest('/api/v1/achievements?year=2025&limit=50');
-    assert(year2025.status === 200, 'Year filter ?year=2025 returns 200');
-    const all2025 = year2025.body.data.achievements.every((a) => a.year === 2025);
-    assert(all2025 && year2025.body.data.achievements.length === 6, `All items match year 2025 (count: ${year2025.body.data.achievements.length})`);
+    const byYear = await makeRequest('/api/v1/achievements?year=2026&limit=50');
+    assert(byYear.status === 200, 'Year filter ?year=2026 returns 200');
+    const sameYear = byYear.body.data.achievements.every((a) => a.year === 2026);
+    assert(sameYear && byYear.body.data.achievements.length > 0, `All items match year 2026 (count: ${byYear.body.data.achievements.length})`);
 
     // Test 7: Featured Filter
     const featured = await makeRequest('/api/v1/achievements?featured=true&limit=50');
@@ -349,7 +350,7 @@ async function runAchievementsTestSuite() {
     assert(page1.status === 200 && page1.body.data.achievements.length === 5, 'Page 1 returns 5 items');
     assert(page2.status === 200 && page2.body.data.achievements.length === 5, 'Page 2 returns 5 items');
     assert(page1.body.data.achievements[0].id !== page2.body.data.achievements[0].id, 'Page 1 and Page 2 contain distinct items');
-    assert(page1.body.data.pagination.pages === 5, 'Pagination reports 5 total pages for limit 5');
+    assert(page1.body.data.pagination.pages === Math.ceil(SEEDED / 5), 'Pagination reports the right number of pages for limit 5');
 
     // Test 12: Admin Create Achievement (POST /api/v1/achievements)
     const newAchData = {
