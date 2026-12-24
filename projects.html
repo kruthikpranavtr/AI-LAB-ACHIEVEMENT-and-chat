@@ -922,7 +922,8 @@
 
     /* Pause all rotations smoothly on hover so user can inspect elements */
     .ai-proj-visual-container:hover .ai-proj-orbit-system,
-    .ai-proj-visual-container:hover .ai-proj-orbit-counter,
+    .ai-proj-visual-container:hover .ai-proj-orbit-node,
+    .ai-proj-visual-container:hover .ai-proj-float-card,
     .ai-proj-visual-container:hover .ai-proj-ring-reverse,
     .ai-proj-visual-container:hover .ai-proj-ring-inner,
     .ai-proj-visual-container:hover .ai-proj-radar-sweep {
@@ -935,8 +936,8 @@
     }
 
     @keyframes aiProjOrbitCounterRotate {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(-360deg); }
+      from { rotate: 0deg; }
+      to { rotate: -360deg; }
     }
 
     /* Counter-rotate items so text badges and cards always stay upright and legible */
@@ -944,14 +945,12 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      animation: aiProjOrbitCounterRotate 22s linear infinite;
-      transform-origin: center center;
-      will-change: transform;
     }
 
     /* Orbital Nodes */
     .ai-proj-orbit-node {
       position: absolute;
+      animation: aiProjOrbitCounterRotate 22s linear infinite;
       padding: 6px 14px;
       border-radius: var(--ai-proj-radius-full);
       background: var(--ai-proj-bg-card);
@@ -988,7 +987,7 @@
     }
 
     /* Node Positioning Along Orbit */
-    .ai-proj-node-ai { top: 16px; left: 50%; transform: translateX(-50%); color: var(--ai-proj-cyan); }
+    .ai-proj-node-ai { top: 16px; left: 50%; translate: -50% 0; color: var(--ai-proj-cyan); }
     .ai-proj-node-ai .ai-proj-node-dot { background: var(--ai-proj-cyan); box-shadow: 0 0 10px var(--ai-proj-cyan), 0 0 18px var(--ai-proj-cyan); }
 
     .ai-proj-node-ml { top: 80px; right: 18px; color: var(--ai-proj-blue); }
@@ -997,7 +996,7 @@
     .ai-proj-node-vision { bottom: 80px; right: 18px; color: var(--ai-proj-pink); }
     .ai-proj-node-vision .ai-proj-node-dot { background: var(--ai-proj-pink); box-shadow: 0 0 10px var(--ai-proj-pink), 0 0 18px var(--ai-proj-pink); }
 
-    .ai-proj-node-nlp { bottom: 16px; left: 50%; transform: translateX(-50%); color: var(--ai-proj-purple); }
+    .ai-proj-node-nlp { bottom: 16px; left: 50%; translate: -50% 0; color: var(--ai-proj-purple); }
     .ai-proj-node-nlp .ai-proj-node-dot { background: var(--ai-proj-purple); box-shadow: 0 0 10px var(--ai-proj-purple), 0 0 18px var(--ai-proj-purple); }
 
     .ai-proj-node-robotics { bottom: 80px; left: 18px; color: var(--ai-proj-emerald); }
@@ -1009,6 +1008,7 @@
     /* Floating Micro Cards in Orbit */
     .ai-proj-float-card {
       position: absolute;
+      animation: aiProjOrbitCounterRotate 22s linear infinite;
       background: var(--ai-proj-bg-card);
       border: 1px solid var(--ai-proj-border-glow);
       border-radius: var(--ai-proj-radius-md);
@@ -1531,7 +1531,7 @@
       border-radius: var(--ai-proj-radius-full);
       background: rgba(10, 15, 29, 0.85);
       border: 1px solid var(--ai-proj-border-subtle);
-      color: var(--ai-proj-text-main);
+      color: #ffffff;
       font-size: 0.72rem;
       font-weight: 600;
       backdrop-filter: blur(8px);
@@ -2631,38 +2631,6 @@
                       <span>DATA</span>
                     </div>
                   </div>
-
-                  <!-- Floating micro project preview badges in orbit -->
-                  <div class="ai-proj-float-card ai-proj-float-card-1" title="Edge Vision Project">
-                    <div class="ai-proj-orbit-counter ai-proj-float-card-inner">
-                      <div class="ai-proj-float-card-icon">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                          <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
-                          <polyline points="2 17 12 22 22 17"></polyline>
-                          <polyline points="2 12 12 17 22 12"></polyline>
-                        </svg>
-                      </div>
-                      <div>
-                        <div class="ai-proj-float-card-title">YOLOv10 Edge Vision</div>
-                        <div class="ai-proj-float-card-sub">Sub-25ms Latency</div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div class="ai-proj-float-card ai-proj-float-card-2" title="Healthcare GenAI Project">
-                    <div class="ai-proj-orbit-counter ai-proj-float-card-inner">
-                      <div class="ai-proj-float-card-icon">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                          <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
-                        </svg>
-                      </div>
-                      <div>
-                        <div class="ai-proj-float-card-title">MedPulse-GenAI</div>
-                        <div class="ai-proj-float-card-sub">Clinical Note Co-Pilot</div>
-                      </div>
-                    </div>
-                  </div>
-
                 </div>
               </div>
             </div>
@@ -3701,8 +3669,8 @@
 
         // Image
         const imgEl = document.getElementById('ai-proj-modal-img');
-        if (p.image) imgEl.src = p.image; else imgEl.removeAttribute('src');
-        imgEl.style.display = p.image ? '' : 'none';
+        if (link(p.image)) imgEl.src = p.image; else imgEl.removeAttribute('src');
+        document.getElementById('ai-proj-modal-banner').style.display = link(p.image) ? '' : 'none';
         imgEl.alt = p.title || 'Project';
 
         // Meta

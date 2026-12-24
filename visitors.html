@@ -940,7 +940,8 @@
 
     /* Pause all rotations smoothly on hover so user can inspect elements */
     .ai-vis-visual-container:hover .ai-vis-orbit-system,
-    .ai-vis-visual-container:hover .ai-vis-orbit-counter,
+    .ai-vis-visual-container:hover .ai-vis-orbit-node,
+    .ai-vis-visual-container:hover .ai-vis-float-card,
     .ai-vis-visual-container:hover .ai-vis-ring-reverse,
     .ai-vis-visual-container:hover .ai-vis-ring-inner,
     .ai-vis-visual-container:hover .ai-vis-radar-sweep {
@@ -953,8 +954,8 @@
     }
 
     @keyframes aiVisOrbitCounterRotate {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(-360deg); }
+      from { rotate: 0deg; }
+      to { rotate: -360deg; }
     }
 
     /* Counter-rotate items so text badges and cards always stay upright and legible */
@@ -962,14 +963,12 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      animation: aiVisOrbitCounterRotate 22s linear infinite;
-      transform-origin: center center;
-      will-change: transform;
     }
 
     /* Satellite Nodes around Hub */
     .ai-vis-orbit-node {
       position: absolute;
+      animation: aiVisOrbitCounterRotate 22s linear infinite;
       padding: 6px 14px;
       border-radius: var(--ai-vis-radius-full);
       background: var(--ai-vis-bg-card);
@@ -1007,16 +1006,17 @@
       100% { transform: scale(1.3); opacity: 1; }
     }
 
-    .ai-vis-node-industry { top: 16px; left: 50%; transform: translateX(-50%); }
+    .ai-vis-node-industry { top: 16px; left: 50%; translate: -50% 0; }
     .ai-vis-node-research { top: 80px; right: 18px; }
     .ai-vis-node-academia { bottom: 80px; right: 18px; }
-    .ai-vis-node-innovation { bottom: 16px; left: 50%; transform: translateX(-50%); }
+    .ai-vis-node-innovation { bottom: 16px; left: 50%; translate: -50% 0; }
     .ai-vis-node-community { bottom: 80px; left: 18px; }
     .ai-vis-node-students { top: 80px; left: 18px; }
 
     /* Floating Visitor Preview Badges in Orbit */
     .ai-vis-float-card {
       position: absolute;
+      animation: aiVisOrbitCounterRotate 22s linear infinite;
       padding: 9px 15px;
       border-radius: var(--ai-vis-radius-md);
       background: var(--ai-vis-bg-card);
@@ -2542,7 +2542,7 @@
             </button>
 
             <!-- Member Login Button -->
-            <a href="login.html" class="ai-vis-btn-join" style="border-color: rgba(0, 242, 254, 0.4); color: var(--ai-vis-cyan);" title="Member Login">
+            <a href="login.html" class="ai-vis-btn-join" title="Member Login">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
                 <polyline points="10 17 15 12 10 7"></polyline>
