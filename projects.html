@@ -2410,6 +2410,7 @@
       }
     }
   </style>
+  <script src="assets/data.js"></script>
 </head>
 
 <body>
@@ -2673,23 +2674,23 @@
       <!-- ==========================================================================
            3. STATISTICS STRIP
            ========================================================================== -->
-      <section class="ai-proj-stats-section" id="ai-projects-stats">
+      <section class="ai-proj-stats-section" id="ai-projects-stats" hidden>
         <div class="ai-proj-container">
           <div class="ai-proj-stats-grid">
             <div class="ai-proj-stat-item">
-              <div class="ai-proj-stat-num ai-proj-gradient-text" data-counter="25" data-suffix="+">0</div>
+              <div class="ai-proj-stat-num ai-proj-gradient-text" data-counter="0">0</div>
               <div class="ai-proj-stat-label">Projects Built</div>
             </div>
             <div class="ai-proj-stat-item">
-              <div class="ai-proj-stat-num ai-proj-gradient-text" data-counter="10" data-suffix="+">0</div>
+              <div class="ai-proj-stat-num ai-proj-gradient-text" data-counter="0">0</div>
               <div class="ai-proj-stat-label">AI Domains</div>
             </div>
             <div class="ai-proj-stat-item">
-              <div class="ai-proj-stat-num ai-proj-gradient-text" data-counter="15" data-suffix="+">0</div>
+              <div class="ai-proj-stat-num ai-proj-gradient-text" data-counter="0">0</div>
               <div class="ai-proj-stat-label">Technologies</div>
             </div>
             <div class="ai-proj-stat-item">
-              <div class="ai-proj-stat-num ai-proj-gradient-text" data-counter="50" data-suffix="+">0</div>
+              <div class="ai-proj-stat-num ai-proj-gradient-text" data-counter="0">0</div>
               <div class="ai-proj-stat-label">Contributors</div>
             </div>
           </div>
@@ -2768,8 +2769,8 @@
               <div class="ai-proj-sort-select-wrapper">
                 <select id="ai-proj-sort-select" class="ai-proj-select" aria-label="Sort projects">
                   <option value="featured">Featured First</option>
-                  <option value="newest">Newest (2026-2024)</option>
-                  <option value="oldest">Oldest (2024-2026)</option>
+                  <option value="newest">Newest First</option>
+                  <option value="oldest">Oldest First</option>
                   <option value="alpha-asc">Name (A to Z)</option>
                   <option value="alpha-desc">Name (Z to A)</option>
                   <option value="tech-count">Most Technologies</option>
@@ -2899,9 +2900,8 @@
           <div>
             <h4 class="ai-proj-footer-col-title">Connect</h4>
             <ul class="ai-proj-footer-links">
-              <li><a href="https://github.com/Siva9664/AI_Club" target="_blank" rel="noopener" class="ai-proj-footer-link">GitHub Repository</a></li>
-              <li><a href="https://www.linkedin.com" target="_blank" rel="noopener" class="ai-proj-footer-link">LinkedIn Page</a></li>
-              <li><a href="https://instagram.com" target="_blank" rel="noopener" class="ai-proj-footer-link">Instagram Community</a></li>
+              <li><a href="https://github.com/kruthikpranavtr/AI-LAB-ACHIEVEMENT-and-chat" target="_blank" rel="noopener" class="ai-proj-footer-link">GitHub Repository</a></li>
+              <li><a href="https://www.linkedin.com/in/ai-lab-siet-1b1507419" target="_blank" rel="noopener" class="ai-proj-footer-link">LinkedIn Page</a></li>
             </ul>
           </div>
 
@@ -3115,10 +3115,7 @@
       /* ==========================================================================
          BACKEND API CONFIGURATION & STATE
          ========================================================================== */
-      // Only a copy on your own computer talks to the local server
-      const API_BASE_URL = (['localhost', '127.0.0.1', ''].includes(window.location.hostname) && window.location.port !== '5000')
-        ? 'http://localhost:5000/api/v1'
-        : '/api/v1';
+      const { esc, link } = AILab;
 
       // App State
       const state = {
@@ -3199,32 +3196,34 @@
       async function loadInitialProjects() {
         setLoadingState(true);
         try {
-          const res = await fetch(`${API_BASE_URL}/projects?limit=100&sort=featured`);
-          if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
-          const result = await res.json();
-
-          if (!result.success || !Array.isArray(result.data?.projects)) {
-            throw new Error(result.message || 'Invalid API data payload');
-          }
-
-          state.allProjects = result.data.projects;
+          state.allProjects = await AILab.load('projects');
+          if (!state.allProjects.length) return await showProjectIdeas();
           state.projects = state.allProjects;
           state.filteredProjects = [...state.allProjects];
           state.apiError = false;
-
+          fillStats(state.allProjects);
           renderCategoryFilters();
           renderTechSelectOptions();
           renderFeaturedProjects();
-          updateResultsCounter(state.filteredProjects.length);
-          renderCards();
+          filterProjects();
         } catch (err) {
-          await showProjectIdeas();
+          state.apiError = true;
+          showApiErrorState(err.message);
         } finally {
           setLoadingState(false);
         }
       }
 
-      // Without the server the club's own list is not available. The page then shows project ideas, and says so.
+      // The numbers are counted from the list, never typed in
+      function fillStats(list) {
+        const count = (items) => new Set(items.filter(Boolean).map(x => String(x).toLowerCase())).size;
+        const numbers = [list.length, count(list.map(p => p.category)), count(list.flatMap(p => p.technologies || [])), count(list.flatMap(p => (p.team || []).map(m => m.name || m)))];
+        document.querySelectorAll('.ai-proj-stat-num').forEach((el, i) => { el.dataset.counter = numbers[i]; });
+        document.getElementById('ai-projects-stats').hidden = false;
+        initStatsCounters();
+      }
+
+      // While the club's own list is empty the page shows project ideas, and says so.
       async function showProjectIdeas() {
         try {
           const res = await fetch('assets/project-ideas.json');
@@ -3233,9 +3232,8 @@
           state.projects = state.allProjects;
           state.filteredProjects = [...state.allProjects];
           state.ideasOnly = true;
-          document.getElementById('ai-projects-stats').style.display = 'none';
           document.querySelector('#ai-projects-catalog .ai-proj-section-title').textContent = 'Project Ideas';
-          document.querySelector('#ai-projects-catalog .ai-proj-section-desc').textContent = 'Ideas that members can build. The list of finished club projects is not online yet.';
+          document.querySelector('#ai-projects-catalog .ai-proj-section-desc').textContent = 'Ideas that members can build. The list of club projects is not online yet.';
           document.querySelector('#ai-projects-featured .ai-proj-section-title').textContent = 'Ideas to Start With';
           document.querySelector('#ai-projects-featured .ai-proj-section-desc').textContent = 'Pick one, form a team and talk to the club.';
           renderCategoryFilters();
@@ -3249,14 +3247,18 @@
         }
       }
 
-      function filterIdeas() {
+      function filterProjects() {
         const q = state.search.trim().toLowerCase();
-        const list = state.allProjects.filter(p =>
-          (state.category === 'All' || p.category === state.category) &&
-          (state.technology === 'All' || p.technologies.includes(state.technology)) &&
-          (!q || [p.title, p.category, p.shortDescription, ...p.technologies].join(' ').toLowerCase().includes(q)));
+        const list = state.allProjects.filter(p => {
+          const tech = p.technologies || [];
+          const text = [p.title, p.category, p.shortDescription, p.description, ...tech, ...(p.team || []).map(m => m.name || m)].join(' ').toLowerCase();
+          return (state.category === 'All' || p.category === state.category) &&
+            (state.technology === 'All' || tech.includes(state.technology)) && (!q || text.includes(q));
+        });
         const order = {
-          'tech-count': (a, b) => b.technologies.length - a.technologies.length,
+          'tech-count': (a, b) => (b.technologies || []).length - (a.technologies || []).length,
+          newest: (a, b) => b.year - a.year || b.id - a.id,
+          oldest: (a, b) => a.year - b.year || a.id - b.id,
           'alpha-asc': (a, b) => a.title.localeCompare(b.title),
           'alpha-desc': (a, b) => b.title.localeCompare(a.title)
         }[state.sort] || ((a, b) => Number(b.featured) - Number(a.featured) || a.id - b.id);
@@ -3265,48 +3267,11 @@
         renderCards();
       }
 
-      async function fetchFilteredProjectsFromApi() {
-        if (state.ideasOnly) return filterIdeas();
-        setLoadingState(true);
-        try {
-          const params = new URLSearchParams();
-          if (state.search) params.append('search', state.search);
-          if (state.category && state.category !== 'All') params.append('category', state.category);
-          if (state.technology && state.technology !== 'All') params.append('technology', state.technology);
-          if (state.sort) params.append('sort', state.sort);
-          params.append('limit', '100');
-
-          const res = await fetch(`${API_BASE_URL}/projects?${params.toString()}`);
-          if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
-          const result = await res.json();
-
-          if (!result.success || !Array.isArray(result.data?.projects)) {
-            throw new Error(result.message || 'Failed to fetch filtered projects');
-          }
-
-          let projects = result.data.projects;
-          if (state.sort === 'tech-count') {
-            projects.sort((a, b) => (b.technologies?.length || 0) - (a.technologies?.length || 0));
-          }
-
-          state.filteredProjects = projects;
-          state.apiError = false;
-          updateResultsCounter(state.filteredProjects.length);
-          renderCards();
-        } catch (err) {
-          console.error("Failed to query projects API:", err);
-          state.apiError = true;
-          showApiErrorState("Unable to load projects right now.");
-        } finally {
-          setLoadingState(false);
-        }
-      }
-
       function setLoadingState(loading) {
         state.isLoading = loading;
         if (dom.resultsCount) {
           if (loading) {
-            dom.resultsCount.innerHTML = `<span style="color: var(--ai-proj-cyan);">Loading projects from database...</span>`;
+            dom.resultsCount.innerHTML = `<span style="color: var(--ai-proj-cyan);">Loading projects...</span>`;
           }
         }
       }
@@ -3363,7 +3328,7 @@
           state.page = 1;
           clearTimeout(searchTimer);
           searchTimer = setTimeout(() => {
-            fetchFilteredProjectsFromApi();
+            filterProjects();
           }, 300);
         });
 
@@ -3372,7 +3337,7 @@
           state.search = '';
           dom.clearSearch.style.display = 'none';
           state.page = 1;
-          fetchFilteredProjectsFromApi();
+          filterProjects();
           dom.search.focus();
         });
 
@@ -3380,13 +3345,13 @@
         dom.techSelect.addEventListener('change', (e) => {
           state.technology = e.target.value;
           state.page = 1;
-          fetchFilteredProjectsFromApi();
+          filterProjects();
         });
 
         // Sort Filter
         dom.sortSelect.addEventListener('change', (e) => {
           state.sort = e.target.value;
-          fetchFilteredProjectsFromApi();
+          filterProjects();
         });
 
         // Load More
@@ -3398,10 +3363,10 @@
         // Reset Filters Button
         dom.resetFiltersBtn.addEventListener('click', resetFilters);
 
-        // Submit Project Buttons (Frontend Only Demo)
-        const showSubmitToast = () => showToast("Project submission will be available soon.");
-        if (dom.submitBtn) dom.submitBtn.addEventListener('click', showSubmitToast);
-        if (dom.startProjectBtn) dom.startProjectBtn.addEventListener('click', showSubmitToast);
+        // Submit a project: talk to the club
+        const askClub = () => { window.location.href = 'contact.html'; };
+        if (dom.submitBtn) dom.submitBtn.addEventListener('click', askClub);
+        if (dom.startProjectBtn) dom.startProjectBtn.addEventListener('click', askClub);
 
         // Theme Toggle
         if (dom.themeToggleBtn) dom.themeToggleBtn.addEventListener('click', toggleTheme);
@@ -3481,7 +3446,7 @@
           btn.classList.toggle('active', btn.dataset.category === 'All');
         });
 
-        fetchFilteredProjectsFromApi();
+        filterProjects();
         showToast("Filters reset to default.");
       }
 
@@ -3489,18 +3454,7 @@
          RENDER FUNCTIONS
          ========================================================================== */
       function renderCategoryFilters() {
-        const categories = [
-          "All",
-          "Artificial Intelligence",
-          "Machine Learning",
-          "Generative AI",
-          "Computer Vision",
-          "NLP",
-          "Data Science",
-          "Robotics",
-          "Web & AI",
-          "Automation"
-        ];
+        const categories = ['All', ...[...new Set(state.allProjects.map(p => p.category).filter(Boolean))].sort()];
 
         const sourceList = state.allProjects.length > 0 ? state.allProjects : state.projects;
         const counts = { "All": sourceList.length };
@@ -3511,8 +3465,8 @@
         });
 
         dom.categoryContainer.innerHTML = categories.map(cat => `
-          <button class="ai-proj-filter-btn ${cat === state.category ? 'active' : ''}" data-category="${cat}">
-            <span>${cat === 'All' ? 'All Projects' : cat}</span>
+          <button class="ai-proj-filter-btn ${cat === state.category ? 'active' : ''}" data-category="${esc(cat)}">
+            <span>${cat === 'All' ? 'All Projects' : esc(cat)}</span>
             <span class="ai-proj-filter-count">${counts[cat] || 0}</span>
           </button>
         `).join('');
@@ -3524,7 +3478,7 @@
             btn.classList.add('active');
             state.category = btn.dataset.category;
             state.page = 1;
-            fetchFilteredProjectsFromApi();
+            filterProjects();
           });
         });
       }
@@ -3540,7 +3494,7 @@
 
         const sortedTech = Array.from(techSet).sort();
         dom.techSelect.innerHTML = `<option value="All">All Technologies</option>` +
-          sortedTech.map(t => `<option value="${t}">${t}</option>`).join('');
+          sortedTech.map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join('');
       }
 
       function renderFeaturedProjects() {
@@ -3603,21 +3557,21 @@
               
               <span class="ai-proj-card-status-badge ${statusClass}">
                 ${getStatusIcon(p.status)}
-                <span>${p.status}</span>
+                <span>${esc(p.status)}</span>
               </span>
 
-              <span class="ai-proj-card-category-badge">${p.category}</span>
+              <span class="ai-proj-card-category-badge">${esc(p.category)}</span>
 
-              <img class="ai-proj-card-img" src="${p.image}" alt="${p.title}" loading="lazy"
-                onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\\'ai-proj-card-img-placeholder\\'><svg viewBox=\\'0 0 24 24\\' fill=\\'none\\' stroke=\\'currentColor\\' stroke-width=\\'1.5\\'><polygon points=\\'12 2 2 7 12 12 22 7 12 2\\'/><polyline points=\\'2 17 12 22 22 17\\'/><polyline points=\\'2 12 12 17 22 12\\'/></svg><span>${p.category}</span></div>';" />
+              <img class="ai-proj-card-img" src="${link(p.image) || 'data:,'}" alt="${esc(p.title)}" loading="lazy"
+                onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\\'ai-proj-card-img-placeholder\\'><svg viewBox=\\'0 0 24 24\\' fill=\\'none\\' stroke=\\'currentColor\\' stroke-width=\\'1.5\\'><polygon points=\\'12 2 2 7 12 12 22 7 12 2\\'/><polyline points=\\'2 17 12 22 22 17\\'/><polyline points=\\'2 12 12 17 22 12\\'/></svg><span>${esc(p.category).replace(/&#39;/g, '')}</span></div>';" />
             </div>
 
             <div class="ai-proj-card-body">
-              <h3 class="ai-proj-card-title">${p.title}</h3>
-              <p class="ai-proj-card-desc">${p.shortDescription || ''}</p>
+              <h3 class="ai-proj-card-title">${esc(p.title)}</h3>
+              <p class="ai-proj-card-desc">${esc(p.shortDescription)}</p>
 
               <div class="ai-proj-tech-tags">
-                ${techList.slice(0, 4).map(t => `<span class="ai-proj-tech-tag">${t}</span>`).join('')}
+                ${techList.slice(0, 4).map(t => `<span class="ai-proj-tech-tag">${esc(t)}</span>`).join('')}
                 ${techList.length > 4 ? `<span class="ai-proj-tech-tag">+${techList.length - 4}</span>` : ''}
               </div>
 
@@ -3627,7 +3581,7 @@
                     <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
                     <circle cx="12" cy="7" r="4"></circle>
                   </svg>
-                  <span>${teamLead}</span>
+                  <span>${esc(teamLead)}</span>
                 </span>
                 <span>${p.year} &bull; ${teamCount} Contributor${teamCount === 1 ? '' : 's'}</span>
               </div>
@@ -3647,37 +3601,23 @@
                   <span>Compare</span>
                 </label>
 
-                ${state.ideasOnly ? '' : p.github ? `
-                  <a href="${p.github}" target="_blank" rel="noopener" class="ai-proj-icon-link" title="GitHub Repository">
+                ${state.ideasOnly ? '' : link(p.github) ? `
+                  <a href="${link(p.github)}" target="_blank" rel="noopener" class="ai-proj-icon-link" title="GitHub Repository">
                     <svg viewBox="0 0 24 24" fill="currentColor">
                       <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
                     </svg>
                   </a>
-                ` : `
-                  <button class="ai-proj-icon-link" onclick="AIClubProjectsApp.showToast('Repository link will be available soon.')" title="GitHub Repository">
-                    <svg viewBox="0 0 24 24" fill="currentColor">
-                      <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
-                    </svg>
-                  </button>
-                `}
+                ` : ''}
 
-                ${state.ideasOnly ? '' : p.demo ? `
-                  <a href="${p.demo}" target="_blank" rel="noopener" class="ai-proj-icon-link" title="Live Demo">
+                ${state.ideasOnly ? '' : link(p.demo) ? `
+                  <a href="${link(p.demo)}" target="_blank" rel="noopener" class="ai-proj-icon-link" title="Live Demo">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                       <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
                       <polyline points="15 3 21 3 21 9"></polyline>
                       <line x1="10" y1="14" x2="21" y2="3"></line>
                     </svg>
                   </a>
-                ` : `
-                  <button class="ai-proj-icon-link" onclick="AIClubProjectsApp.showToast('Demo link will be available soon.')" title="Live Demo">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                      <polyline points="15 3 21 3 21 9"></polyline>
-                      <line x1="10" y1="14" x2="21" y2="3"></line>
-                    </svg>
-                  </button>
-                `}
+                ` : ''}
               </div>
             </div>
           </div>
@@ -3755,28 +3695,14 @@
         let p = findProjectById(projectId);
 
         if (!p) {
-          try {
-            showToast("Fetching project details...");
-            const res = await fetch(`${API_BASE_URL}/projects/${projectId}`);
-            if (res.ok) {
-              const resJson = await res.json();
-              if (resJson.success && resJson.data?.project) {
-                p = resJson.data.project;
-              }
-            }
-          } catch (e) {
-            console.warn("Could not fetch project by ID:", e);
-          }
-        }
-
-        if (!p) {
           showToast("Unable to load project details right now.");
           return;
         }
 
         // Image
         const imgEl = document.getElementById('ai-proj-modal-img');
-        imgEl.src = p.image || '';
+        if (p.image) imgEl.src = p.image; else imgEl.removeAttribute('src');
+        imgEl.style.display = p.image ? '' : 'none';
         imgEl.alt = p.title || 'Project';
 
         // Meta
@@ -3784,7 +3710,7 @@
         const statusEl = document.getElementById('ai-proj-modal-status');
         const st = p.status || 'Ongoing';
         statusEl.className = `ai-proj-card-status-badge ai-proj-status-${st.toLowerCase()}`;
-        statusEl.innerHTML = `${getStatusIcon(st)} <span>${st}</span>`;
+        statusEl.innerHTML = `${getStatusIcon(st)} <span>${esc(st)}</span>`;
         document.getElementById('ai-proj-modal-year').textContent = p.year || '';
 
         // Texts
@@ -3802,14 +3728,14 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
               <polyline points="20 6 9 17 4 12"></polyline>
             </svg>
-            <span>${f}</span>
+            <span>${esc(f)}</span>
           </li>
         `).join('');
 
         // Technologies Chips
         const techEl = document.getElementById('ai-proj-modal-technologies');
         const techList = Array.isArray(p.technologies) ? p.technologies : [];
-        techEl.innerHTML = techList.map(t => `<span class="ai-proj-tech-tag" style="font-size: 0.8rem; padding: 4px 10px;">${t}</span>`).join('');
+        techEl.innerHTML = techList.map(t => `<span class="ai-proj-tech-tag" style="font-size: 0.8rem; padding: 4px 10px;">${esc(t)}</span>`).join('');
 
         // Team
         const teamEl = document.getElementById('ai-proj-modal-team');
@@ -3819,8 +3745,8 @@
           const role = typeof m === 'string' ? 'Contributor' : (m.role || 'Contributor');
           return `
             <div class="ai-proj-team-member-card">
-              <span class="ai-proj-member-name">${name}</span>
-              <span class="ai-proj-member-role">${role}</span>
+              <span class="ai-proj-member-name">${esc(name)}</span>
+              <span class="ai-proj-member-role">${esc(role)}</span>
             </div>
           `;
         }).join('');
@@ -3835,29 +3761,17 @@
         });
 
         // Action Buttons
-        const ghBtn = document.getElementById('ai-proj-modal-github-btn');
-        if (p.github) {
-          ghBtn.href = p.github;
-          ghBtn.style.display = 'inline-flex';
-        } else {
-          ghBtn.href = 'javascript:void(0);';
-          ghBtn.onclick = () => showToast('GitHub repository link will be released soon.');
-        }
-
-        const demoBtn = document.getElementById('ai-proj-modal-demo-btn');
-        if (p.demo) {
-          demoBtn.href = p.demo;
-          demoBtn.style.display = 'inline-flex';
-        } else {
-          demoBtn.href = 'javascript:void(0);';
-          demoBtn.onclick = () => showToast('Live demo deployment is in sandbox preparation.');
+        for (const [id, url] of [['ai-proj-modal-github-btn', p.github], ['ai-proj-modal-demo-btn', p.demo]]) {
+          const button = document.getElementById(id);
+          const shown = !state.ideasOnly && link(url);
+          button.style.display = shown ? 'inline-flex' : 'none';
+          if (shown) button.href = url;
         }
 
         // An idea has no team, result or links yet: leave out the empty parts
-        [['ai-proj-modal-features', featList.length], ['ai-proj-modal-team', memberList.length], ['ai-proj-modal-outcome', p.outcome]].forEach(([id, value]) => {
+        [['ai-proj-modal-problem', p.problem], ['ai-proj-modal-solution', p.solution], ['ai-proj-modal-features', featList.length], ['ai-proj-modal-team', memberList.length], ['ai-proj-modal-outcome', p.outcome]].forEach(([id, value]) => {
           document.getElementById(id).parentElement.style.display = value ? '' : 'none';
         });
-        if (state.ideasOnly) ghBtn.style.display = demoBtn.style.display = 'none';
 
         // Open
         dom.detailsModal.classList.add('active');
@@ -3880,7 +3794,7 @@
           dom.compareBar.classList.add('active');
           const pillsHtml = Array.from(state.comparedIds).map(id => {
             const p = findProjectById(id);
-            return p ? `<span class="ai-proj-compare-pill">${p.title.split('-')[0]}</span>` : '';
+            return p ? `<span class="ai-proj-compare-pill">${esc(p.title.split('-')[0])}</span>` : '';
           }).join('');
           dom.comparePreview.innerHTML = pillsHtml;
         } else {
@@ -3906,8 +3820,8 @@
             ${selected.map(p => `
               <td style="font-weight: 700; color: var(--ai-proj-cyan);">
                 <div style="display: flex; align-items: center; gap: 8px;">
-                  <img src="${p.image}" style="width: 32px; height: 32px; border-radius: 6px; object-fit: cover;" onerror="this.style.display='none'" />
-                  <span>${p.title}</span>
+                  <img src="${link(p.image)}" style="width: 32px; height: 32px; border-radius: 6px; object-fit: cover;" onerror="this.style.display='none'" />
+                  <span>${esc(p.title)}</span>
                 </div>
               </td>
             `).join('')}
@@ -3916,18 +3830,18 @@
 
         const rows = [
           { label: "Category", get: p => p.category },
-          { label: "Status", get: p => `<span class="ai-proj-card-status-badge ai-proj-status-${(p.status || '').toLowerCase()}" style="position:static; display:inline-flex;">${p.status}</span>` },
+          { label: "Status", html: true, get: p => `<span class="ai-proj-card-status-badge ai-proj-status-${(p.status || '').toLowerCase()}" style="position:static; display:inline-flex;">${esc(p.status)}</span>` },
           { label: "Year", get: p => p.year },
           { label: "Technologies", get: p => (Array.isArray(p.technologies) ? p.technologies.slice(0, 5).join(', ') : '') },
-          { label: "Team Size", get: p => `${Array.isArray(p.team) ? p.team.length : 1} members` },
-          { label: "Lead Architect", get: p => (p.team && p.team[0]) ? (typeof p.team[0] === 'string' ? p.team[0] : (p.team[0].name || "AI Club")) : "AI Club" },
-          { label: "Primary Objective", get: p => p.objective }
+          { label: "Team Size", get: p => `${Array.isArray(p.team) ? p.team.length : 0} members` },
+          { label: "Lead", get: p => (p.team && p.team[0]) ? (typeof p.team[0] === 'string' ? p.team[0] : (p.team[0].name || "AI Club")) : "AI Club" },
+          { label: "Problem", get: p => p.problem }
         ];
 
         const rowsHtml = rows.map(r => `
           <tr>
             <th>${r.label}</th>
-            ${selected.map(p => `<td>${r.get(p)}</td>`).join('')}
+            ${selected.map(p => `<td>${r.html ? r.get(p) : esc(r.get(p))}</td>`).join('')}
           </tr>
         `).join('');
 
@@ -4174,7 +4088,7 @@
         closeCompareModal,
         showToast,
         loadInitialProjects,
-        fetchFilteredProjectsFromApi
+        filterProjects
       };
     })();
 

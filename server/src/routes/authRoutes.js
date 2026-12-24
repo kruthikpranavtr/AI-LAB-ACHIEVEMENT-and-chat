@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const rateLimit = require('express-rate-limit');
-const { register, login, getMe, logout } = require('../controllers/authController');
+const { register, login, getMe, logout, changePassword } = require('../controllers/authController');
 const { protect } = require('../middleware/authMiddleware');
 
 // Security rate limiter for authentication endpoints: max 50 requests per 15 minutes
@@ -21,5 +21,6 @@ router.post('/register', authLimiter, register);
 router.post('/login', authLimiter, login);
 router.get('/me', protect, getMe);
 router.post('/logout', logout);
+router.put('/password', authLimiter, protect, changePassword);
 
 module.exports = router;

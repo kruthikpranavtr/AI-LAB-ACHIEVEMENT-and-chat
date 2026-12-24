@@ -22,8 +22,37 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      mongo:
+        image: mongo:7
+        ports: ['27017:27017']
+    env:
+      NODE_ENV: production
+      MONGODB_URI: mongodb://127.0.0.1:27017/ai_club_test
+      JWT_SECRET: only-for-this-test-run-0123456789
+      ADMIN_EMAIL: admin@test.local
+      ADMIN_DEFAULT_PASSWORD: Test-admin-1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci
+        working-directory: server
+      - run: npm test
+        working-directory: server
+      - run: pip install playwright
+      - name: Browser tests
+        run: |
+          (cd server && node src/server.js > /tmp/server.log 2>&1 &)
+          for i in $(seq 30); do curl -sf localhost:5000/api/health && break; sleep 1; done
+          python tests/browser_flows.py --server || { cat /tmp/server.log; exit 1; }
+
   # Single deploy job since we're just deploying
   deploy:
+    needs: test
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

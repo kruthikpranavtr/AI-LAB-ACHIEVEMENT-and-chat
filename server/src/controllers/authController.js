@@ -202,7 +202,32 @@ const logout = async (req, res) => {
   });
 };
 
+/**
+ * @desc    Change the own password; the current one is needed
+ * @route   PUT /api/v1/auth/password
+ * @access  Private
+ */
+const changePassword = async (req, res) => {
+  try {
+    const { currentPassword, newPassword } = req.body || {};
+    if (typeof newPassword !== 'string' || newPassword.length < 8 || newPassword.length > 72) {
+      return res.status(400).json({ success: false, message: 'The new password must have 8 to 72 characters.' });
+    }
+    const user = await User.findById(req.user._id);
+    if (typeof currentPassword !== 'string' || !(await user.matchPassword(currentPassword))) {
+      return res.status(400).json({ success: false, message: 'The current password is wrong.' });
+    }
+    user.passwordHash = await User.hashPassword(newPassword);
+    await user.save();
+    return res.json({ success: true, message: 'Your password is changed.' });
+  } catch (error) {
+    console.error('[Password Error]:', error);
+    return res.status(500).json({ success: false, message: 'The password could not be changed.' });
+  }
+};
+
 module.exports = {
+  changePassword,
   register,
   login,
   getMe,

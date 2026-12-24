@@ -2464,6 +2464,7 @@
       }
     }
   </style>
+  <script src="assets/data.js"></script>
 </head>
 
 <body>
@@ -2731,7 +2732,7 @@
       <!-- ==========================================================================
            4. FEATURED VISITOR SPOTLIGHT
            ========================================================================== -->
-      <section class="ai-vis-featured-section">
+      <section class="ai-vis-featured-section" style="display:none">
         <div class="ai-vis-container">
           <div class="ai-vis-section-header">
             <span class="ai-vis-section-pill">★ SPOTLIGHT</span>
@@ -2748,7 +2749,7 @@
             <!-- Right Info -->
             <div class="ai-vis-featured-info">
               <div class="ai-vis-featured-meta-row">
-                <span class="ai-vis-category-pill" id="ai-vis-featured-cat">Research</span>
+                <span class="ai-vis-category-pill" id="ai-vis-featured-cat"></span>
                 <span class="ai-vis-date-pill">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
@@ -2756,19 +2757,17 @@
                     <line x1="8" y1="2" x2="8" y2="6"></line>
                     <line x1="3" y1="10" x2="21" y2="10"></line>
                   </svg>
-                  <span id="ai-vis-featured-date">February 18, 2026</span>
+                  <span id="ai-vis-featured-date"></span>
                 </span>
               </div>
 
               <div>
-                <h3 class="ai-vis-featured-name" id="ai-vis-featured-name">Dr. Arvind Swaminathan</h3>
-                <div class="ai-vis-featured-role" id="ai-vis-featured-role">Principal AI Research Scientist</div>
-                <div class="ai-vis-featured-org" id="ai-vis-featured-org">Google DeepMind • Quantum & Foundation Models</div>
+                <h3 class="ai-vis-featured-name" id="ai-vis-featured-name"></h3>
+                <div class="ai-vis-featured-role" id="ai-vis-featured-role"></div>
+                <div class="ai-vis-featured-org" id="ai-vis-featured-org"></div>
               </div>
 
-              <p class="ai-vis-featured-desc" id="ai-vis-featured-desc">
-                Leading quantum machine learning architectures and multimodal foundation model acceleration. Visited the AI Lab for an intensive session with student engineers.
-              </p>
+              <p class="ai-vis-featured-desc" id="ai-vis-featured-desc"></p>
 
               <div class="ai-vis-contribution-box">
                 <div class="ai-vis-contribution-label">
@@ -2777,9 +2776,7 @@
                   </svg>
                   <span>Contribution & Interaction</span>
                 </div>
-                <div class="ai-vis-contribution-text" id="ai-vis-featured-contrib">
-                  "Delivered a landmark masterclass on state-space neural models and reviewed student-built autonomous edge perception pipelines in the AI Lab."
-                </div>
+                <div class="ai-vis-contribution-text" id="ai-vis-featured-contrib"></div>
               </div>
 
               <div class="ai-vis-topics-list" id="ai-vis-featured-topics">
@@ -3259,7 +3256,6 @@
             <ul class="ai-vis-footer-links">
               <li><a href="https://github.com/kruthikpranavtr/AI-LAB-ACHIEVEMENT-and-chat" target="_blank" rel="noopener" class="ai-vis-footer-link">GitHub Repository</a></li>
               <li><a href="https://www.linkedin.com/in/ai-lab-siet-1b1507419" target="_blank" rel="noopener" class="ai-vis-footer-link">LinkedIn Community</a></li>
-              <li><a href="https://instagram.com" target="_blank" rel="noopener" class="ai-vis-footer-link">Instagram Profile</a></li>
               <li><a href="contact.html" class="ai-vis-footer-link">Contact & Membership</a></li>
             </ul>
           </div>
@@ -3329,15 +3325,6 @@
             <h4 style="font-size: 0.95rem; font-weight: 700; margin-bottom: 6px;">Biography & Overview</h4>
             <p style="font-size: 0.9rem; color: var(--ai-vis-text-muted); line-height: 1.6;" id="ai-vis-modal-desc">Description text here.</p>
           </div>
-
-          <div style="display: flex; gap: 12px; margin-top: 10px;">
-            <a href="https://linkedin.com" target="_blank" rel="noopener" class="ai-vis-btn-secondary" style="padding: 10px 20px; font-size: 0.85rem;" id="ai-vis-modal-link">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9h2.8v8.37h-2.8V10.9M7.86 6.55a1.63 1.63 0 1 0 0 3.26 1.63 1.63 0 0 0 0-3.26z"/>
-              </svg>
-              <span>View Professional Profile</span>
-            </a>
-          </div>
         </div>
       </div>
     </div>
@@ -3393,7 +3380,7 @@
 
       // SVG Avatar Generator Helper to guarantee no broken browser images
       function createAvatarSvg(name, bgStart, bgEnd) {
-        const initials = name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+        const initials = encodeURIComponent(name.replace(/^(dr|mr|mrs|ms|prof)\.?\s+/i, '').split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase());
         return `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%"><defs><linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="${encodeURIComponent(bgStart)}"/><stop offset="100%" stop-color="${encodeURIComponent(bgEnd)}"/></linearGradient></defs><rect width="400" height="400" fill="url(%23g)"/><circle cx="200" cy="155" r="75" fill="rgba(255,255,255,0.18)"/><path d="M100 350 C100 260 300 260 300 350 Z" fill="rgba(255,255,255,0.18)"/><text x="200" y="215" font-family="Outfit, sans-serif" font-size="70" font-weight="bold" fill="%23ffffff" text-anchor="middle">${initials}</text></svg>`;
       }
 
@@ -3403,13 +3390,10 @@
       }
 
       /* ==========================================================================
-         API CONFIGURATION & DYNAMIC MONGODB DATA INTEGRATION
+         THE VISITOR LIST
          ========================================================================== */
-      const API_CONFIG = {
-        baseUrl: window.location.origin.includes('localhost') || window.location.origin.includes('127.0.0.1')
-          ? 'http://localhost:5000/api/v1/visitors'
-          : '/api/v1/visitors'
-      };
+      // The visitor's photo, or their initials
+      const photo = v => (/^(https?:\/\/|assets\/)/.test(v.image || '') ? v.image : createAvatarSvg(v.name || '?', '#0369a1', '#2563eb'));
 
       function escapeHtml(str) {
         if (!str) return '';
@@ -3421,57 +3405,32 @@
           .replace(/'/g, '&#039;');
       }
 
-      async function fetchVisitorsApi(params = {}) {
-        const query = new URLSearchParams();
-        if (params.search) query.set('search', params.search);
-        if (params.category && params.category !== 'All') query.set('category', params.category);
-        if (params.year && params.year !== 'All') query.set('year', params.year);
-        if (params.featured !== undefined) query.set('featured', params.featured);
-        if (params.sort) query.set('sort', params.sort);
-        if (params.page) query.set('page', params.page);
-        if (params.limit) query.set('limit', params.limit);
-
-        const url = `${API_CONFIG.baseUrl}${query.toString() ? '?' + query.toString() : ''}`;
-        const response = await fetch(url);
-        if (!response.ok) {
-          throw new Error(`API error: ${response.status}`);
-        }
-        const json = await response.json();
-        if (!json.success || !json.data) {
-          throw new Error(json.message || 'Failed to fetch visitors from MongoDB');
-        }
-        return json.data;
+      let list;
+      /** One page of the list, filtered and sorted. The list comes from the server or from assets/visitors.json. */
+      async function fetchVisitorsApi({ search = '', category = 'All', year = 'All', featured, sort = 'newest', page = 1, limit = 100 } = {}) {
+        list = list || await AILab.load('visitors');
+        const q = search.trim().toLowerCase();
+        const found = list.filter(v =>
+          (category === 'All' || String(v.category).toLowerCase() === category.toLowerCase()) &&
+          (year === 'All' || String(v.year) === String(year)) &&
+          (featured === undefined || Boolean(v.featured) === featured) &&
+          (!q || [v.name, v.role, v.organization, v.category, v.event, v.description, ...(v.topics || [])].join(' ').toLowerCase().includes(q)));
+        const time = v => String(v.date || v.visitDate || v.year || '');
+        found.sort({
+          oldest: (a, b) => time(a).localeCompare(time(b)),
+          az: (a, b) => a.name.localeCompare(b.name),
+          za: (a, b) => b.name.localeCompare(a.name)
+        }[sort] || ((a, b) => time(b).localeCompare(time(a))));
+        const pages = Math.max(1, Math.ceil(found.length / limit));
+        return { visitors: found.slice((page - 1) * limit, page * limit), pagination: { page, limit, total: found.length, pages, hasNextPage: page < pages } };
       }
 
       async function fetchFeaturedVisitorApi() {
-        try {
-          const data = await fetchVisitorsApi({ featured: true, limit: 1 });
-          if (data.visitors && data.visitors.length > 0) {
-            return data.visitors[0];
-          }
-        } catch (err) {
-          console.warn('[Visitors App] Could not load featured visitor via API:', err);
-        }
-        return null;
-      }
-
-      async function fetchVisitorDetailsApi(id) {
-        try {
-          const res = await fetch(`${API_CONFIG.baseUrl}/${encodeURIComponent(id)}`);
-          if (res.ok) {
-            const json = await res.json();
-            if (json.success && json.data && json.data.visitor) {
-              return json.data.visitor;
-            }
-          }
-        } catch (err) {
-          console.warn('[Visitors App] Could not fetch single visitor details by ID:', err);
-        }
-        return null;
+        return (await fetchVisitorsApi({ featured: true, limit: 1 })).visitors[0] || null;
       }
 
       /* ==========================================================================
-         INTERNAL APPLICATION STATE (POWERED BY REAL MONGODB BACKEND)
+         INTERNAL APPLICATION STATE
          ========================================================================== */
       const state = {
         visitors: [],           // Currently rendered cards on screen
@@ -3594,7 +3553,7 @@
         if (section) section.style.display = 'block';
 
         const imgEl = document.getElementById('ai-vis-featured-img');
-        if (imgEl) imgEl.src = featured.image || (featured.images && featured.images[0]) || '';
+        if (imgEl) imgEl.src = photo(featured);
         const catEl = document.getElementById('ai-vis-featured-cat');
         if (catEl) catEl.textContent = featured.category || '';
         const dateEl = document.getElementById('ai-vis-featured-date');
@@ -3624,7 +3583,7 @@
 
       function createCardHtml(v, idx) {
         const vId = v.id !== undefined ? v.id : v._id;
-        const vImage = v.image || (v.images && v.images[0]) || '';
+        const vImage = escapeHtml(photo(v));
         const vDate = v.displayDate || v.visitDate || v.date || '';
         const vRole = v.role || v.designation || 'Guest Speaker';
         const vOrg = v.organization || '';
@@ -3676,6 +3635,10 @@
         dom.totalCountSpan.textContent = total;
 
         if (total === 0 || visible.length === 0) {
+          const none = !state.allVisitors.length;
+          dom.emptyState.querySelector('.ai-vis-empty-title').textContent = none ? 'No visitors listed yet' : 'No visitors found';
+          dom.emptyState.querySelector('.ai-vis-empty-desc').textContent = none ? 'Guests of the AI Lab will be listed here after their visit.' : 'Try another name, organization, category, or clear your search query.';
+          dom.clearFiltersBtn.style.display = none ? 'none' : '';
           dom.cardsGrid.innerHTML = '';
           dom.cardsGrid.style.display = 'none';
           dom.emptyState.style.display = 'block';
@@ -3718,9 +3681,6 @@
         if (dom.visibleCountSpan) dom.visibleCountSpan.textContent = '0';
         if (dom.totalCountSpan) dom.totalCountSpan.textContent = '0';
 
-        // Setup steps only help someone who runs the site on their own computer
-        const isLocal = ['localhost', '127.0.0.1', ''].includes(window.location.hostname);
-        if (!isLocal) message = 'The visitor list is not online yet.';
         dom.cardsGrid.innerHTML = `
           <div class="ai-vis-error-state" style="grid-column: 1 / -1; text-align: center; padding: 56px 24px; background: var(--ai-vis-bg-card); border: 1px solid var(--ai-vis-border-subtle); border-radius: 20px; margin: 20px 0; backdrop-filter: blur(16px);">
             <div style="width: 54px; height: 54px; border-radius: 50%; background: rgba(239, 68, 68, 0.12); display: flex; align-items: center; justify-content: center; margin: 0 auto 16px;">
@@ -3734,10 +3694,10 @@
               ${escapeHtml(message)}
             </h3>
             <p style="color: var(--ai-vis-text-muted); font-size: 0.95rem; max-width: 480px; margin: 0 auto 24px; line-height: 1.6;">
-${isLocal ? 'Start the server in the "server" folder with npm run dev, and check that MongoDB is running.' : 'Please check back later.'}
+              Please try again in a moment.
             </p>
             <button type="button" class="ai-vis-btn-primary" onclick="AIClubVisitorsApp.loadInitialData()" style="display: inline-flex; align-items: center; gap: 8px; margin: 0 auto;">
-              <span>Retry Connection</span>
+              <span>Try again</span>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                 <polyline points="23 4 23 10 17 10"></polyline>
                 <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
@@ -3834,7 +3794,7 @@ ${isLocal ? 'Start the server in the "server" folder with npm run dev, and check
 
         const source = state.allVisitors.length > 0 ? state.allVisitors : state.visitors;
         if (!source || !source.length) {
-          track.innerHTML = `<div style="color:var(--ai-vis-text-dim); padding:20px; font-size:0.9rem;">Visitor timeline records updating...</div>`;
+          track.innerHTML = `<div style="color:var(--ai-vis-text-dim); padding:20px; font-size:0.9rem;">The first visits will be listed here.</div>`;
           return;
         }
 
@@ -3871,7 +3831,7 @@ ${isLocal ? 'Start the server in the "server" folder with npm run dev, and check
 
         const source = state.allVisitors.length > 0 ? state.allVisitors : state.visitors;
         if (!source || !source.length) {
-          grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; color:var(--ai-vis-text-dim); padding:30px;">Photo moments archive updating...</div>`;
+          grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; color:var(--ai-vis-text-dim); padding:30px;">Photos of visits will be shown here.</div>`;
           return;
         }
 
@@ -3881,7 +3841,7 @@ ${isLocal ? 'Start the server in the "server" folder with npm run dev, and check
           title: v.event || `${v.name} • ${v.organization}`,
           category: v.category || 'Guest Session',
           date: v.displayDate || v.visitDate || (v.year ? `Year ${v.year}` : 'Archive'),
-          image: v.image || (v.images && v.images[0]) || ''
+          image: AILab.link(v.image)
         })).filter(item => Boolean(item.image));
 
         grid.innerHTML = state.galleryMoments.slice(0, 8).map((g, idx) => `
@@ -3903,7 +3863,7 @@ ${isLocal ? 'Start the server in the "server" folder with npm run dev, and check
          ========================================================================== */
       function openModal(v) {
         if (!v) return;
-        dom.modalImg.src = v.image || (v.images && v.images[0]) || '';
+        dom.modalImg.src = photo(v);
         dom.modalName.textContent = v.name || '';
         dom.modalRole.textContent = v.role || v.designation || '';
         dom.modalOrg.textContent = v.organization || '';
@@ -4301,6 +4261,9 @@ ${isLocal ? 'Start the server in the "server" folder with npm run dev, and check
           renderGallery();
 
           // 3. Fetch first page of filtered cards
+          // Nothing to search or count while the list is empty
+          const none = !state.allVisitors.length;
+          document.querySelectorAll('.ai-vis-categories-section, .ai-vis-controls-bar, .ai-vis-directory-status, .ai-vis-timeline-section, .ai-vis-gallery-section').forEach(el => { el.style.display = none ? 'none' : ''; });
           await executeFilterQuery();
         } catch (err) {
           console.error('[Visitors App] Initialization error:', err);
@@ -4325,9 +4288,6 @@ ${isLocal ? 'Start the server in the "server" folder with npm run dev, and check
           let v = state.visitors.find(item => String(item.id) === String(id) || String(item._id) === String(id));
           if (!v && state.allVisitors) {
             v = state.allVisitors.find(item => String(item.id) === String(id) || String(item._id) === String(id));
-          }
-          if (!v) {
-            v = await fetchVisitorDetailsApi(id);
           }
           if (v) openModal(v);
         },

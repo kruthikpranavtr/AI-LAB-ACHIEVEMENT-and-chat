@@ -57,7 +57,7 @@ async function runProjectsTestSuite() {
 
   const Project = require('./src/models/Project');
   const User = require('./src/models/User');
-  const projectsData = require('./src/seed/projects');
+  const projectsData = require('./test-data/projects.json');
 
   // Set up in-memory mock for Project model queries during test suite
   let memoryProjects = projectsData.map((p, idx) => ({

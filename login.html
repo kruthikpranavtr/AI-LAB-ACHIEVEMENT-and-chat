@@ -1472,7 +1472,12 @@
         animation: none;
       }
     }
+      [hidden] { display: none !important; }
+    .ai-login-brand-logo { flex-shrink: 0; }
+    .ai-login-back-btn { white-space: nowrap; }
+    @media (max-width: 520px) { .ai-login-back-btn span { display: none; } .ai-login-brand-sub { display: none; } }
   </style>
+  <script src="assets/data.js"></script>
 </head>
 
 <body>
@@ -1498,7 +1503,7 @@
       </a>
 
       <div class="ai-login-header-actions">
-        <a href="home.html" class="ai-login-back-btn" id="ai-login-back-home" title="Return to Home Page">
+        <a href="home.html" class="ai-login-back-btn" id="ai-login-back-home" title="Return to Home Page" aria-label="Back to home">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <line x1="19" y1="12" x2="5" y2="12"></line>
             <polyline points="12 19 5 12 12 5"></polyline>
@@ -1533,7 +1538,7 @@
         <section class="ai-login-hero">
           <div class="ai-login-demo-badge">
             <span class="ai-login-badge-dot"></span>
-            <span>FRONTEND DEMO • MEMBER PORTAL</span>
+            <span>MEMBER PORTAL</span>
           </div>
 
           <h1 class="ai-login-hero-title">
@@ -1570,45 +1575,19 @@
             </div>
           </div>
 
-          <!-- Quick Stats Pills -->
-          <div class="ai-login-quick-stats">
-            <div class="ai-login-stat-pill">
-              <svg class="ai-login-stat-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-              </svg>
-              <span><strong>35+</strong> AI Projects</span>
-            </div>
-            <div class="ai-login-stat-pill">
-              <svg class="ai-login-stat-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                <circle cx="9" cy="7" r="4"></circle>
-                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-              </svg>
-              <span><strong>120+</strong> Active Members</span>
-            </div>
-            <div class="ai-login-stat-pill">
-              <svg class="ai-login-stat-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="12" cy="12" r="10"></circle>
-                <line x1="2" y1="12" x2="22" y2="12"></line>
-                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-              </svg>
-              <span><strong>24+</strong> Lab Guests</span>
-            </div>
-          </div>
         </section>
 
         <!-- RIGHT COLUMN: LOGIN / REGISTER CARD -->
         <section class="ai-login-card-container">
 
-          <!-- Prototype Disclaimer Strip -->
-          <div class="ai-login-prototype-strip" role="note">
+          <!-- Shown when the club server does not answer -->
+          <div class="ai-login-prototype-strip" id="ai-login-offline" role="note" hidden>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <circle cx="12" cy="12" r="10"></circle>
               <line x1="12" y1="8" x2="12" y2="12"></line>
               <line x1="12" y1="16" x2="12.01" y2="16"></line>
             </svg>
-            <span><strong>Frontend Prototype:</strong> Simulated interface. No passwords or sensitive data are stored or transmitted.</span>
+            <span id="ai-login-offline-text"></span>
           </div>
 
           <!-- Glassmorphic Auth Card -->
@@ -1715,24 +1694,8 @@
                       </svg>
                     </div>
                     <h3 class="ai-login-success-title">Login Successful</h3>
-                    <p class="ai-login-success-text">Redirecting to AI Club Portal...</p>
+                    <p class="ai-login-success-text">Opening your account...</p>
                   </div>
-
-                  <!-- Social Authentication Divider -->
-                  <div class="ai-login-divider">
-                    <span>OR CONTINUE WITH</span>
-                  </div>
-
-                  <!-- Google Demo Button -->
-                  <button type="button" class="ai-login-google-btn" id="ai-login-google-btn">
-                    <svg viewBox="0 0 24 24">
-                      <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.8-2.4 3.65v3.05h3.9c2.28-2.1 3.64-5.2 3.64-9.14z"/>
-                      <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.9-3.05c-1.08.72-2.45 1.16-4.03 1.16-3.1 0-5.72-2.1-6.66-4.92H1.27v3.13C3.26 21.36 7.34 24 12 24z"/>
-                      <path fill="#FBBC05" d="M5.34 14.28c-.24-.72-.38-1.49-.38-2.28s.14-1.56.38-2.28V6.59H1.27C.46 8.2 0 10.04 0 12s.46 3.8 1.27 5.41l4.07-3.13z"/>
-                      <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.34 0 3.26 2.64 1.27 6.59l4.07 3.13c.94-2.82 3.56-4.97 6.66-4.97z"/>
-                    </svg>
-                    <span>Continue with Google</span>
-                  </button>
 
                   <!-- Switch to Register -->
                   <div class="ai-login-footer-switch">
@@ -1740,6 +1703,23 @@
                     <button type="button" id="ai-login-switch-to-register">CREATE ACCOUNT</button>
                   </div>
                 </form>
+              </div>
+
+              <!-- VIEW 3: SIGNED IN -->
+              <div class="ai-login-view hidden" id="ai-login-view-account">
+                <a href="admin.html" class="ai-login-submit-btn" id="ai-account-manage" style="text-decoration:none; margin-bottom:18px;" hidden>MANAGE THE WEBSITE</a>
+                <form class="ai-login-form" id="ai-account-password-form">
+                  <div class="ai-login-input-group">
+                    <label class="ai-login-label" for="ai-account-current">Current Password</label>
+                    <div class="ai-login-input-box"><input type="password" id="ai-account-current" class="ai-login-input" style="padding-left:16px" autocomplete="current-password" required></div>
+                  </div>
+                  <div class="ai-login-input-group">
+                    <label class="ai-login-label" for="ai-account-new">New Password</label>
+                    <div class="ai-login-input-box"><input type="password" id="ai-account-new" class="ai-login-input" style="padding-left:16px" autocomplete="new-password" minlength="8" maxlength="72" required></div>
+                  </div>
+                  <button type="submit" class="ai-login-submit-btn"><span class="ai-login-btn-text">CHANGE PASSWORD</span></button>
+                </form>
+                <div class="ai-login-footer-switch"><button type="button" id="ai-account-logout">LOG OUT</button></div>
               </div>
 
               <!-- ==============================================
@@ -1860,7 +1840,7 @@
                   <div class="ai-login-input-group">
                     <label class="ai-login-checkbox-label">
                       <input type="checkbox" id="ai-reg-terms" class="ai-login-checkbox" required>
-                      <span>I agree to the AI Club Guidelines & Demo Terms</span>
+                      <span>I agree that the club stores my name and email for my member account</span>
                     </label>
                     <div class="ai-login-error-msg" id="ai-reg-terms-error">
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -1868,7 +1848,7 @@
                         <line x1="12" y1="8" x2="12" y2="12"></line>
                         <line x1="12" y1="16" x2="12.01" y2="16"></line>
                       </svg>
-                      <span>You must accept the guidelines.</span>
+                      <span>Please agree, or the account cannot be created.</span>
                     </div>
                   </div>
 
@@ -1892,7 +1872,7 @@
       </div>
     </main>
 
-    <!-- Interactive Glass Modal for Demo Alerts -->
+    <!-- Dialog -->
     <div class="ai-login-modal-backdrop" id="ai-login-modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
       <div class="ai-login-modal">
         <button type="button" class="ai-login-modal-close" id="ai-login-modal-close" aria-label="Close dialog">
@@ -1908,7 +1888,7 @@
             <line x1="12" y1="16" x2="12.01" y2="16"></line>
           </svg>
         </div>
-        <h3 class="ai-login-modal-title" id="ai-login-modal-title">Demo Notice</h3>
+        <h3 class="ai-login-modal-title" id="ai-login-modal-title">Notice</h3>
         <p class="ai-login-modal-body" id="ai-login-modal-body">
           Notice details...
         </p>
@@ -1947,7 +1927,7 @@
 
   <!-- ==========================================================================
        JAVASCRIPT MODULE (AIClubLoginApp)
-       Strictly Vanilla JS, completely isolated, frontend-demo only
+       Needs the club server
        ========================================================================== -->
   <script>
     const AIClubLoginApp = (() => {
@@ -1991,7 +1971,6 @@
         dom.loginForgotBtn = document.getElementById('ai-login-forgot-btn');
         dom.loginSubmitBtn = document.getElementById('ai-login-btn');
         dom.loginSuccess = document.getElementById('ai-login-success');
-        dom.googleBtn = document.getElementById('ai-login-google-btn');
         dom.pwdToggleLogin = document.getElementById('ai-login-pwd-toggle');
 
         // Register Form elements
@@ -2200,9 +2179,7 @@
       /* ==========================================================================
          API CONFIGURATION
          ========================================================================== */
-      const API_BASE_URL = ['localhost', '127.0.0.1', ''].includes(window.location.hostname) && window.location.port !== '5000'
-        ? 'http://localhost:5000/api/v1/auth'
-        : '/api/v1/auth';
+      const API_BASE_URL = `${AILab.API}/v1/auth`;
 
       /* ==========================================================================
          LOGIN SUBMISSION HANDLER (REAL BACKEND INTEGRATION)
@@ -2262,56 +2239,28 @@
 
             const errorMessage = resData.message || 'Invalid email or password.';
             setFieldError(dom.loginPassword, dom.loginPasswordError, true, errorMessage);
-            showToast(`✗ ${errorMessage}`);
+            showToast(`✗ ${AILab.esc(errorMessage)}`);
             return;
           }
 
           // Successful Login
           const { token, user } = resData.data;
 
-          // Store authentication token and user data in localStorage
-          if (token) {
-            localStorage.setItem('ai_club_token', token);
-          }
-          if (user) {
-            localStorage.setItem('ai_club_user', JSON.stringify(user));
-          }
-
-          // Show Success Animation UI
+          AILab.session.save(token, user);
+          dom.loginPassword.value = '';
           dom.loginSubmitBtn.classList.remove('loading');
-          dom.loginSubmitBtn.style.display = 'none';
-          dom.loginSuccess.classList.add('visible');
-
-          showToast(`✓ Welcome back, ${user ? user.name : 'Member'}! Redirecting...`);
-
-          // Redirect to home.html after success animation
-          setTimeout(() => {
-            window.location.href = 'home.html';
-          }, 1500);
+          state.isLoading = false;
+          if (user.role === 'admin' && new URLSearchParams(window.location.search).get('next') === 'admin') {
+            window.location.href = 'admin.html';
+            return;
+          }
+          showAccount(user);
+          showToast(`Welcome back, ${AILab.esc(user.name)}!`);
 
         } catch (networkError) {
-          console.error('[Login Network Error]:', networkError);
           state.isLoading = false;
           dom.loginSubmitBtn.classList.remove('loading');
-
-          // Setup steps are only useful to someone running the site on their own computer
-          const isLocal = ['localhost', '127.0.0.1', ''].includes(window.location.hostname);
-          if (isLocal) {
-            setFieldError(dom.loginEmail, dom.loginEmailError, true, 'Backend server unreachable');
-            showToast('✗ Could not connect. Please try again later.');
-  
-            openModal({
-              title: 'Backend Connection Notice',
-              body: 'Could not connect to http://localhost:5000. Please start the backend server:\n\n1. Open terminal in the "server" directory\n2. Run: npm start (or npm run dev)\n3. Ensure MongoDB is running or MONGODB_URI is set in server/.env',
-              buttonText: 'UNDERSTOOD'
-            });
-          } else {
-            openModal({
-              title: 'Member Login Unavailable',
-              body: 'Member login is not available on this site yet. Please try again later.',
-              buttonText: 'UNDERSTOOD'
-            });
-          }
+          showToast('The club server does not answer. Please try again later.');
         }
       }
 
@@ -2403,16 +2352,16 @@
             } else {
               setFieldError(dom.regPassword, dom.regPasswordError, true, errorMsg);
             }
-            showToast(`✗ ${errorMsg}`);
+            showToast(`✗ ${AILab.esc(errorMsg)}`);
             return;
           }
 
           // Registration Succeeded
-          showToast(`✓ Account created successfully for ${name}!`);
+          showToast(`✓ Account created for ${AILab.esc(name)}`);
 
           openModal({
-            title: 'Registration Successful! 🎉',
-            body: `Welcome to the AI Club, ${name}! Your account has been securely created in our database. Please sign in with your credentials to access your member portal.`,
+            title: 'Account created',
+            body: `Welcome to the AI Club, ${name}! You can sign in now.`,
             buttonText: 'SIGN IN NOW',
             onAction: () => {
               closeModal();
@@ -2428,25 +2377,9 @@
           updateStrengthMeter('');
 
         } catch (networkError) {
-          console.error('[Register Network Error]:', networkError);
           state.isLoading = false;
           dom.regSubmitBtn.classList.remove('loading');
-
-          showToast('✗ Could not connect. Please try again later.');
-
-          if (['localhost', '127.0.0.1', ''].includes(window.location.hostname)) {
-            openModal({
-              title: 'Backend Connection Notice',
-              body: 'Could not connect to http://localhost:5000. Please start the backend server:\n\n1. Open terminal in the "server" directory\n2. Run: npm start (or npm run dev)\n3. Ensure MongoDB is running or MONGODB_URI is set in server/.env',
-              buttonText: 'UNDERSTOOD'
-            });
-          } else {
-            openModal({
-              title: 'Registration Unavailable',
-              body: 'Member registration is not available on this site yet. Please try again later.',
-              buttonText: 'UNDERSTOOD'
-            });
-          }
+          showToast('The club server does not answer. Please try again later.');
         }
       }
 
@@ -2622,25 +2555,16 @@
         dom.formRegister.addEventListener('submit', handleRegisterSubmit);
 
         // Ripple clicks on action buttons
-        [dom.loginSubmitBtn, dom.regSubmitBtn, dom.googleBtn, dom.modalActionBtn].forEach(btn => {
+        [dom.loginSubmitBtn, dom.regSubmitBtn, dom.modalActionBtn].forEach(btn => {
           if (btn) btn.addEventListener('click', createRipple);
         });
 
-        // Forgot Password Trigger
+        // Forgotten password
         dom.loginForgotBtn.addEventListener('click', () => {
           openModal({
-            title: 'Password Recovery (Demo)',
-            body: 'Password recovery and automated email resets are disabled in this standalone frontend demo. For account inquiries, please reach out to the AI Club coordinators at the AI Lab.',
-            buttonText: 'GOT IT'
-          });
-        });
-
-        // Google Login Trigger (Demo notice)
-        dom.googleBtn.addEventListener('click', () => {
-          openModal({
-            title: 'Google Authentication (Demo)',
-            body: 'Google OAuth integration is not connected in this frontend prototype. Please use the simulated member login form to test portal navigation.',
-            buttonText: 'UNDERSTOOD'
+            title: 'Forgotten password',
+            body: 'The website cannot send emails yet. Ask an admin of the AI Lab, or create a new account with another email address.',
+            buttonText: 'OK'
           });
         });
 
@@ -2689,12 +2613,50 @@
       /* ==========================================================================
          PUBLIC INIT
          ========================================================================== */
+      function showAccount(user) {
+        dom.viewLogin.classList.replace('active', 'hidden');
+        dom.viewRegister.classList.replace('active', 'hidden');
+        document.getElementById('ai-login-view-account').classList.replace('hidden', 'active');
+        document.getElementById('ai-account-manage').hidden = user.role !== 'admin';
+        dom.cardTitle.textContent = user.name;
+        dom.cardDesc.textContent = `${user.email} (${user.role === 'admin' ? 'admin' : 'member'})`;
+      }
+
+      async function initAccount() {
+        document.getElementById('ai-account-logout').addEventListener('click', () => {
+          AILab.session.clear();
+          window.location.href = 'login.html';
+        });
+        document.getElementById('ai-account-password-form').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const [currentPassword, newPassword] = ['ai-account-current', 'ai-account-new'].map(id => document.getElementById(id).value);
+          try {
+            const answer = await AILab.call('auth/password', { method: 'PUT', body: { currentPassword, newPassword } });
+            e.target.reset();
+            showToast(AILab.esc(answer.message));
+          } catch (err) { showToast(AILab.esc(err.message)); }
+        });
+
+        if (!(await AILab.online())) {
+          const hosted = !AILab.API;
+          document.getElementById('ai-login-offline-text').textContent = hosted
+            ? 'Member login is not online yet, because this copy of the website runs without the club server. All other pages work.'
+            : 'The club server does not answer. On your own computer: open the "server" folder, start MongoDB and run "npm start".';
+          document.getElementById('ai-login-offline').hidden = false;
+          [dom.loginSubmitBtn, dom.regSubmitBtn].forEach(btn => { btn.disabled = true; btn.style.opacity = 0.5; btn.style.cursor = 'default'; });
+          return;
+        }
+        if (!AILab.session.user()) return;
+        try { showAccount((await AILab.call('auth/me')).data.user); } catch (e) { /* the login form stays */ }
+      }
+
       function init() {
         cacheDom();
         initTheme();
         loadRememberedEmail();
         initCanvasAnimation();
         bindEvents();
+        initAccount();
       }
 
       return {

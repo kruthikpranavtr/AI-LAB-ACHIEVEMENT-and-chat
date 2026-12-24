@@ -5,11 +5,35 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contact | AI Lab Student Chapter</title>
 <link rel="stylesheet" href="assets/pages.css">
+<script src="assets/data.js"></script>
 <script src="assets/pages.js"></script>
 </head>
 <body>
 <header><img src="assets/ai-lab-logo.png" alt="AI Lab logo"><nav aria-label="Main"><a href="index.html">Home</a><a href="projects.html">Projects</a><a href="achievement.html">Achievements</a><a href="visitors.html">Visitors</a><a href="chat.html">Chat</a><a href="hackathons.html">Hackathons</a><a href="workshops.html">Workshops</a><a href="contests.html">Coding Contests</a><a href="events.html">Events</a><a href="collaborations.html">Collaborations</a><a href="team.html">Team</a><a href="contact.html" aria-current='page'>Contact</a></nav><button onclick="toggleTheme()">Light / Dark</button></header>
-<main><h1>Contact</h1><p class="lead">Reach the AI Lab Student Chapter on campus.</p><section class="grid"><article><h2>Department</h2><p>Artificial Intelligence and Machine Learning</p></article><article><h2>Institute</h2><p>Sri Shakthi Institute of Engineering and Technology</p></article><article><h2>Address</h2><p>Sri Shakthi Nagar, L&amp;T Bypass, Chinniyampalayam, Coimbatore, Tamil Nadu 641062</p></article></section></main>
+<main><h1>Contact</h1><p class="lead">Reach the AI Lab Student Chapter on campus.</p><section class="grid"><article><h2>Department</h2><p>Artificial Intelligence and Machine Learning</p></article><article><h2>Institute</h2><p>Sri Shakthi Institute of Engineering and Technology</p></article><article><h2>Address</h2><p>Sri Shakthi Nagar, L&amp;T Bypass, Chinniyampalayam, Coimbatore, Tamil Nadu 641062</p></article><article><h2>LinkedIn</h2><p><a href="https://www.linkedin.com/in/ai-lab-siet-1b1507419" target="_blank" rel="noopener">AI Lab SIET</a>. Send a message there to reach the chapter.</p></article></section>
+<form id="contact-form" hidden>
+<h2>Send a message</h2>
+<label>Your name<input name="name" required minlength="2" maxlength="100" autocomplete="name"></label>
+<label>Email<input name="email" type="email" required maxlength="150" autocomplete="email"></label>
+<label>About<select name="interest"><option>Joining the lab</option><option>Hackathons</option><option>Projects</option><option>Collaboration</option><option>Something else</option></select></label>
+<label>Message<textarea name="message" required minlength="5" maxlength="3000" rows="5"></textarea></label>
+<button type="submit" class="main">Send</button>
+<p role="status" id="contact-status"></p>
+</form></main>
+<script>
+// The form needs the club server. Without it the page shows only the ways that work.
+AILab.online().then(ok => { document.getElementById('contact-form').hidden = !ok; });
+document.getElementById('contact-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const form = e.target, status = document.getElementById('contact-status'), button = form.querySelector('button');
+  button.disabled = true; status.textContent = 'Sending…';
+  try {
+    await AILab.call('contact', { method: 'POST', body: Object.fromEntries(new FormData(form)) });
+    form.reset(); status.textContent = 'Your message was sent. The chapter will reply by email.';
+  } catch (err) { status.textContent = err.message; }
+  button.disabled = false;
+});
+</script>
 <footer>AI Lab Student Chapter, Sri Shakthi Institute of Engineering and Technology</footer>
 </body>
 </html>

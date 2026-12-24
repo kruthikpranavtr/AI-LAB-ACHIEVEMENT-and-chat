@@ -7,6 +7,7 @@ const contactRoutes = require('./routes/contactRoutes');
 const projectRoutes = require('./routes/projectRoutes');
 const achievementRoutes = require('./routes/achievementRoutes');
 const visitorRoutes = require('./routes/visitorRoutes');
+const entryRoutes = require('./routes/entryRoutes');
 
 const app = express();
 
@@ -72,6 +73,9 @@ app.use('/api/v1/achievements', achievementRoutes);
 
 // 9. Visitors API Routes
 app.use('/api/v1/visitors', visitorRoutes);
+
+// 10. Events, team and collaborations
+for (const kind of ['events', 'team', 'collaborations']) app.use(`/api/v1/${kind}`, entryRoutes(kind));
 
 // 7. 404 Not Found Handler
 app.use((req, res) => {

@@ -2743,6 +2743,7 @@
     }
 
   </style>
+  <script src="assets/data.js"></script>
 </head>
 
 <body class="achieve-body">
@@ -3398,7 +3399,7 @@
             open collaboration and competitive excellence.
           </p>
           <div class="achieve-social-row">
-            <a href="https://github.com" target="_blank" rel="noopener"
+            <a href="https://github.com/kruthikpranavtr/AI-LAB-ACHIEVEMENT-and-chat" target="_blank" rel="noopener"
               class="achieve-social-icon-btn achieve-ripple-target" aria-label="GitHub">
               <svg viewBox="0 0 24 24">
                 <path
@@ -3410,13 +3411,6 @@
               <svg viewBox="0 0 24 24">
                 <path
                   d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9h2.8v8.37h-2.8V10.9M7.86 6.55a1.63 1.63 0 1 0 0 3.26 1.63 1.63 0 0 0 0-3.26z" />
-              </svg>
-            </a>
-            <a href="https://discord.com" target="_blank" rel="noopener"
-              class="achieve-social-icon-btn achieve-ripple-target" aria-label="Discord">
-              <svg viewBox="0 0 24 24">
-                <path
-                  d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.929 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.894.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z" />
               </svg>
             </a>
           </div>
@@ -3436,11 +3430,11 @@
         <div>
           <h4 class="achieve-footer-title">Community</h4>
           <ul class="achieve-footer-links">
-            <li><a href="#collaborations" class="achieve-footer-link">Collaborations</a></li>
-            <li><a href="#events" class="achieve-footer-link">Events</a></li>
-            <li><a href="#visitors" class="achieve-footer-link">Visitors</a></li>
-            <li><a href="#team" class="achieve-footer-link">Team Roster</a></li>
-            <li><a href="#contests" class="achieve-footer-link">Contests</a></li>
+            <li><a href="collaborations.html" class="achieve-footer-link">Collaborations</a></li>
+            <li><a href="events.html" class="achieve-footer-link">Events</a></li>
+            <li><a href="visitors.html" class="achieve-footer-link">Visitors</a></li>
+            <li><a href="team.html" class="achieve-footer-link">Team Roster</a></li>
+            <li><a href="contests.html" class="achieve-footer-link">Contests</a></li>
           </ul>
         </div>
 
@@ -3457,11 +3451,8 @@
       </div>
 
       <div class="achieve-footer-bottom">
-        <div>© 2026 AI Club Student Chapter. Built by the AI Club Frontend Dev Team. All rights reserved.</div>
+        <div>© 2026 AI Club Student Chapter. All rights reserved.</div>
         <div style="display:flex; gap:16px;">
-          <a href="#privacy" style="color:inherit">Privacy Policy</a>
-          <a href="#terms" style="color:inherit">Terms of Service</a>
-          <a href="#verify" style="color:inherit">Verification Registry</a>
         </div>
       </div>
     </div>
@@ -3564,15 +3555,7 @@
   <script>
     const AIClubAchievementsApp = (() => {
 
-      const API_CONFIG = {
-        // Only a copy on your own computer talks to the local server
-        baseUrl: (['localhost', '127.0.0.1', ''].includes(window.location.hostname) && window.location.port !== '5000')
-          ? 'http://localhost:5000/api/v1/achievements'
-          : '/api/v1/achievements',
-        useMock: false,
-        enableAmbassador: true
-      };
-
+      // Used only when the page is opened as a file from a folder, where a browser cannot read assets/achievements.json
       const SAVED_ACHIEVEMENTS = [
         {
           id: "ach-2026-01",
@@ -3785,74 +3768,16 @@
         theme: 'dark'
       };
 
+      let list;
       async function getAchievements(params = {}) {
-        if (API_CONFIG.useMock) {
-          return new Promise((resolve) => {
-            setTimeout(() => {
-              let results = [...SAVED_ACHIEVEMENTS];
-
-              if (!API_CONFIG.enableAmbassador) {
-                results = results.filter(item => item.category !== 'ambassador');
-              }
-
-              if (params.category && params.category !== 'all') {
-                results = results.filter(item => item.category.toLowerCase() === params.category.toLowerCase());
-              }
-
-              if (params.year && params.year !== 'all') {
-                results = results.filter(item => item.year.toString() === params.year.toString());
-              }
-
-              if (params.search && params.search.trim()) {
-                const q = params.search.toLowerCase().trim();
-                results = results.filter(item =>
-                  item.title.toLowerCase().includes(q) ||
-                  item.summary.toLowerCase().includes(q) ||
-                  item.recipient.toLowerCase().includes(q) ||
-                  item.category.toLowerCase().includes(q) ||
-                  (item.description && item.description.toLowerCase().includes(q)) ||
-                  (item.metric && item.metric.toLowerCase().includes(q))
-                );
-              }
-
-              if (params.featured === true) {
-                results = results.filter(item => item.featured === true);
-              }
-
-              resolve(results);
-            }, 40);
-          });
-        }
-
-        // Real Production API Query
-        const queryParams = new URLSearchParams();
-        if (params.category && params.category !== 'all') queryParams.append('category', params.category);
-        if (params.year && params.year !== 'all') queryParams.append('year', params.year);
-        if (params.search && params.search.trim()) queryParams.append('search', params.search.trim());
-        if (params.featured !== undefined && params.featured !== null) queryParams.append('featured', params.featured);
-        if (params.sort) queryParams.append('sort', params.sort);
-        queryParams.append('limit', '100');
-
-        const queryString = queryParams.toString();
-        const url = `${API_CONFIG.baseUrl}${queryString ? '?' + queryString : ''}`;
-
-        const response = await fetch(url).catch(() => null);
-        if (!response || !response.ok) {
-          // No server: show the list that is saved in this page
-          API_CONFIG.useMock = true;
-          return getAchievements(params);
-        }
-
-        const result = await response.json();
-        if (!result.success || !result.data || !Array.isArray(result.data.achievements)) {
-          throw new Error(result.message || 'Invalid API data payload');
-        }
-
-        let achievements = result.data.achievements;
-        if (!API_CONFIG.enableAmbassador) {
-          achievements = achievements.filter(item => item.category !== 'ambassador');
-        }
-        return achievements;
+        list = list || await AILab.load('achievements').catch(() => SAVED_ACHIEVEMENTS);
+        const q = (params.search || '').trim().toLowerCase();
+        return list.filter(item =>
+          (!params.category || params.category === 'all' || item.category.toLowerCase() === params.category.toLowerCase()) &&
+          (!params.year || params.year === 'all' || String(item.year) === String(params.year)) &&
+          (params.featured !== true || item.featured === true) &&
+          (!q || [item.title, item.summary, item.recipient, item.category, item.description, item.metric].join(' ').toLowerCase().includes(q)))
+          .sort((a, b) => String(b.date).localeCompare(String(a.date)));
       }
 
       function renderAchievements(list) {
@@ -4017,7 +3942,7 @@
         const container = document.getElementById('achieve-timeline-container');
         if (!container) return;
 
-        const years = [2026, 2025, 2024];
+        const years = [...new Set(list.map(item => item.year))].sort((a, b) => b - a);
         let html = `<div class="achieve-timeline-spine"></div>`;
 
         years.forEach(year => {
@@ -4106,19 +4031,6 @@
                    (state.filteredAchievements && state.filteredAchievements.find(a => a.id === id || a._id === id)) ||
                    (state.featuredAchievements && state.featuredAchievements.find(a => a.id === id || a._id === id));
 
-        if (!item && !API_CONFIG.useMock) {
-          try {
-            const res = await fetch(`${API_CONFIG.baseUrl}/${id}`);
-            if (res.ok) {
-              const json = await res.json();
-              if (json.success && json.data?.achievement) {
-                item = json.data.achievement;
-              }
-            }
-          } catch (e) {
-            console.error("Failed to fetch achievement details:", e);
-          }
-        }
         if (!item) return;
 
         state.activeModalId = id;

@@ -1,3 +1,4 @@
+const mongoose = require('mongoose');
 const ContactMessage = require('../models/ContactMessage');
 
 /**
@@ -107,6 +108,50 @@ const createContactMessage = async (req, res) => {
   }
 };
 
+/**
+ * @desc    Messages for the admin, newest first
+ * @route   GET /api/v1/contact
+ * @access  Private/Admin
+ */
+const listContactMessages = async (req, res) => {
+  try {
+    const messages = await ContactMessage.find().sort({ createdAt: -1 }).limit(500);
+    return res.json({ success: true, data: { messages } });
+  } catch (error) {
+    console.error('[Contact Controller Error]:', error);
+    return res.status(500).json({ success: false, message: 'The messages could not be loaded.' });
+  }
+};
+
+/**
+ * @desc    Mark a message as new, read, replied or archived
+ * @route   PUT /api/v1/contact/:id
+ * @access  Private/Admin
+ */
+const updateContactMessage = async (req, res) => {
+  const { status } = req.body || {};
+  if (!mongoose.isValidObjectId(req.params.id) || !['new', 'read', 'replied', 'archived'].includes(status)) {
+    return res.status(400).json({ success: false, message: 'Unknown message or status.' });
+  }
+  const message = await ContactMessage.findByIdAndUpdate(req.params.id, { status }, { new: true }).catch(() => null);
+  if (!message) return res.status(404).json({ success: false, message: 'This message does not exist any more.' });
+  return res.json({ success: true, message: 'Saved.', data: { message } });
+};
+
+/**
+ * @desc    Delete a message
+ * @route   DELETE /api/v1/contact/:id
+ * @access  Private/Admin
+ */
+const deleteContactMessage = async (req, res) => {
+  if (!mongoose.isValidObjectId(req.params.id)) return res.status(400).json({ success: false, message: 'Unknown message.' });
+  const gone = await ContactMessage.findByIdAndDelete(req.params.id).catch(() => null);
+  return res.status(gone ? 200 : 404).json({ success: Boolean(gone), message: gone ? 'Deleted.' : 'This message does not exist any more.' });
+};
+
 module.exports = {
+  listContactMessages,
+  updateContactMessage,
+  deleteContactMessage,
   createContactMessage,
 };

@@ -1834,6 +1834,7 @@
       display: block;
     }
   </style>
+  <script src="assets/data.js"></script>
 </head>
 
 <body class="achieve-body">
@@ -2131,7 +2132,7 @@
             open collaboration and competitive excellence.
           </p>
           <div class="achieve-social-row">
-            <a href="https://github.com" target="_blank" rel="noopener"
+            <a href="https://github.com/kruthikpranavtr/AI-LAB-ACHIEVEMENT-and-chat" target="_blank" rel="noopener"
               class="achieve-social-icon-btn achieve-ripple-target" aria-label="GitHub">
               <svg viewBox="0 0 24 24" width="20" height="20">
                 <path
@@ -2143,13 +2144,6 @@
               <svg viewBox="0 0 24 24" width="20" height="20">
                 <path
                   d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9h2.8v8.37h-2.8V10.9M7.86 6.55a1.63 1.63 0 1 0 0 3.26 1.63 1.63 0 0 0 0-3.26z" />
-              </svg>
-            </a>
-            <a href="https://discord.com" target="_blank" rel="noopener"
-              class="achieve-social-icon-btn achieve-ripple-target" aria-label="Discord">
-              <svg viewBox="0 0 24 24" width="20" height="20">
-                <path
-                  d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.929 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.894.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z" />
               </svg>
             </a>
           </div>
@@ -2169,11 +2163,11 @@
         <div>
           <h4 class="achieve-footer-title">Community</h4>
           <ul class="achieve-footer-links">
-            <li><a href="achievement.html#collaborations" class="achieve-footer-link">Collaborations</a></li>
-            <li><a href="achievement.html#events" class="achieve-footer-link">Events</a></li>
-            <li><a href="achievement.html#visitors" class="achieve-footer-link">Visitors</a></li>
-            <li><a href="achievement.html#team" class="achieve-footer-link">Team Roster</a></li>
-            <li><a href="achievement.html#contests" class="achieve-footer-link">Contests</a></li>
+            <li><a href="collaborations.html" class="achieve-footer-link">Collaborations</a></li>
+            <li><a href="events.html" class="achieve-footer-link">Events</a></li>
+            <li><a href="visitors.html" class="achieve-footer-link">Visitors</a></li>
+            <li><a href="team.html" class="achieve-footer-link">Team Roster</a></li>
+            <li><a href="contests.html" class="achieve-footer-link">Contests</a></li>
           </ul>
         </div>
 
@@ -2190,11 +2184,8 @@
       </div>
 
       <div class="achieve-footer-bottom">
-        <div>© 2026 AI Club Student Chapter. Built by the AI Club Frontend Dev Team. All rights reserved.</div>
+        <div>© 2026 AI Club Student Chapter. All rights reserved.</div>
         <div style="display:flex; gap:16px;">
-          <a href="#privacy" style="color:inherit">Privacy Policy</a>
-          <a href="#terms" style="color:inherit">Terms of Service</a>
-          <a href="#verify" style="color:inherit">Verification Registry</a>
         </div>
       </div>
     </div>
@@ -2583,17 +2574,18 @@
         lastUserQuery: ''
       };
 
-      // Answers come only from the club's own achievement list (assets/achievements.json, the same list as the achievements page)
+      // Answers come only from the club's own lists, the same ones that the pages of this website show
       let achievements = [];
-      const achievementsReady = fetch('assets/achievements.json')
-        .then(res => (res.ok ? res.json() : []))
-        .then(list => { achievements = list.sort((x, y) => y.date.localeCompare(x.date)); })
-        .catch(() => {});
+      let lists = { events: [], team: [], projects: [], visitors: [], collaborations: [] };
+      const achievementsReady = Promise.all([
+        AILab.load('achievements').then(list => { achievements = [...list].sort((x, y) => y.date.localeCompare(x.date)); }),
+        ...Object.keys(lists).map(kind => AILab.load(kind).then(list => { lists[kind] = list; }))
+      ].map(p => p.catch(() => {})));
 
       const ABOUT = "The **AI Lab Student Chapter** is a student community at **Sri Shakthi Institute of Engineering and Technology**, Coimbatore. Members learn machine learning by building projects and take part in hackathons.";
       const JOIN = "**Join or contact us:** talk to a chapter member in the AI and ML department (see the Contact page). Students of every year and branch can join, no experience needed.";
       const EXAMPLES = "You can ask:\n• *Which hackathons did the club do well in?*\n• *What did Nitish achieve?*\n• *Which internships and projects are there?*\n• *How can I join?*";
-      const NOT_KNOWN = `I can't answer that. I only know the AI Lab's achievement list, not general or current facts.\n\n${EXAMPLES}`;
+      const NOT_KNOWN = `I can't answer that. I only know what the AI Lab lists on this website, not general or current facts.\n\n${EXAMPLES}`;
       const COMMON_WORDS = new Set("the and for our are was were did does have has with what which who whom when where why how tell about show list give please any all club lab team student students member members achieve achieved achievement achievements win won get got their there that this from you your can could latest recent top best most know more year years iii into india now today current is it in on of to at by do my me we or an ai id so be i".split(" "));
 
       const words = text => String(text || '').toLowerCase().split(/[^a-z0-9.+#]+/).filter(Boolean);
@@ -2610,17 +2602,37 @@
         return `**${item.title}** (${when(item.date)})\n\n${item.summary}\n\n• Result: ${item.metric}\n• Who: ${item.recipient}`;
       }
 
+      // Dates, members, visitors and partners. An empty list is said plainly.
+      function answerFromLists(query, has) {
+        const text = query.toLowerCase();
+        const none = what => `The club has not listed ${what} on this website yet. Ask on the Contact page.`;
+        if (/\b(upcoming|next|coming|schedule|when is)\b/.test(text) && has('event', 'workshop', 'talk', 'session', 'hackathon', 'contest')) {
+          const next = lists.events.filter(e => (e.endDate || e.date) >= AILab.today()).sort((a, b) => a.date.localeCompare(b.date));
+          return next.length ? `**Coming up**\n\n${next.slice(0, 6).map(e => `• **${e.title}** (${AILab.day(e.date)})${e.time ? `, ${e.time}` : ''}${e.place ? `, ${e.place}` : ''}`).join('\n')}` : none('any coming event');
+        }
+        if (/\bwho\b.*\b(runs|leads|lead|president|coordinator|secretary)\b|\b(team|core|club|lab) (members|leads?|list)\b|\bmembers of\b/.test(text)) {
+          return lists.team.length ? `**Team**\n\n${lists.team.slice(0, 15).map(m => `• **${m.name}**: ${m.role}`).join('\n')}` : none('its team members');
+        }
+        if (has('visitor', 'visitors', 'guest', 'guests', 'visited')) return lists.visitors.length ? `**Visitors**\n\n${lists.visitors.slice(0, 8).map(v => `• **${v.name}**, ${v.organization} (${AILab.day(v.date)})`).join('\n')}` : none('any visitor');
+        if (has('collaboration', 'collaborations', 'partner', 'partners')) return lists.collaborations.length ? `**Partners**\n\n${lists.collaborations.slice(0, 8).map(c => `• **${c.name}** ${c.details || ''}`).join('\n')}` : none('any partner');
+        if (has('project', 'projects') && lists.projects.length) return `**Club projects**\n\n${lists.projects.slice(0, 8).map(p => `• **${p.title}** (${p.status}): ${p.shortDescription}`).join('\n')}`;
+        return '';
+      }
+
       function aiChatGenerateResponse(userQuery) {
         const asked = words(userQuery);
         const has = (...options) => asked.some(w => options.some(o => w === o || (o.length > 4 && w.startsWith(o))));
         if (!asked.length) return "Please type a question about the AI Lab.";
         if (has('hello', 'hi', 'hey', 'vanakkam', 'help') || /who are you|what can you do/i.test(userQuery)) {
-          return `Hello! I answer questions about the AI Lab from the club's achievement list.\n\n${EXAMPLES}`;
+          return `Hello! I answer questions about the AI Lab from the club's own lists.\n\n${EXAMPLES}`;
         }
         // The club list says nothing about offices, prices or the news. Do not match such a question to an event name.
         if (/\b(prime|chief) minister\b|\bpresident\b|\b(cm|pm)\b|\bcapital of\b|\bweather\b|\bprice\b|\bnews\b|\bcricket\b/i.test(userQuery)) return NOT_KNOWN;
         if (has('join', 'contact', 'membership', 'participate', 'register')) return /what is|about/i.test(userQuery) ? `${ABOUT}\n\n${JOIN}` : JOIN;
         if (!achievements.length) return `${ABOUT}\n\nThe achievement list could not be loaded. Please open the Achievements page or try again.`;
+
+        const other = answerFromLists(userQuery, has);
+        if (other) return other;
 
         // A name of a person, an event or a tool: words that appear in the list, rare ones count more
         const keywords = asked.filter(w => w.length > 1 && !COMMON_WORDS.has(w) && !/^(hackathon|competition|contest|internship|project)s?$/.test(w));

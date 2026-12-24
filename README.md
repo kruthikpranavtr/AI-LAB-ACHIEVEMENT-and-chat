@@ -30,9 +30,18 @@ An interactive, futuristic web portal for the college AI Lab and Student Chapter
 
 ### 3. AI Lab Assistant (`chat.html`)
 - **Dedicated Chat Application**: Standalone conversational AI interface built with zero backend dependencies.
-- **Club assistant**: answers only from `assets/achievements.json`, the same list as the achievements page. Update `server/src/seed/initialAchievements.json` and copy the entries to both when there is something new.
+- **Club assistant**: answers only from the lists in `assets/`, the same ones that the pages show.
 - **Streaming Response Simulation**: Typewriter streaming with stop generation capability.
 - **Conversation Management**: Multi-chat support with conversation creation, history sidebar, search, and local persistence.
+
+---
+
+### 4. Manage (`admin.html`)
+Adds, changes and deletes achievements, projects, visitors, events, team members and partners.
+- **Without the server** (GitHub Pages): edit the list, press *Download*, then upload the file to the `assets` folder on GitHub. The website shows it after about a minute.
+- **With the server**: sign in with the admin account on `login.html`. Changes are online at once, and *Messages* shows what visitors wrote in the contact form.
+
+The lists live in `assets/achievements.json`, `projects.json`, `visitors.json`, `events.json`, `team.json` and `collaborations.json`. While `projects.json` is empty, the site shows `project-ideas.json` and calls them ideas.
 
 ---
 
@@ -43,6 +52,10 @@ An interactive, futuristic web portal for the college AI Lab and Student Chapter
 ├── home.html           # Home Page alias
 ├── achievement.html    # Core achievements, hall of fame, filters, and timeline
 ├── chat.html           # Standalone AI Lab Assistant chatbot
+├── admin.html          # Manage the lists
+├── login.html          # Member and admin accounts (needs the server)
+├── server/             # Express and MongoDB server
+├── tests/              # Browser tests
 ├── assets/
 │   ├── ai-lab-logo.png # High-resolution official circular AI LAB emblem
 │   └── ...             # Supporting imagery & media
@@ -53,7 +66,11 @@ An interactive, futuristic web portal for the college AI Lab and Student Chapter
 
 ## 🚀 Getting Started
 
-Simply open `index.html` (or `home.html`), `achievement.html`, or `chat.html` in any modern web browser. No complex build tools or backend servers required!
+Run `python -m http.server 5500` in this folder and open http://localhost:5500. No build step is needed.
+
+With accounts, contact messages and the database: copy `server/.env.example` to `server/.env`, start MongoDB, then `cd server && npm install && npm start` and open http://localhost:5000.
+
+Tests: `cd server && npm test`, and `python tests/browser_flows.py` (needs `pip install playwright` and Chrome).
 
 ## Put it online
 

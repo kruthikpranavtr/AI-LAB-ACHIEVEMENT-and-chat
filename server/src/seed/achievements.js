@@ -1,3 +1,2 @@
-const initialAchievements = require('./initialAchievements.json');
-
-module.exports = initialAchievements;
+// The same list as on the public website: assets/achievements.json
+module.exports = require('../../../assets/achievements.json');

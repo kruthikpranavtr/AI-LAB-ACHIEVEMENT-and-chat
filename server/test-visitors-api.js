@@ -58,7 +58,7 @@ async function runVisitorsTestSuite() {
 
   const Visitor = require('./src/models/Visitor');
   const User = require('./src/models/User');
-  const visitorsData = require('./src/seed/visitors');
+  const visitorsData = require('./test-data/visitors.json');
 
   // In-memory data store for isolated testing
   let memoryStore = visitorsData.map((v) => {

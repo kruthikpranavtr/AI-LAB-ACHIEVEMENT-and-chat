@@ -2814,6 +2814,7 @@
       }
     }
   </style>
+  <script src="assets/data.js"></script>
 </head>
 
 <body>
@@ -4063,51 +4064,7 @@ agent.<span class="ai-term-func">compile_neural_engine</span>(precision=<span cl
      * Clean, modular vanilla JS orchestrator
      */
     const AIClubHomeApp = {
-      // Frontend Mock Data for Projects
-      homeProjects: [
-        {
-          title: "VisionGuard AI",
-          description: "Autonomous real-time edge drone surveillance and anomaly detection using YOLOv8, PyTorch, and lightweight tensor RT optimization.",
-          tags: ["Python", "Computer Vision", "PyTorch", "YOLOv8"],
-          status: "Ongoing Incubation",
-          svgType: "drone"
-        },
-        {
-          title: "OmniChat Neural Agent",
-          description: "Context-aware multilingual academic assistant powered by fine-tuned open-source LLMs, retrieval augmented generation, and vector memory.",
-          tags: ["Python", "FastAPI", "Hugging Face", "RAG"],
-          status: "Production Demo",
-          svgType: "chat"
-        },
-        {
-          title: "NeuroScan BioMedical",
-          description: "Diagnostic assistive suite for multi-class chest radiograph classification leveraging Vision Transformers and interpretability heatmaps.",
-          tags: ["Python", "Vision Transformers", "Deep Learning", "React"],
-          status: "Research Phase",
-          svgType: "bio"
-        },
-        {
-          title: "SmartGrid AI Forecaster",
-          description: "Temporal deep learning architecture predicting campus electrical consumption with high precision using LSTM and Transformer encoders.",
-          tags: ["Python", "Time Series", "TensorFlow", "Scikit-Learn"],
-          status: "Completed Prototype",
-          svgType: "grid"
-        },
-        {
-          title: "RoboSwarm Telemetry",
-          description: "Distributed multi-agent coordination protocol utilizing reinforcement learning and ROS2 for synchronized autonomous rovers.",
-          tags: ["ROS2", "Python", "RL", "Robotics"],
-          status: "Active Testing",
-          svgType: "robot"
-        },
-        {
-          title: "AudioSynth Speech Synthesizer",
-          description: "Low-latency regional speech synthesis pipeline supporting localized dialects with neural vocoders and pitch alignment.",
-          tags: ["Audio AI", "PyTorch", "FastAPI", "NLP"],
-          status: "Incubation",
-          svgType: "audio"
-        }
-      ],
+      homeProjects: [],
 
       // Frontend Data for Achievements Preview
       homeAchievements: [
@@ -4131,30 +4088,7 @@ agent.<span class="ai-term-func">compile_neural_engine</span>(precision=<span cl
         }
       ],
 
-      // Frontend Mock Data for Events Preview
-      homeEvents: [
-        {
-          title: "Generative AI & LLM Fine-Tuning Bootcamp",
-          category: "Workshop",
-          date: "Oct 18, 2026 • 10:00 AM",
-          venue: "AI Innovation Lab & Online Stream",
-          description: "Hands-on lab deploying LoRA fine-tuning, prompt orchestration, and quantizing open LLMs for edge devices."
-        },
-        {
-          title: "NeuralSprint 48-Hour Hackathon",
-          category: "Hackathon",
-          date: "Nov 06–08, 2026 • 48 Hours",
-          venue: "SIET Campus Innovation Hub",
-          description: "Premier inter-college competition bringing together engineers, designers, and innovators to solve industry AI briefs."
-        },
-        {
-          title: "Industry Keynote: The Frontier of Edge AI",
-          category: "Guest Session",
-          date: "Nov 22, 2026 • 02:30 PM",
-          venue: "Main College Auditorium",
-          description: "Distinguished guest lecture with leading industrial AI research engineers on deploying models to real-time embedded silicon."
-        }
-      ],
+      homeEvents: [],
 
       /**
        * Primary Initialization
@@ -4168,10 +4102,9 @@ agent.<span class="ai-term-func">compile_neural_engine</span>(precision=<span cl
         this.initCanvasBackground();
         this.initHeroAnimation();
         this.initCounters();
-        this.initScrollAnimations();
-        this.initProjectCards();
         this.initAchievementPreview();
-        this.initEventCards();
+        this.initClubLists();
+        this.initScrollAnimations();
         this.initMouseEffects();
       },
 
@@ -4472,7 +4405,41 @@ agent.<span class="ai-term-func">compile_neural_engine</span>(precision=<span cl
       },
 
       /**
-       * Render Featured Project Cards from Mock Array
+       * Projects and events come from the club's lists. While a list is empty, the page says so.
+       */
+      async initClubLists() {
+        const { load, esc, day, today } = AILab;
+        const title = (id, text, info) => {
+          const section = document.getElementById(id).closest('section');
+          section.querySelector('.section-title').textContent = text;
+          section.querySelector('.section-description').textContent = info;
+        };
+        const show = (id) => document.querySelectorAll(`#${id} .ai-reveal`).forEach(el => requestAnimationFrame(() => el.classList.add('active')));
+        const shapes = ['drone', 'chat', 'bio'];
+
+        let projects = await load('projects').catch(() => []);
+        if (!projects.length) {
+          projects = await fetch('assets/project-ideas.json').then(res => res.json()).catch(() => []);
+          title('ai-projects-container', 'Project Ideas', 'Ideas that members can build. Pick one, form a team and talk to the club.');
+        }
+        this.homeProjects = projects.sort((a, b) => Number(b.featured) - Number(a.featured)).slice(0, 3).map((p, i) => ({
+          title: esc(p.title), description: esc(p.shortDescription), tags: (p.technologies || []).slice(0, 4).map(esc), status: esc(p.status), svgType: shapes[i]
+        }));
+        this.initProjectCards();
+        show('ai-projects-container');
+
+        const events = (await load('events').catch(() => [])).sort((a, b) => a.date.localeCompare(b.date));
+        const next = events.filter(e => (e.endDate || e.date) >= today());
+        this.homeEvents = (next.length ? next : events.reverse()).slice(0, 3).map(e => ({
+          title: esc(e.title), category: esc(e.type), date: esc([day(e.date), e.time].filter(Boolean).join(' • ')), venue: esc(e.place || 'AI Lab, SIET'), description: esc(e.details)
+        }));
+        if (this.homeEvents.length) this.initEventCards();
+        else title('ai-events-container', 'Upcoming Activities', 'The next dates will be announced here.');
+        show('ai-events-container');
+      },
+
+      /**
+       * Render Featured Project Cards
        */
       initProjectCards() {
         const container = document.getElementById('ai-projects-container');
@@ -4549,7 +4516,7 @@ agent.<span class="ai-term-func">compile_neural_engine</span>(precision=<span cl
       },
 
       /**
-       * Render Compact Achievement Cards from Mock Array
+       * Render Compact Achievement Cards
        */
       initAchievementPreview() {
         const container = document.getElementById('ai-achieve-container');
@@ -4574,7 +4541,7 @@ agent.<span class="ai-term-func">compile_neural_engine</span>(precision=<span cl
       },
 
       /**
-       * Render Upcoming Events Cards from Mock Array
+       * Render Event Cards
        */
       initEventCards() {
         const container = document.getElementById('ai-events-container');
@@ -4848,10 +4815,7 @@ agent.<span class="ai-term-func">compile_neural_engine</span>(precision=<span cl
           return;
         }
 
-        // Determine endpoint: relative /api/v1/contact or localhost:5000 for Live Server / standalone file
-        const endpoint = (window.location.origin && (window.location.origin.includes(':5500') || window.location.protocol === 'file:'))
-          ? 'http://localhost:5000/api/v1/contact'
-          : '/api/v1/contact';
+        const endpoint = `${AILab.API}/v1/contact`;
 
         // Set loading state
         if (btn) {

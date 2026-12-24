@@ -41,3 +41,20 @@ test('production refuses to run without JWT_SECRET', () => {
   assert.throws(jwtSecret);
   Object.assign(process.env, saved);
 });
+
+test('messages, lists and passwords are closed without a login', async () => {
+  const send = async (method, path) => (await fetch(`${base}/api/v1/${path}`, { method, headers: { 'Content-Type': 'application/json' }, body: method === 'GET' ? undefined : '{}' })).status;
+  for (const [method, path] of [['GET', 'contact'], ['PUT', 'contact/1'], ['DELETE', 'contact/1'], ['PUT', 'auth/password'],
+    ['POST', 'events'], ['PUT', 'team/1'], ['DELETE', 'collaborations/1'], ['POST', 'projects'], ['DELETE', 'visitors/1'], ['PUT', 'achievements/1']]) {
+    assert.equal(await send(method, path), 401, `${method} ${path}`);
+  }
+});
+
+test('the published lists have the fields that the database asks for', async () => {
+  const entries = require('./src/models/Entry');
+  const Visitor = require('./src/models/Visitor');
+  const models = { achievements: Achievement, projects: Project, visitors: Visitor, ...entries };
+  for (const [kind, Model] of Object.entries(models)) {
+    for (const item of require(`../assets/${kind}.json`)) await new Model(item).validate();
+  }
+});
