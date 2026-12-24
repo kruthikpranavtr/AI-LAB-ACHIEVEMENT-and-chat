@@ -14,7 +14,7 @@ const seedVisitors = async () => {
     await connectDB();
 
     // 2. Seed / Upsert Visitors (Idempotent)
-    console.log(`[Seed] Processing ${visitorsData.length} visitors from visitors.html...`);
+    console.log(`[Seed] Processing ${visitorsData.length} visitors...`);
     let createdCount = 0;
     let updatedCount = 0;
 
