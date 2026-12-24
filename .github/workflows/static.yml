@@ -50,23 +50,23 @@ jobs:
           for i in $(seq 30); do curl -sf localhost:5000/api/health && break; sleep 1; done
           python tests/browser_flows.py --server || { cat /tmp/server.log; exit 1; }
 
-  # Single deploy job since we're just deploying
+  # Packed in its own job, so that the package is ready long before the deploy job looks for it
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.'
+
   deploy:
-    needs: test
+    needs: [build, test]
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          # Upload entire repository
-          path: '.'
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
